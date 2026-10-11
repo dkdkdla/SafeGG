@@ -1,0 +1,21 @@
+SafeGG 반응형 이미지 자동 맞춤 수정 (2026-09-14)
+
+수정 대상
+- wwwroot/css/items.css
+- wwwroot/css/auctions.css
+- wwwroot/css/site.css
+
+변경 내용
+1. 아이템 카드 이미지 고정 높이 + object-fit: cover 제거 효과
+2. 경매 카드 이미지 고정 높이 + object-fit: cover 제거 효과
+3. 카드 폭에 따라 aspect-ratio로 이미지 영역 자동 조정
+4. object-fit: contain으로 원본 이미지 전체 표시
+5. 목록형 이미지는 clamp()로 화면 폭에 따라 96~140px 자동 조정
+6. 상세 이미지도 max-width/max-height 범위에서 원본 비율 유지
+7. 상품 등록/수정 이미지 미리보기에도 contain 적용
+8. 메인 인기품목 카드 이미지에도 동일한 반응형 처리 적용
+
+결과
+- 브라우저 배율을 낮추거나 높여도 이미지가 잘리지 않음
+- 창 크기가 변하면 이미지 영역도 카드 폭과 함께 자동 조정됨
+- 원본 이미지 비율 유지

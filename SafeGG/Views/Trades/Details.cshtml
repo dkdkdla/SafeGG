@@ -1,0 +1,781 @@
+﻿@model SafeGG.Models.Trade
+
+@{
+    ViewData["Title"] = "거래 상세";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "";
+
+    var returnType = Context.Request.Query["type"].ToString();
+
+    if (returnType != "Direct" &&
+        returnType != "Auction")
+    {
+        returnType = "All";
+    }
+
+    var returnAction =
+        ViewBag.IsBuyer == true
+            ? "Purchases"
+            : "Sales";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="/css/trades.css?v=1002" />
+    <style>
+        .trade-type-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 76px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+            .trade-type-badge.fixed {
+                background: #eef2f7;
+                color: #475569;
+            }
+
+            .trade-type-badge.auction {
+                background: #eaf8ef;
+                color: #25814a;
+            }
+
+        .trade-success {
+            margin-bottom: 20px;
+            padding: 13px 16px;
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            color: #15803d;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .seller-request-box {
+            margin-top: 24px;
+            padding: 20px;
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            background: #fffbeb;
+        }
+
+            .seller-request-box h4 {
+                margin: 0 0 7px;
+                color: #92400e;
+                font-size: 16px;
+            }
+
+            .seller-request-box p {
+                margin: 0 0 16px;
+                color: #78716c;
+                font-size: 13px;
+                line-height: 1.6;
+            }
+
+        .seller-request-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+            .seller-request-actions form {
+                margin: 0;
+            }
+
+        .trade-user-profile-link {
+            color: #1f2937;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+            .trade-user-profile-link:hover {
+                color: #2e9b5f;
+                text-decoration: underline;
+            }
+    </style>
+}
+
+<section class="trade-page">
+
+    <!-- 페이지 헤더 -->
+    <div class="trade-header">
+
+        <div>
+
+            <h2>거래 상세</h2>
+
+            <p>
+                거래 정보와 현재 진행 상태를 확인하세요.
+            </p>
+
+        </div>
+
+        <a asp-controller="Trades"
+           asp-action="@returnAction"
+           asp-route-type="@returnType"
+           class="trade-btn secondary">
+
+            목록으로
+
+        </a>
+
+    </div>
+
+    <!-- 오류 메시지 -->
+    @if (TempData["TradeError"] != null)
+    {
+        <div class="trade-error">
+
+            @TempData["TradeError"]
+
+        </div>
+    }
+
+    @if (TempData["TradeSuccess"] != null)
+    {
+        <div class="trade-success">
+
+            @TempData["TradeSuccess"]
+
+        </div>
+    }
+
+    <!-- =====================================================
+         거래 상세 카드
+         ===================================================== -->
+    <div class="trade-detail-card">
+
+        <!-- 상단 -->
+        <div class="trade-detail-header">
+
+            <div class="trade-detail-title">
+
+                <h3>
+                    @Model.Item.ItemName
+                </h3>
+
+                <p>
+                    거래번호 #@Model.TradeId
+                </p>
+
+            </div>
+
+            <!-- 현재 상태 -->
+            <div>
+
+                @switch (Model.TradeStatus)
+                {
+                    case "Requested":
+
+                        <span class="trade-status requested">
+                            거래 요청
+                        </span>
+
+                        break;
+
+                    case "Accepted":
+
+                        <span class="trade-status accepted">
+                            거래 수락
+                        </span>
+
+                        break;
+
+                    case "Delivering":
+
+                        <span class="trade-status delivering">
+                            전달 중
+                        </span>
+
+                        break;
+
+                    case "WaitingConfirmation":
+
+                        <span class="trade-status confirming">
+                            구매 확인 대기
+                        </span>
+
+                        break;
+
+                    // 기존 데이터 호환용
+                    case "Confirming":
+
+                        <span class="trade-status confirming">
+                            구매 확인 대기
+                        </span>
+
+                        break;
+
+                    case "Completed":
+
+                        <span class="trade-status completed">
+                            거래 완료
+                        </span>
+
+                        break;
+
+                    case "Cancelled":
+
+                        <span class="trade-status cancelled">
+                            거래 취소
+                        </span>
+
+                        break;
+
+                    default:
+
+                        <span class="trade-status">
+                            @Model.TradeStatus
+                        </span>
+
+                        break;
+                }
+
+            </div>
+
+        </div>
+
+        <!-- =====================================================
+             거래 정보
+             ===================================================== -->
+        <div class="trade-info">
+
+            <!-- 거래 번호 -->
+            <div class="trade-info-row">
+
+                <span class="trade-info-label">
+                    거래 번호
+                </span>
+
+                <span class="trade-info-value">
+                    #@Model.TradeId
+                </span>
+
+            </div>
+
+            <!-- 거래 유형 -->
+            <div class="trade-info-row">
+
+                <span class="trade-info-label">
+                    거래 유형
+                </span>
+
+                <span class="trade-info-value">
+
+                    @if (Model.TradeType == "Direct")
+                    {
+                        <span class="trade-type-badge fixed">
+                            일반거래
+                        </span>
+                    }
+                    else if (Model.TradeType == "Auction")
+                    {
+                        <span class="trade-type-badge auction">
+                            경매거래
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="trade-type-badge fixed">
+                            @Model.TradeType
+                        </span>
+                    }
+
+                </span>
+
+            </div>
+
+            <!-- 상품명 -->
+            <div class="trade-info-row">
+
+                <span class="trade-info-label">
+                    상품명
+                </span>
+
+                <span class="trade-info-value">
+                    @Model.Item.ItemName
+                </span>
+
+            </div>
+
+            <!-- 게임 -->
+            <div class="trade-info-row">
+
+                <span class="trade-info-label">
+                    게임
+                </span>
+
+                <span class="trade-info-value">
+
+                    @if (Model.Item.Game != null)
+                    {
+                        @Model.Item.Game.GameName
+                    }
+                    else
+                    {
+                        <text>-</text>
+                    }
+
+                </span>
+
+            </div>
+
+            <!-- 판매자 -->
+            <div class="trade-info-row">
+
+                <span class="trade-info-label">
+                    판매자
+                </span>
+
+                <span class="trade-info-value">
+
+                    @if (Model.Seller != null)
+                    {
+                        <a asp-controller="Users"
+                           asp-action="Profile"
+                           asp-route-id="@Model.SellerId"
+                           class="trade-user-profile-link">
+                            @Model.Seller.Nickname
+                        </a>
+                    }
+                    else
+                    {
+                        <text>-</text>
+                    }
+
+                </span>
+
+            </div>
+
+            <!-- 구매자 -->
+            <div class="trade-info-row">
+
+                <span class="trade-info-label">
+                    구매자
+                </span>
+
+                <span class="trade-info-value">
+
+                    @if (Model.Buyer != null)
+                    {
+                        <a asp-controller="Users"
+                           asp-action="Profile"
+                           asp-route-id="@Model.BuyerId"
+                           class="trade-user-profile-link">
+                            @Model.Buyer.Nickname
+                        </a>
+                    }
+                    else
+                    {
+                        <text>-</text>
+                    }
+
+                </span>
+
+            </div>
+
+            <!-- 거래 금액 -->
+            <div class="trade-info-row">
+
+                <span class="trade-info-label">
+                    @(Model.TradeType == "Auction"
+                                        ? "낙찰 금액"
+                                        : "거래 금액")
+                </span>
+
+                <span class="trade-info-value price">
+                    @Model.TradeAmount.ToString("N0")원
+                </span>
+
+            </div>
+
+            <!-- 거래 요청일 -->
+            <div class="trade-info-row">
+
+                <span class="trade-info-label">
+                    거래 요청일
+                </span>
+
+                <span class="trade-info-value">
+
+                    @Model.CreatedAt.ToString("yyyy-MM-dd HH:mm")
+
+                </span>
+
+            </div>
+
+            <!-- 수락 시간 -->
+            @if (Model.AcceptedAt != null)
+            {
+                <div class="trade-info-row">
+
+                    <span class="trade-info-label">
+                        거래 수락일
+                    </span>
+
+                    <span class="trade-info-value">
+
+                        @Model.AcceptedAt.Value.ToString("yyyy-MM-dd HH:mm")
+
+                    </span>
+
+                </div>
+            }
+
+            <!-- 전달 시간 -->
+            @if (Model.DeliveredAt != null)
+            {
+                <div class="trade-info-row">
+
+                    <span class="trade-info-label">
+                        전달 완료일
+                    </span>
+
+                    <span class="trade-info-value">
+
+                        @Model.DeliveredAt.Value.ToString("yyyy-MM-dd HH:mm")
+
+                    </span>
+
+                </div>
+            }
+
+            <!-- 거래 완료 시간 -->
+            @if (Model.CompletedAt != null)
+            {
+                <div class="trade-info-row">
+
+                    <span class="trade-info-label">
+                        거래 완료일
+                    </span>
+
+                    <span class="trade-info-value">
+
+                        @Model.CompletedAt.Value.ToString("yyyy-MM-dd HH:mm")
+
+                    </span>
+
+                </div>
+            }
+
+            <!-- 취소 시간 -->
+            @if (Model.CancelledAt != null)
+            {
+                <div class="trade-info-row">
+
+                    <span class="trade-info-label">
+                        거래 취소일
+                    </span>
+
+                    <span class="trade-info-value">
+
+                        @Model.CancelledAt.Value.ToString("yyyy-MM-dd HH:mm")
+
+                    </span>
+
+                </div>
+            }
+
+        </div>
+
+        <!-- =====================================================
+             판매자 요청 처리
+             Requested 상태 + 판매자 본인일 때만 표시
+             ===================================================== -->
+        @if (ViewBag.IsSeller == true
+                && Model.TradeStatus == "Requested")
+        {
+            <div class="seller-request-box">
+
+                <h4>
+                    구매 요청이 도착했습니다.
+                </h4>
+
+                <p>
+                    구매자 @Model.Buyer?.Nickname 님의 구매 요청입니다.
+                    거래를 진행하려면 수락하고,
+                    판매하지 않으려면 거절해주세요.
+                </p>
+
+                <div class="seller-request-actions">
+
+                    <form asp-controller="Trades"
+                          asp-action="Reject"
+                          asp-route-id="@Model.TradeId"
+                          method="post"
+                          onsubmit="return confirmReject();">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="trade-btn danger">
+
+                            판매 거절
+
+                        </button>
+
+                    </form>
+
+                    <form asp-controller="Trades"
+                          asp-action="Accept"
+                          asp-route-id="@Model.TradeId"
+                          method="post"
+                          onsubmit="return confirmAccept();">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="trade-btn primary">
+
+                            판매 수락
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        }
+
+        <!-- =====================================================
+             판매자 전달 완료 처리
+             Accepted 상태 + 판매자 본인일 때만 표시
+             ===================================================== -->
+        @if (ViewBag.IsSeller == true
+                && Model.TradeStatus == "Accepted")
+        {
+            <div class="seller-request-box">
+
+                <h4>
+                    거래가 수락된 상태입니다.
+                </h4>
+
+                <p>
+                    게임 내에서 구매자에게 아이템 전달을 완료한 뒤
+                    아래 버튼을 눌러주세요.
+                    이후 구매자의 최종 확인 단계로 넘어갑니다.
+                </p>
+
+                <div class="seller-request-actions">
+
+                    <form asp-controller="Trades"
+                          asp-action="SellerComplete"
+                          asp-route-id="@Model.TradeId"
+                          method="post"
+                          onsubmit="return confirmSellerComplete();">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="trade-btn primary">
+
+                            아이템 전달 완료
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        }
+
+        <!-- =====================================================
+             구매자 최종 거래 완료 처리
+             WaitingConfirmation + 구매자 본인일 때만 표시
+             ===================================================== -->
+        @if (ViewBag.IsBuyer == true
+                && Model.TradeStatus == "WaitingConfirmation")
+        {
+            <div class="seller-request-box">
+
+                <h4>
+                    판매자가 아이템 전달을 완료했습니다.
+                </h4>
+
+                <p>
+                    게임 내에서 아이템을 정상적으로 전달받았는지 확인한 뒤
+                    거래 완료 버튼을 눌러주세요.
+                    완료 후 상품은 판매 완료 상태로 변경됩니다.
+                </p>
+
+                <div class="seller-request-actions">
+
+                    <form asp-controller="Trades"
+                          asp-action="BuyerComplete"
+                          asp-route-id="@Model.TradeId"
+                          method="post"
+                          onsubmit="return confirmBuyerComplete();">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="trade-btn primary">
+
+                            거래 완료
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        }
+        @if (Model.TradeStatus == "Completed")
+        {
+            <div class="seller-request-box">
+                <h4>거래 평가</h4>
+
+                @if (ViewBag.AlreadyReviewed == true)
+                {
+                    <p>
+                        이미 이 거래에 대한 평가를 완료했습니다.
+                    </p>
+
+                    <button type="button"
+                            class="trade-btn secondary"
+                            disabled>
+                        평가 완료
+                    </button>
+                }
+                else
+                {
+                    <p>
+                        거래 상대에 대한 평점을 선택해주세요.
+                        추천은 원하는 경우에만 선택할 수 있습니다.
+                    </p>
+
+                    <form asp-controller="Trades"
+                          asp-action="Recommend"
+                          asp-route-id="@Model.TradeId"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div class="trade-rating-field">
+                            <label for="rating">평점</label>
+
+                            <select id="rating"
+                                    name="rating"
+                                    required>
+                                <option value="">평점을 선택해주세요</option>
+                                <option value="5">★★★★★ 5점</option>
+                                <option value="4">★★★★☆ 4점</option>
+                                <option value="3">★★★☆☆ 3점</option>
+                                <option value="2">★★☆☆☆ 2점</option>
+                                <option value="1">★☆☆☆☆ 1점</option>
+                            </select>
+                        </div>
+
+                        @if (ViewBag.AlreadyRecommended == true)
+                        {
+                            <div class="trade-recommend-option">
+                                <input type="checkbox"
+                                       disabled />
+
+                                <span>
+                                    이미 추천한 거래 상대입니다.
+                                </span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="trade-recommend-option">
+                                <input type="checkbox"
+                                       id="isRecommended"
+                                       name="isRecommended"
+                                       value="true" />
+
+                                <label for="isRecommended">
+                                    이 거래 상대를 추천합니다.
+                                </label>
+                            </div>
+                        }
+
+                        <button type="submit"
+                                class="trade-btn primary"
+                                onclick="return confirm('이 내용으로 거래 평가를 등록하시겠습니까?');">
+                            평가 등록
+                        </button>
+                    </form>
+                }
+            </div>
+        }
+        <!-- =====================================================
+             하단 버튼
+             ===================================================== -->
+        <div class="trade-actions">
+
+            @if (ViewBag.IsBuyer == true)
+            {
+                <a asp-controller="Trades"
+                   asp-action="Purchases"
+                   asp-route-type="@returnType"
+                   class="trade-btn secondary">
+
+                    구매 내역
+
+                </a>
+            }
+
+            @if (ViewBag.IsSeller == true)
+            {
+                <a asp-controller="Trades"
+                   asp-action="Sales"
+                   asp-route-type="@returnType"
+                   class="trade-btn secondary">
+
+                    판매 내역
+
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+    <script>
+
+        function loginRequired() {
+            alert("로그인 후 이용 가능합니다.");
+        }
+
+        function confirmAccept() {
+            return confirm(
+                "이 구매 요청을 수락하시겠습니까?\n\n"
+                + "수락 후 실제 아이템 전달 단계로 진행됩니다."
+            );
+        }
+
+        function confirmReject() {
+            return confirm(
+                "이 구매 요청을 거절하시겠습니까?\n\n"
+                + "거절하면 해당 구매 요청은 취소됩니다."
+            );
+        }
+
+        function confirmSellerComplete() {
+            return confirm(
+                "구매자에게 게임 아이템 전달을 완료하셨습니까?\n\n"
+                + "확인 후 구매자의 최종 거래 완료 단계로 넘어갑니다."
+            );
+        }
+
+        function confirmBuyerComplete() {
+            return confirm(
+                "아이템을 정상적으로 전달받으셨습니까?\n\n"
+                + "거래 완료 후 상품은 판매 완료 상태로 변경됩니다."
+            );
+        }
+
+    </script>
+}

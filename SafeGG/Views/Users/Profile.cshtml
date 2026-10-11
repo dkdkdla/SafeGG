@@ -1,0 +1,322 @@
+﻿@model SafeGG.ViewModels.PublicUserProfileViewModel
+
+@{
+    ViewData["Title"] = $"{Model.Nickname} 프로필";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+              href="/css/users.css?v=1001" />
+}
+
+<section class="public-profile-page">
+
+                <div class="public-profile-header">
+                    <div>
+                        <h2>상인 프로필</h2>
+                        <p>
+                            거래 이력, 신뢰도, 인증 현황을 확인할 수 있습니다.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            class="profile-back-btn"
+                            onclick="history.back();">
+                        이전으로
+                    </button>
+                </div>
+
+
+                <!-- 프로필 요약 -->
+                <section class="public-profile-card profile-summary-card">
+
+                    <div class="public-profile-main">
+
+                        <div class="public-profile-image">
+
+                            @if (!string.IsNullOrWhiteSpace(Model.ProfileImageUrl))
+                            {
+                                <img src="@Model.ProfileImageUrl"
+                                     alt="@Model.Nickname 프로필" />
+                            }
+                            else
+                            {
+                                <div class="public-profile-default-image">
+                                    @(string.IsNullOrWhiteSpace(Model.Nickname)
+                                        ? "S"
+                                        : Model.Nickname.Substring(0, 1))
+                                </div>
+                            }
+
+                        </div>
+
+
+                        <div class="public-profile-main-info">
+
+                            <div class="public-profile-name-row">
+                                <h3>@Model.Nickname</h3>
+
+                                <span class="public-grade-badge">
+                                    @Model.MerchantGradeName
+                                </span>
+                            </div>
+
+                            <div class="public-trust-score">
+                                <span>SAFE 신뢰도</span>
+                                <strong>@Model.TrustScore.ToString("N0")점</strong>
+                            </div>
+
+                            <div class="public-profile-meta">
+                                <span>
+                                    가입일 @Model.JoinedAt.ToString("yyyy-MM-dd")
+                                </span>
+
+                                <span>
+                                    계정 상태
+                                    @(Model.UserStatus == "Active"
+                                        ? "정상"
+                                        : Model.UserStatus)
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="public-stat-grid">
+
+                        <div class="public-stat-item">
+                            <span>완료 거래</span>
+                            <strong>@Model.CompletedTradeCount</strong>
+                        </div>
+
+                        <div class="public-stat-item">
+                            <span>판매 완료</span>
+                            <strong>@Model.CompletedSalesCount</strong>
+                        </div>
+
+                        <div class="public-stat-item">
+                            <span>구매 완료</span>
+                            <strong>@Model.CompletedPurchaseCount</strong>
+                        </div>
+
+                        <div class="public-stat-item">
+                            <span>취소 거래</span>
+                            <strong>@Model.CancelledTradeCount</strong>
+                        </div>
+
+                        <div class="public-stat-item">
+                            <span>추천 수</span>
+                            <strong>@Model.RecommendationCount</strong>
+                        </div>
+
+                        <div class="public-stat-item">
+                            <span>평균 평점</span>
+                            <strong>
+                                @(Model.ReviewCount > 0
+                                    ? $"{Model.AverageRating:0.0} / 5.0"
+                                    : "-")
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <div class="public-profile-grid">
+
+                    <!-- 인증 현황 -->
+                    <section class="public-profile-card">
+
+                        <div class="public-card-title">
+                            <div>
+                                <h3>인증 현황</h3>
+                                <p>
+                                    실제 이메일·전화번호는 공개하지 않고 인증 여부만 표시합니다.
+                                </p>
+                            </div>
+                        </div>
+
+
+                        <div class="public-verify-list">
+
+                            <div class="public-verify-row">
+                                <div>
+                                    <strong>이메일 인증</strong>
+                                    <span>이메일 소유 확인</span>
+                                </div>
+
+                                @if (Model.IsEmailVerified)
+                                {
+                                    <span class="public-verify-badge verified">
+                                        ✓ 인증 완료
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="public-verify-badge not-verified">
+                                        미인증
+                                    </span>
+                                }
+                            </div>
+
+
+                            <div class="public-verify-row">
+                                <div>
+                                    <strong>휴대폰 인증</strong>
+                                    <span>휴대전화 본인 확인</span>
+                                </div>
+
+                                @if (Model.IsPhoneVerified)
+                                {
+                                    <span class="public-verify-badge verified">
+                                        ✓ 인증 완료
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="public-verify-badge not-verified">
+                                        미인증
+                                    </span>
+                                }
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- 후기 -->
+                    <section class="public-profile-card">
+
+                        <div class="public-card-title">
+                            <div>
+                                <h3>최근 후기</h3>
+                                <p>
+                                    공개 설정된 최근 후기입니다.
+                                </p>
+                            </div>
+
+                            <span class="public-review-summary">
+                                @Model.ReviewCount
+                            </span>
+                        </div>
+
+
+                        @if (Model.RecentReviews.Count == 0)
+                        {
+                            <div class="public-empty-box">
+                                아직 공개된 후기가 없습니다.
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="public-review-list">
+
+                                @foreach (var review in Model.RecentReviews)
+                                {
+                                    <article class="public-review-item">
+
+                                        <div class="public-review-top">
+                                            <strong>@review.WriterNickname</strong>
+                                            <span>@($"{review.Rating:0.0} / 5.0")</span>
+                                        </div>
+
+                                        <p>
+                                            @(string.IsNullOrWhiteSpace(review.Content)
+                                                ? "작성된 후기 내용이 없습니다."
+                                                : review.Content)
+                                        </p>
+
+                                        <time>
+                                            @review.CreatedAt.ToString("yyyy-MM-dd")
+                                        </time>
+
+                                    </article>
+                                }
+
+                            </div>
+                        }
+
+                    </section>
+
+                </div>
+
+
+                <!-- 거래 이력 -->
+                <section class="public-profile-card public-trade-history-card">
+
+                    <div class="public-card-title">
+                        <div>
+                            <h3>최근 완료 거래</h3>
+                            <p>
+                                진행 중인 거래의 상대방 정보는 공개하지 않습니다.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    @if (Model.RecentTrades.Count == 0)
+                    {
+                        <div class="public-empty-box">
+                            완료된 거래 이력이 없습니다.
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="public-trade-table-wrap">
+                            <table class="public-trade-table">
+                                <thead>
+                                    <tr>
+                                        <th>역할</th>
+                                        <th>상품</th>
+                                        <th>게임</th>
+                                        <th>거래 유형</th>
+                                        <th>거래 금액</th>
+                                        <th>완료일</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    @foreach (var trade in Model.RecentTrades)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <span class="public-role-badge @(trade.Role == "판매" ? "seller" : "buyer")">
+                                                    @trade.Role
+                                                </span>
+                                            </td>
+
+                                            <td class="public-item-name">
+                                                @trade.ItemName
+                                            </td>
+
+                                            <td>@trade.GameName</td>
+
+                                            <td>
+                                                @(trade.TradeType == "Auction"
+                                                    ? "경매 거래"
+                                                    : "일반 거래")
+                                            </td>
+
+                                            <td class="public-trade-price">
+                                                @trade.TradeAmount.ToString("N0")원
+                                            </td>
+
+                                            <td>
+                                                @trade.CompletedAt.ToString("yyyy-MM-dd")
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+
+                </section>
+
+            </section>

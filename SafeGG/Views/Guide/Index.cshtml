@@ -1,0 +1,96 @@
+@{
+    ViewData["Title"] = "SAFE 거래 가이드";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "home";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/info.css" asp-append-version="true" />
+}
+<div class="info-wrap">
+    <section class="info-page">
+        <div class="info-hero">
+            <div class="info-hero-text">
+                <span class="info-eyebrow">SAFE GUIDE</span>
+                <h2><span class="info-hero-big">SAFE <em>거래 가이드</em></span></h2>
+                <p>안전한 거래를 위해 아래 순서와 수칙을 확인해 주세요.</p>
+                <p class="sub">거래 전 확인부터 문제 발생 시 신고까지, 한 페이지에 정리했습니다.</p>
+            </div>
+            <div class="info-hero-art" aria-hidden="true">
+                <span class="info-hero-note">안전한 거래,<br />SafeGG와 함께!</span>
+                <img src="~/images/safe-hero.svg" alt="" />
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <div class="info-title">
+                <h3><em>거래 진행 순서</em></h3>
+                <span>아래 순서에 따라 진행하면 보다 안전하게 거래할 수 있습니다.</span>
+            </div>
+            <ol class="info-steps">
+                <li class="info-step">
+                    <span class="info-step-num">01</span>
+                    <div class="info-step-ic"><svg class="ic"><use href="/images/safe-icons.svg#users" /></svg></div>
+                    <h4>상대방 확인</h4>
+                    <p>판매자 프로필에서 상인등급과 SAFE 신뢰도를 먼저 확인합니다.</p>
+                </li>
+                <li class="info-step">
+                    <span class="info-step-num">02</span>
+                    <div class="info-step-ic"><svg class="ic"><use href="/images/safe-icons.svg#clipboard" /></svg></div>
+                    <h4>상품 정보 확인</h4>
+                    <p>게임, 서버, 아이템명, 수량, 거래 방법과 가격을 다시 확인합니다.</p>
+                </li>
+                <li class="info-step">
+                    <span class="info-step-num">03</span>
+                    <div class="info-step-ic"><svg class="ic"><use href="/images/safe-icons.svg#cart" /></svg></div>
+                    <h4>SafeGG 내 거래 진행</h4>
+                    <p>구매 요청과 수락 과정을 플랫폼 안에서 진행합니다.</p>
+                </li>
+                <li class="info-step">
+                    <span class="info-step-num">04</span>
+                    <div class="info-step-ic"><svg class="ic"><use href="/images/safe-icons.svg#box" /></svg></div>
+                    <h4>전달 여부 확인</h4>
+                    <p>아이템이 정상적으로 전달되었는지 직접 확인합니다.</p>
+                </li>
+                <li class="info-step">
+                    <span class="info-step-num">05</span>
+                    <div class="info-step-ic"><svg class="ic"><use href="/images/safe-icons.svg#check" /></svg></div>
+                    <h4>구매 확정</h4>
+                    <p>모든 내용을 확인한 뒤 구매 확정으로 거래를 완료합니다.</p>
+                </li>
+            </ol>
+        </div>
+
+        <div class="info-panel">
+            <div class="info-title">
+                <h3><em>안전거래 수칙</em></h3>
+                <span>아래 수칙을 꼭 지켜 안전한 거래를 이용해 주세요.</span>
+            </div>
+            <div class="info-rules">
+                <article class="info-rule">
+                    <div class="info-rule-ic"><svg class="ic"><use href="/images/safe-icons.svg#ban" /></svg></div>
+                    <div><h4><b>01</b>외부 거래 유도 주의</h4><p>거래 과정은 SafeGG 내부 거래 기록을 사용해 플랫폼 안에서 진행하세요.</p></div>
+                </article>
+                <article class="info-rule">
+                    <div class="info-rule-ic"><svg class="ic"><use href="/images/safe-icons.svg#coins" /></svg></div>
+                    <div><h4><b>02</b>가격·수량 재확인</h4><p>거래 전 수량과 가격, 거래 방법이 등록 내용과 맞는지 한 번 더 확인하세요.</p></div>
+                </article>
+                <article class="info-rule">
+                    <div class="info-rule-ic"><svg class="ic"><use href="/images/safe-icons.svg#lock" /></svg></div>
+                    <div><h4><b>03</b>계정·개인정보 보호</h4><p>비밀번호나 계정 공유 요청에는 응하지 마세요.</p></div>
+                </article>
+                <article class="info-rule">
+                    <div class="info-rule-ic"><svg class="ic"><use href="/images/safe-icons.svg#gavel" /></svg></div>
+                    <div><h4><b>04</b>경매 보증금 제도</h4><p>경매 참여 시 보증금이 동결되며 경매 결과에 따라 반환됩니다.</p></div>
+                </article>
+                <article class="info-rule">
+                    <div class="info-rule-ic"><svg class="ic"><use href="/images/safe-icons.svg#folder" /></svg></div>
+                    <div><h4><b>05</b>증거 자료 보관</h4><p>거래 화면과 대화 등 문제 상황을 확인할 수 있는 자료를 보관합니다.</p></div>
+                </article>
+                <article class="info-rule">
+                    <div class="info-rule-ic"><svg class="ic"><use href="/images/safe-icons.svg#alert" /></svg></div>
+                    <div><h4><b>06</b>문제 발생 시 신고</h4><p>신고 접수 게시판에서 사유와 상세 내용, 증거 링크를 함께 제출합니다.</p></div>
+                </article>
+            </div>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,106 @@
+@model IEnumerable<SafeGG.Models.SupportInquiry>
+@{
+    ViewData["Title"] = "문의 관리";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "support";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/board.css"
+          asp-append-version="true" />
+}
+
+<section class="board-page">
+    <div class="board-header">
+        <div>
+            <span class="board-eyebrow">ADMIN SUPPORT</span>
+            <h2>1:1 문의 관리</h2>
+            <p>이용자가 접수한 문의를 확인하고 답변할 수 있습니다.</p>
+        </div>
+
+        <a asp-action="Index"
+           class="board-btn secondary">
+            고객센터
+        </a>
+    </div>
+
+    @if (TempData["BoardMessage"] is string message)
+    {
+        <div class="board-alert success">@message</div>
+    }
+
+    <div class="board-table-wrap">
+        <table class="board-table">
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>문의자</th>
+                    <th>분류</th>
+                    <th>제목</th>
+                    <th>상태</th>
+                    <th>접수일</th>
+                    <th>관리</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var inquiry in Model)
+                    {
+                        <tr>
+                            <td>@inquiry.InquiryId</td>
+                            <td>@(inquiry.User?.Nickname ?? $"회원 #{inquiry.UserId}")</td>
+                            <td><span class="board-category">@inquiry.Category</span></td>
+                            <td class="board-title-cell">
+                                <a asp-action="InquiryDetails"
+                                   asp-route-id="@inquiry.InquiryId">
+                                    @inquiry.Title
+                                </a>
+                            </td>
+                            <td>
+                                <span class="board-status @StatusClass(inquiry.Status)">
+                                    @StatusText(inquiry.Status)
+                                </span>
+                            </td>
+                            <td>@inquiry.CreatedAt.ToString("yyyy.MM.dd HH:mm")</td>
+                            <td>
+                                <a asp-action="Answer"
+                                   asp-route-id="@inquiry.InquiryId"
+                                   class="board-table-action">
+                                    @(inquiry.Status == "Completed" ? "답변 수정" : "답변")
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7"
+                            class="board-empty">
+                            접수된 문의가 없습니다.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@functions {
+    string StatusText(string value) => value switch
+    {
+        "Received" => "접수",
+        "Reviewing" => "처리 중",
+        "Completed" => "답변 완료",
+        _ => value
+    };
+
+    string StatusClass(string value) => value switch
+    {
+        "Completed" => "completed",
+        "Reviewing" => "reviewing",
+        _ => "received"
+    };
+}

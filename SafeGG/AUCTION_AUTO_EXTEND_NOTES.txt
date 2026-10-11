@@ -1,0 +1,16 @@
+SafeGG 경매 마감 임박 자동 연장 수정
+
+정책
+- 정상 입찰 성공 시 남은 시간이 10분 이하이면 자동 연장
+- Auctions.EndAt 자체를 기존 종료 시각 기준 +10분
+- 입찰 저장과 EndAt 변경을 같은 Serializable 트랜잭션에서 SaveChangesAsync 처리
+- 상세 페이지 LiveState가 DB EndAt을 5초마다 재조회하므로 다른 사용자 화면도 자동 반영
+- 본인 입찰 후에는 Details로 리다이렉트되어 변경된 EndAt으로 즉시 렌더링
+- 타이머 긴급 표시 기준도 3분에서 10분으로 변경
+
+수정 파일
+- Controllers/AuctionsController.cs
+- wwwroot/js/site.js
+
+DB 스키마 변경 없음
+- 기존 Auctions.EndAt 컬럼을 그대로 사용

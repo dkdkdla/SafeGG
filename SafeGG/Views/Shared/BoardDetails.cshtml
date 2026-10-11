@@ -1,0 +1,39 @@
+@model SafeGG.ViewModels.BoardPostViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    Layout = "_PortalLayout";
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString()?.ToLowerInvariant() ?? "";
+    ViewData["SidebarActive"] = controller;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/board.css" asp-append-version="true" />
+}
+
+<section class="board-page">
+    <div class="board-header">
+        <div>
+            <span class="board-eyebrow">SAFEGG BOARD</span>
+            <h2>@Model.Title</h2>
+        </div>
+        <a asp-action="Index" class="board-btn secondary">목록으로</a>
+    </div>
+
+    <article class="board-detail-card">
+        <div class="board-detail-meta">
+            <span class="board-category">@Model.Category</span>
+            @if (!string.IsNullOrWhiteSpace(Model.Badge))
+            {
+                <span class="board-badge">@Model.Badge</span>
+            }
+            <span>작성자 @Model.Author</span>
+            <span>@Model.CreatedAt.ToString("yyyy.MM.dd")</span>
+            <span>조회 @Model.Views</span>
+        </div>
+        <div class="board-detail-content">
+            @foreach (var line in Model.Content.Split('\n'))
+            {
+                <p>@line</p>
+            }
+        </div>
+    </article>
+</section>

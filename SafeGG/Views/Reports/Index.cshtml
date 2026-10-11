@@ -1,0 +1,15 @@
+@model IEnumerable<SafeGG.Models.Penalty>
+@{
+    ViewData["Title"] = "제재 현황";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "reports";
+}
+@section Styles { <link rel="stylesheet" href="~/css/board.css" asp-append-version="true" /> }
+<section class="board-page">
+    <div class="board-header"><div><span class="board-eyebrow">SANCTION BOARD</span><h2>제재 현황</h2><p>운영 정책에 따라 공개된 제재 내역입니다.</p></div></div>
+    <div class="board-table-wrap"><table class="board-table"><thead><tr><th>번호</th><th>대상</th><th>제재 유형</th><th>사유</th><th>상태</th><th>등록일</th></tr></thead><tbody>
+    @if (Model.Any()) { foreach (var item in Model) { <tr><td>@item.PenaltyId</td><td>@Mask(item.User?.Nickname)</td><td><span class="board-category">@item.PenaltyType</span></td><td class="board-title-cell"><a asp-action="Details" asp-route-id="@item.PenaltyId">@item.Reason</a></td><td><span class="board-status @(item.IsActive ? "reviewing" : "completed")">@(item.IsActive ? "적용 중" : "종료")</span></td><td>@item.CreatedAt.ToString("yyyy.MM.dd")</td></tr> } }
+    else { <tr><td colspan="6" class="board-empty">공개된 제재 내역이 없습니다.</td></tr> }
+    </tbody></table></div>
+</section>
+@functions { string Mask(string? name) { if (string.IsNullOrWhiteSpace(name)) return "-"; if (name.Length <= 2) return name[0] + "*"; return name[..1] + new string('*', Math.Min(3, name.Length - 2)) + name[^1]; } }

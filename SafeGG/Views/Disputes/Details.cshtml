@@ -1,0 +1,138 @@
+@model SafeGG.Models.Report
+@{
+    ViewData["Title"] = "신고 상세";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "disputes";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/board.css"
+          asp-append-version="true" />
+}
+
+<section class="board-page">
+    <div class="board-header">
+        <div>
+            <span class="board-eyebrow">DISPUTE CENTER</span>
+            <h2>@Model.Reason</h2>
+        </div>
+
+        <a asp-action="Index"
+           class="board-btn secondary">
+            목록으로
+        </a>
+    </div>
+
+    <article class="board-detail-card">
+        <div class="board-detail-meta">
+            <span class="board-category">거래 신고</span>
+            <span class="board-status @Model.ReportStatus.ToLowerInvariant()">
+                @StatusText(Model.ReportStatus)
+            </span>
+            <span>접수번호 #@Model.ReportId</span>
+            <span>@Model.CreatedAt.ToString("yyyy.MM.dd HH:mm")</span>
+        </div>
+
+        <div class="board-detail-content">
+            @if (Model.Trade != null)
+            {
+                <h3>신고 거래</h3>
+
+                <div class="report-trade-detail-grid">
+                    <div>
+                        <span>거래 번호</span>
+                        <strong>#@Model.Trade.TradeId</strong>
+                    </div>
+                    <div>
+                        <span>상품</span>
+                        <strong>@(Model.Trade.Item?.ItemName ?? $"상품 #{Model.Trade.ItemId}")</strong>
+                    </div>
+                    <div>
+                        <span>거래 상태</span>
+                        <strong>@TradeStatusText(Model.Trade.TradeStatus)</strong>
+                    </div>
+                    <div>
+                        <span>거래 금액</span>
+                        <strong>@Model.Trade.TradeAmount.ToString("N0") P</strong>
+                    </div>
+                    <div>
+                        <span>판매자</span>
+                        <strong>@(Model.Trade.Seller?.Nickname ?? "-")</strong>
+                    </div>
+                    <div>
+                        <span>구매자</span>
+                        <strong>@(Model.Trade.Buyer?.Nickname ?? "-")</strong>
+                    </div>
+                    <div>
+                        <span>판매자 전달 완료</span>
+                        <strong>@(Model.Trade.DeliveredAt?.ToString("yyyy.MM.dd HH:mm") ?? "미처리")</strong>
+                    </div>
+                    <div>
+                        <span>최종 거래 완료</span>
+                        <strong>@(Model.Trade.CompletedAt?.ToString("yyyy.MM.dd HH:mm") ?? "미완료")</strong>
+                    </div>
+                </div>
+            }
+
+            <h3>신고 대상</h3>
+            <p>
+                <strong>@(Model.TargetUser?.Nickname ?? $"회원 #{Model.TargetUserId}")</strong>
+            </p>
+
+            <h3>신고 내용</h3>
+            <p class="preline">@Model.Description</p>
+
+            @if (!string.IsNullOrWhiteSpace(Model.EvidenceUrl))
+            {
+                <h3>증거 이미지</h3>
+
+                <div class="report-evidence-card">
+                    <a href="@Model.EvidenceUrl"
+                       target="_blank"
+                       rel="noopener">
+                        <img src="@Model.EvidenceUrl"
+                             alt="신고 증거 이미지"
+                             class="report-evidence-image" />
+                    </a>
+                    <p>이미지를 클릭하면 원본 크기로 확인할 수 있습니다.</p>
+                </div>
+            }
+            else
+            {
+                <h3>증거 이미지</h3>
+                <p class="board-muted-text">첨부된 이미지가 없습니다.</p>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.AdminMemo))
+            {
+                <div class="admin-response">
+                    <h3>운영진 처리 내용</h3>
+                    <p class="preline">@Model.AdminMemo</p>
+                </div>
+            }
+        </div>
+    </article>
+</section>
+
+
+@functions {
+    string StatusText(string value) => value switch
+    {
+        "Received" => "접수",
+        "Reviewing" => "검토 중",
+        "Completed" => "처리 완료",
+        "Rejected" => "기각",
+        _ => value
+    };
+
+    string TradeStatusText(string? value) => value switch
+    {
+        "Requested" => "구매 요청",
+        "Accepted" => "거래 진행 중",
+        "WaitingConfirmation" => "구매확정 대기",
+        "Completed" => "거래 완료",
+        "Cancelled" => "취소됨",
+        _ => value ?? "-"
+    };
+}

@@ -1,0 +1,657 @@
+﻿@model SafeGG.ViewModels.MyPageViewModel
+
+@{
+    ViewData["Title"] = "마이페이지";
+    ViewData["SidebarActive"] = "home";
+    Layout = "_PortalLayout";
+
+    string MaskEmail(string email)
+    {
+        if (string.IsNullOrWhiteSpace(email) || !email.Contains("@"))
+        {
+            return email;
+        }
+
+        var parts = email.Split('@');
+        var id = parts[0];
+        var domain = parts[1];
+
+        if (id.Length <= 2)
+        {
+            return id[0] + "***@" + domain;
+        }
+
+        return id.Substring(0, Math.Min(4, id.Length)) + "****@" + domain;
+    }
+
+    string MaskPhone(string? phone)
+    {
+        if (string.IsNullOrWhiteSpace(phone))
+        {
+            return "등록되지 않음";
+        }
+
+        var numbers = phone.Replace("-", "");
+
+        if (numbers.Length == 11)
+        {
+            return $"{numbers.Substring(0, 3)}-****-{numbers.Substring(7, 4)}";
+        }
+
+        return phone;
+    }
+}
+
+<style>
+    .mypage-wrap {
+        max-width: 1320px;
+        margin: 25px auto 15px;
+        padding: 0 20px;
+    }
+
+    .mypage-title {
+        font-size: 34px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: #191f28;
+    }
+
+    .mypage-card {
+        background: #fff;
+        border: 1px solid #dfe3e8;
+        border-radius: 12px;
+        padding: 22px 24px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 20px;
+        font-weight: 700;
+        margin: -22px -24px 22px -24px;
+        padding: 15px 24px;
+        background: #eef5ff;
+        border-bottom: 1px solid #d8e6f7;
+        color: #191f28;
+    }
+
+    .title-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 1px solid #d7e5fa;
+        color: #1267e8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+    }
+
+    /* 프로필 */
+    .profile-card {
+        margin-bottom: 18px;
+    }
+
+    .profile-content {
+        display: grid;
+        grid-template-columns: 1.35fr 0.85fr 230px;
+        gap: 28px;
+        align-items: center;
+    }
+
+    .profile-info-row {
+        display: grid;
+        grid-template-columns: 115px minmax(0, 1fr);
+        min-height: 48px;
+        margin-bottom: -1px;
+        border: 1px solid #dbe3ed;
+        overflow: hidden;
+        font-size: 14px;
+    }
+
+        .profile-info-row:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .profile-info-row:last-child {
+            margin-bottom: 0;
+            border-radius: 0 0 8px 8px;
+        }
+
+    .info-label {
+        display: flex;
+        align-items: center;
+        padding: 11px 14px;
+        /* 라벨 영역을 조금 더 눈에 띄게 */
+        background: #eef4ff;
+        border-right: 1px solid #d6e2f5;
+        color: #315f9d;
+        font-weight: 700;
+    }
+
+    .info-value {
+        display: flex;
+        align-items: center;
+        padding: 11px 16px;
+        background: #ffffff;
+        color: #202733;
+        /* 값도 조금 더 잘 보이도록 */
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .profile-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .mypage-btn {
+        width: 100%;
+        height: 44px;
+        border-radius: 5px;
+        background: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-primary-outline {
+        border: 1px solid #1267e8;
+        color: #1267e8;
+    }
+
+    .btn-gray-outline {
+        border: 1px solid #bfc5cc;
+        color: #333;
+    }
+
+    .profile-notice {
+        margin-top: 18px;
+        font-size: 13px;
+        color: #8a929b;
+    }
+
+    /* 2열 카드 */
+    .mypage-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 18px;
+    }
+
+    .money-row {
+        display: grid;
+        grid-template-columns: 170px 1fr;
+        align-items: stretch;
+        min-height: 48px;
+        margin-bottom: -1px;
+        border: 1px solid #e2e7ed;
+        background: #ffffff;
+        font-size: 14px;
+        overflow: hidden;
+    }
+
+        .money-row:first-of-type {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .money-row + .money-row {
+            border-radius: 0 0 8px 8px;
+            margin-bottom: 0;
+        }
+
+        .money-row > span:first-child {
+            display: flex;
+            align-items: center;
+            padding: 11px 15px;
+            color: #3f4752;
+            font-weight: 500;
+        }
+
+    .money-value {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 11px 15px;
+        border-left: 1px solid #e2e7ed;
+        background: #fafcff;
+        font-size: 17px;
+        font-weight: 700;
+        color: #0b4fb3;
+    }
+
+        .money-value.gray {
+            color: #3f4752;
+        }
+
+    .card-divider {
+        border: 0;
+        border-top: 1px solid #e5e8eb;
+        margin: 20px 0 14px;
+    }
+
+    .card-bottom-menu {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .bottom-menu-btn {
+        width: 100%;
+        height: 44px;
+        border: 1px solid #d8e0ea;
+        border-radius: 6px;
+        background: #ffffff;
+        color: #3f4752;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.15s;
+    }
+
+    .bottom-menu-btn:hover {
+            border-color: #1267e8;
+            color: #1267e8;
+            background: #f7faff;
+        }
+
+    .charge-btn {
+        border-color: #1267e8;
+        color: #1267e8;
+    }
+
+    .coming-soon {
+        margin-left: auto;
+        padding: 7px 11px;
+        background: #f2f3f5;
+        border-radius: 5px;
+        font-size: 12px;
+        color: #666;
+        font-weight: 600;
+    }
+
+    /* 거래 현황 */
+    .trade-status-box {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border: 1px solid #dfe3e8;
+        border-radius: 6px;
+        padding: 14px 0;
+    }
+
+    .trade-status-item {
+        text-align: center;
+        border-right: 1px solid #e5e8eb;
+    }
+
+    .trade-status-item:last-child {
+        border-right: 0;
+    }
+
+    .trade-name {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .trade-count {
+        font-size: 23px;
+        font-weight: 700;
+        color: #1267e8;
+    }
+
+    .trade-card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .trade-card .trade-history-btn {
+            width: auto;
+            margin: auto 22px 22px;
+    }
+
+    .trade-history-btn {
+        width: 100%;
+        height: 43px;
+        border: 1px solid #1267e8;
+        border-radius: 5px;
+        background: white;
+        color: #1267e8;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    /* 인증 */
+    .verify-list {
+        border: 1px solid #dfe3e8;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .verify-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 58px;
+        padding: 0 18px;
+        border-bottom: 1px solid #e5e8eb;
+    }
+
+    .verify-row:last-child {
+        border-bottom: none;
+    }
+
+    .verify-badge {
+        padding: 7px 14px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .verified {
+        color: #1267e8;
+        background: #edf4ff;
+    }
+
+    .not-verified {
+        color: #666;
+        background: #f1f2f4;
+    }
+
+    .verify-manage-area {
+        padding: 12px;
+        background: #ffffff;
+    }
+
+    .verify-manage-btn {
+        width: 100%;
+        height: 44px;
+        border: 1px solid #d8e0ea;
+        border-radius: 6px;
+        background: #ffffff;
+        color: #3f4752;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.15s;
+    }
+
+        .verify-manage-btn:hover {
+            border-color: #1267e8;
+            color: #1267e8;
+            background: #f7faff;
+        }
+
+    @@media (max-width: 900px) {
+        .profile-content {
+            grid-template-columns: 1fr;
+        }
+
+        .mypage-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="mypage-wrap">
+
+    <h1 class="mypage-title">마이페이지</h1>
+
+    <!-- 프로필 / 내 정보 -->
+    <section class="mypage-card profile-card">
+
+        <div class="card-title">
+            <div class="title-icon">♙</div>
+            프로필 / 내 정보
+        </div>
+
+        <div class="profile-content">
+
+            <div>
+                <div class="profile-info-row">
+                    <span class="info-label">닉네임</span>
+                    <span class="info-value">@Model.Nickname</span>
+                </div>
+
+                <div class="profile-info-row">
+                    <span class="info-label">이메일</span>
+                    <span class="info-value">@MaskEmail(Model.Email)</span>
+                </div>
+
+                <div class="profile-info-row">
+                    <span class="info-label">휴대폰번호</span>
+                    <span class="info-value">@MaskPhone(Model.PhoneNumber)</span>
+                </div>
+            </div>
+
+            <div>
+                <div class="profile-info-row">
+                    <span class="info-label">상인등급</span>
+                    <span class="info-value">@Model.MerchantGradeName</span>
+                </div>
+
+                <div class="profile-info-row">
+                    <span class="info-label">신뢰도</span>
+                    <span class="info-value">@Model.TrustScore 점</span>
+                </div>
+            </div>
+
+            <div class="profile-buttons">
+                <a asp-controller="MyPage"
+                   asp-action="ConfirmPassword"
+                   class="mypage-btn btn-primary-outline"
+                   style="display:flex; align-items:center; justify-content:center; text-decoration:none;">
+                    내 정보 수정
+                </a>
+
+                <a asp-controller="MyPage"
+                   asp-action="ChangePassword"
+                   class="mypage-btn btn-gray-outline"
+                   style="display:flex; align-items:center; justify-content:center; text-decoration:none;">
+                    비밀번호 변경
+                </a>
+            </div>
+
+        </div>
+
+        <div class="profile-notice">
+            ● 개인정보 상세 확인 및 수정은 비밀번호 확인 후 가능합니다.
+        </div>
+
+    </section>
+
+
+    <!-- 포인트 / 판매대금 -->
+    <div class="mypage-grid">
+
+        <section class="mypage-card">
+
+            <div class="card-title">
+                <div class="title-icon">P</div>
+                보유 포인트
+            </div>
+
+            <div class="money-row">
+                <span>사용 가능 포인트</span>
+                <span class="money-value">
+                    @Model.AvailablePointBalance.ToString("N0") P
+                </span>
+            </div>
+
+            <div class="money-row">
+                <span>동결 포인트</span>
+                <span class="money-value gray">
+                    @Model.FrozenPointBalance.ToString("N0") P
+                </span>
+            </div>
+
+            <hr class="card-divider" />
+
+            <div class="card-bottom-menu">
+                <a asp-controller="MyPage"
+                   asp-action="PointCharge"
+                   class="bottom-menu-btn charge-btn"
+                   style="display:flex; align-items:center; justify-content:center; text-decoration:none;">
+                    ＋ 포인트 충전
+                </a>
+
+                <a asp-controller="MyPage"
+                   asp-action="PointHistory"
+                   class="bottom-menu-btn"
+                   style="display:flex; align-items:center; justify-content:center; text-decoration:none;">
+                    포인트 내역
+                </a>
+            </div>
+
+        </section>
+
+
+        <section class="mypage-card">
+
+            <div class="card-title">
+                <div class="title-icon">₩</div>
+                판매대금
+
+                <span class="coming-soon">
+                    추후 구현 예정
+                </span>
+            </div>
+
+            <div class="money-row">
+                <span>정산 가능 금액</span>
+                <span class="money-value">
+                    @Model.AvailableSettlementAmount.ToString("N0")원
+                </span>
+            </div>
+
+            <div class="money-row">
+                <span>정산 대기</span>
+                <span class="money-value gray">
+                    @Model.PendingSettlementAmount.ToString("N0")원
+                </span>
+            </div>
+
+            <hr class="card-divider" />
+
+            <div class="card-bottom-menu">
+                <button type="button"
+                        class="bottom-menu-btn">
+                    정산 내역 〉
+                </button>
+
+                <button type="button"
+                        class="bottom-menu-btn">
+                    출금 신청 〉
+                </button>
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- 거래현황 / 인증현황 -->
+    <div class="mypage-grid">
+
+        <section class="mypage-card trade-card">
+
+            <div class="card-title">
+                <div class="title-icon">▥</div>
+                거래 현황
+            </div>
+
+            <div class="trade-status-box">
+
+                <div class="trade-status-item">
+                    <div class="trade-name">진행중</div>
+                    <div class="trade-count">
+                        @Model.InProgressTradeCount
+                    </div>
+                </div>
+
+                <div class="trade-status-item">
+                    <div class="trade-name">완료</div>
+                    <div class="trade-count">
+                        @Model.CompletedTradeCount
+                    </div>
+                </div>
+
+                <div class="trade-status-item">
+                    <div class="trade-name">취소</div>
+                    <div class="trade-count">
+                        @Model.CancelledTradeCount
+                    </div>
+                </div>
+
+            </div>
+
+            <a asp-controller="Trades"
+               asp-action="History"
+               class="trade-history-btn"
+               style="text-decoration:none; display:flex; align-items:center; justify-content:center;">
+                내 거래내역 보기 &gt;
+            </a>
+
+        </section>
+
+
+        <section class="mypage-card">
+
+            <div class="card-title">
+                <div class="title-icon">♢</div>
+                인증 현황
+            </div>
+
+            <div class="verify-list">
+
+                <div class="verify-row">
+                    <span>이메일 인증</span>
+
+                    @if (Model.IsEmailVerified)
+                    {
+                        <span class="verify-badge verified">
+                            ● 인증 완료
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="verify-badge not-verified">
+                            × 미인증
+                        </span>
+                    }
+                </div>
+
+                <div class="verify-row">
+                    <span>휴대폰 인증</span>
+
+                    @if (Model.IsPhoneVerified)
+                    {
+                        <span class="verify-badge verified">
+                            ● 인증 완료
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="verify-badge not-verified">
+                            × 미인증
+                        </span>
+                    }
+                </div>
+
+                <div class="verify-manage-area">
+                    <button type="button" class="verify-manage-btn">
+                        인증 관리 〉
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>

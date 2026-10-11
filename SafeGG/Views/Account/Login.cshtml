@@ -1,0 +1,118 @@
+﻿@model SafeGG.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "로그인";
+    ViewData["BodyClass"] = "account-page";
+    ViewData["SidebarActive"] = "home";
+    Layout = "_PortalLayout";
+}
+
+<div class="account-wrap">
+        <section class="account-brand-panel">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="account-logo"
+               aria-label="SafeGG 메인 화면으로 이동">
+                <span class="account-logo-mark">S</span>
+                <span class="account-logo-text">Safe<strong>GG</strong></span>
+            </a>
+
+            <div class="account-brand-copy">
+                <span class="account-eyebrow">SAFE TRUST SYSTEM</span>
+                <h1>안전한 게임 아이템 거래의 시작</h1>
+                <p>
+                    상인등급과 SAFE 신뢰도, 거래 단계 기록을 기반으로
+                    더욱 안전하게 거래하세요.
+                </p>
+            </div>
+
+            <div class="account-security-note">
+                <span>✓</span>
+                비밀번호는 암호화되어 안전하게 관리됩니다.
+            </div>
+        </section>
+
+        <section class="account-form-panel">
+            <div class="account-card">
+                <div class="account-card-head">
+                    <h2>로그인</h2>
+                    <p>가입한 이메일과 비밀번호를 입력해주세요.</p>
+                </div>
+
+                @if (TempData["LoginNotice"] is string noticeMessage)
+                {
+                    <div class="account-alert success" role="alert">
+                        @noticeMessage
+                    </div>
+                }
+
+                <form asp-controller="Account"
+                      asp-action="Login"
+                      method="post"
+                      class="account-form">
+
+                    <input asp-for="ReturnUrl" type="hidden" />
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="account-validation-summary">
+                    </div>
+
+                    @if (ViewBag.ShowEmailVerificationLink == true)
+                    {
+                        <div class="mt-2">
+                            <a asp-action="VerifyEmail"
+                               asp-route-email="@Model.Email"
+                               class="email-verify-link">
+                                이메일 인증하러 가기 →
+                            </a>
+                        </div>
+                    }
+
+                    <div class="account-field">
+                        <label asp-for="Email"></label>
+                        <input asp-for="Email"
+                               type="email"
+                               autocomplete="email"
+                               placeholder="example@email.com" />
+                        <span asp-validation-for="Email"></span>
+                    </div>
+
+                    <div class="account-field">
+                        <label asp-for="Password"></label>
+                        <input asp-for="Password"
+                               autocomplete="current-password"
+                               placeholder="비밀번호를 입력해주세요." />
+                        <span asp-validation-for="Password"></span>
+                    </div>
+
+                    <label class="remember-check">
+                        <input asp-for="RememberMe" />
+                        <span>로그인 상태 유지</span>
+                    </label>
+
+                    <button type="submit" class="account-primary-button">
+                        로그인
+                    </button>
+                </form>
+
+                <div class="account-divider"><span>또는</span></div>
+
+                <div class="account-link-row">
+                    <span>아직 SafeGG 회원이 아니신가요?</span>
+                    <a asp-controller="Account" asp-action="Register">
+                        회원가입
+                    </a>
+                </div>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="account-back-link">
+                    ← 메인 화면으로 돌아가기
+                </a>
+            </div>
+        </section>
+    </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

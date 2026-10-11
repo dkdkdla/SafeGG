@@ -1,0 +1,15 @@
+SafeGG 아이템/경매 최신 테마 복구 (2026-09-14)
+
+원인
+- LATEST_DESIGN_SYNC 단계에서 collaborator 원본 items.css / auctions.css를 직접 사용하고
+  프로젝트 전용 보완 스타일을 *-functional.css로 분리하면서,
+  그 전에 추가되어 있던 theme-wuxia 최신 진홍색 테마 override 블록이 빠짐.
+- 그 결과 #3cb371 기반 초록 버튼과 이전 카드 스타일이 다시 노출됨.
+
+복구
+- SafeGG_theme_fixed.zip에서 정상 동작하던 통합 items.css / auctions.css 복원.
+- Items: Index / Details / Create / Edit는 통합 items.css만 로드.
+- Auctions: Index / Details / Bid는 통합 auctions.css만 로드.
+- CSS는 asp-append-version으로 캐시 무효화.
+- 현재 게시판 기능, Ranking Razor 수정, Controller/Model/DB 로직은 그대로 유지.
+- 5열 카드 레이아웃, 리스트 보기, 이미지/타이머/기능 스타일 포함.

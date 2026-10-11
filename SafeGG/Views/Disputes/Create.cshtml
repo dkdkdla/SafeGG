@@ -1,0 +1,252 @@
+@model SafeGG.ViewModels.DisputeCreateViewModel
+@{
+    ViewData["Title"] = "거래 신고 접수";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "disputes";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/board.css"
+          asp-append-version="true" />
+}
+
+<section class="board-page">
+    <div class="board-header">
+        <div>
+            <span class="board-eyebrow">DISPUTE CENTER</span>
+            <h2>거래 신고 접수</h2>
+            <p>
+                내가 구매자 또는 판매자로 참여한 미완료 거래를 선택해 신고할 수 있습니다.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="board-btn secondary">
+            목록으로
+        </a>
+    </div>
+
+    <div class="board-guide-box">
+        <strong>거래 신고 방식</strong>
+        <p>
+            신고할 거래를 선택하면 상대방이 자동으로 신고 대상으로 지정됩니다.
+            구매자는 판매자를, 판매자는 구매자를 신고하게 됩니다.
+        </p>
+        <p>
+            판매자가 아이템을 전달했지만 구매자가 악의적으로 거래 완료 확인을 하지 않는 경우,
+            전달 화면이나 게임 내 전달 내역 등의 이미지를 증거로 첨부해 주세요.
+        </p>
+    </div>
+
+    @if (Model.AvailableTrades.Count == 0)
+    {
+        <div class="board-alert warning">
+            현재 신고할 수 있는 미완료 거래가 없습니다.
+            최종 완료된 거래는 신고 선택 목록에서 제외됩니다.
+        </div>
+    }
+
+    <form asp-action="Create"
+          method="post"
+          enctype="multipart/form-data"
+          class="board-form-card">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="board-form-row">
+            <label asp-for="TradeId"></label>
+
+            <select asp-for="TradeId"
+                    id="tradeSelect">
+                <option value="">-- 미완료 거래를 선택해 주세요 --</option>
+
+                @foreach (var trade in Model.AvailableTrades)
+                {
+                    var statusText = trade.TradeStatus switch
+                    {
+                        "Requested" => "구매 요청",
+                        "Accepted" => "거래 진행 중",
+                        "WaitingConfirmation" => "구매확정 대기",
+                        "Cancelled" => "취소됨",
+                        _ => trade.TradeStatus
+                    };
+                    var amountText = trade.TradeAmount.ToString("N0");
+                    var requestedText = trade.RequestedAt.ToString("yyyy.MM.dd HH:mm");
+                    var deliveredText = trade.DeliveredAt?.ToString("yyyy.MM.dd HH:mm") ?? "-";
+
+                    <option value="@trade.TradeId"
+                            data-item="@trade.ItemName"
+                            data-counterparty="@trade.CounterpartyNickname"
+                            data-counterparty-role="@trade.CounterpartyRole"
+                            data-my-role="@trade.CurrentUserRole"
+                            data-status="@statusText"
+                            data-amount="@amountText"
+                            data-requested="@requestedText"
+                            data-delivered="@deliveredText">
+                        #@trade.TradeId | @trade.ItemName | 상대: @trade.CounterpartyNickname (@trade.CounterpartyRole) | @statusText | @trade.TradeAmount.ToString("N0") P
+                    </option>
+                }
+            </select>
+
+            <span asp-validation-for="TradeId"
+                  class="text-danger"></span>
+        </div>
+
+        <div id="tradeSummary"
+             class="trade-report-summary"
+             hidden>
+            <div>
+                <span>상품</span>
+                <strong id="summaryItem">-</strong>
+            </div>
+            <div>
+                <span>내 역할</span>
+                <strong id="summaryMyRole">-</strong>
+            </div>
+            <div>
+                <span>신고 대상</span>
+                <strong id="summaryCounterparty">-</strong>
+            </div>
+            <div>
+                <span>현재 상태</span>
+                <strong id="summaryStatus">-</strong>
+            </div>
+            <div>
+                <span>거래 금액</span>
+                <strong id="summaryAmount">-</strong>
+            </div>
+            <div>
+                <span>전달 완료 시각</span>
+                <strong id="summaryDelivered">-</strong>
+            </div>
+        </div>
+
+        <div class="board-form-row">
+            <label asp-for="Reason"></label>
+            <input asp-for="Reason"
+                   placeholder="예: 판매자가 아이템을 전달하지 않았습니다. / 구매자가 전달 후에도 완료 확인을 하지 않습니다." />
+            <span asp-validation-for="Reason"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="board-form-row">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description"
+                      rows="10"
+                      placeholder="발생 시점, 거래 과정, 상대방과의 대화 내용, 아이템 전달 여부 등을 구체적으로 작성해 주세요."></textarea>
+            <span asp-validation-for="Description"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="board-form-row">
+            <label asp-for="EvidenceImage"></label>
+
+            <div class="evidence-upload-box">
+                <input asp-for="EvidenceImage"
+                       id="evidenceImage"
+                       type="file"
+                       accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+
+                <p class="evidence-help">
+                    JPG / JPEG / PNG / WEBP, 최대 5MB · 판매자의 경우 아이템 전달 완료 화면을 첨부하면 운영진 판단에 도움이 됩니다.
+                </p>
+
+                <div id="evidencePreviewWrap"
+                     class="evidence-preview-wrap"
+                     hidden>
+                    <img id="evidencePreview"
+                         class="evidence-preview"
+                         alt="선택한 증거 이미지 미리보기" />
+                    <span id="evidenceFileName"></span>
+                </div>
+            </div>
+
+            <span asp-validation-for="EvidenceImage"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="board-form-actions">
+            <a asp-action="Index"
+               class="board-btn secondary">
+                취소
+            </a>
+
+            <button type="submit"
+                    class="board-btn">
+                신고 접수
+            </button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        (() => {
+            const tradeSelect = document.getElementById('tradeSelect');
+            const summary = document.getElementById('tradeSummary');
+
+            const summaryItem = document.getElementById('summaryItem');
+            const summaryMyRole = document.getElementById('summaryMyRole');
+            const summaryCounterparty = document.getElementById('summaryCounterparty');
+            const summaryStatus = document.getElementById('summaryStatus');
+            const summaryAmount = document.getElementById('summaryAmount');
+            const summaryDelivered = document.getElementById('summaryDelivered');
+
+            function updateTradeSummary() {
+                if (!tradeSelect) return;
+
+                const option = tradeSelect.options[tradeSelect.selectedIndex];
+
+                if (!option || !option.value) {
+                    summary.hidden = true;
+                    return;
+                }
+
+                summaryItem.textContent = option.dataset.item || '-';
+                summaryMyRole.textContent = option.dataset.myRole || '-';
+                summaryCounterparty.textContent = `${option.dataset.counterparty || '-'} (${option.dataset.counterpartyRole || '-'})`;
+                summaryStatus.textContent = option.dataset.status || '-';
+                summaryAmount.textContent = `${option.dataset.amount || '0'} P`;
+                summaryDelivered.textContent = option.dataset.delivered || '-';
+
+                summary.hidden = false;
+            }
+
+            tradeSelect?.addEventListener('change', updateTradeSummary);
+            updateTradeSummary();
+
+            const imageInput = document.getElementById('evidenceImage');
+            const previewWrap = document.getElementById('evidencePreviewWrap');
+            const preview = document.getElementById('evidencePreview');
+            const fileName = document.getElementById('evidenceFileName');
+            let previewUrl = null;
+
+            imageInput?.addEventListener('change', () => {
+                const file = imageInput.files?.[0];
+
+                if (previewUrl) {
+                    URL.revokeObjectURL(previewUrl);
+                    previewUrl = null;
+                }
+
+                if (!file) {
+                    previewWrap.hidden = true;
+                    preview.removeAttribute('src');
+                    fileName.textContent = '';
+                    return;
+                }
+
+                previewUrl = URL.createObjectURL(file);
+                preview.src = previewUrl;
+                fileName.textContent = file.name;
+                previewWrap.hidden = false;
+            });
+        })();
+    </script>
+}

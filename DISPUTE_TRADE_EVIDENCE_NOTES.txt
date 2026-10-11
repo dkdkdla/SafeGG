@@ -1,0 +1,39 @@
+SafeGG 거래 기반 신고 / 증거 이미지 기능 수정 내용
+
+1. 신고 등록 방식 변경
+- URL 직접 입력 방식 제거
+- 로그인 사용자가 구매자 또는 판매자로 참여한 Trades 데이터 중 TradeStatus != "Completed" 거래를 DB에서 조회
+- 거래 선택 시 반대편 사용자를 신고 대상(TargetUserId)으로 자동 설정
+  * 신고자가 구매자: TargetUserId = SellerId
+  * 신고자가 판매자: TargetUserId = BuyerId
+- 선택 거래의 TradeId, ItemId, AuctionId도 Reports에 함께 저장
+
+2. 악의적 구매자 신고 지원
+- 판매자가 SellerComplete 처리하여 WaitingConfirmation 상태가 된 뒤 구매자가 완료 확인을 하지 않는 경우에도 신고 가능
+- 신고 상세에서 DeliveredAt, 거래 상태, 구매자/판매자, 거래 금액을 함께 확인 가능
+- 자동 제재는 하지 않고 운영진 검토용 신고 근거를 저장함
+- 기존 Penalties.ReportId + Reports.TargetUserId 구조를 통해 운영진이 신고 대상 사용자에게 제재를 연결할 수 있음
+
+3. 증거 이미지 업로드
+- JPG / JPEG / PNG / WEBP
+- 최대 5MB
+- wwwroot/uploads/report-evidence 폴더를 런타임에 자동 생성
+- 파일명은 GUID로 생성
+- Reports.EvidenceUrl에 /uploads/report-evidence/... 경로 저장
+- 신고 상세에서 이미지 표시 및 원본 열기 지원
+
+4. DB 변경 여부
+- 추가 DB 컬럼/테이블 필요 없음
+- 기존 Reports.TradeId, TargetUserId, ItemId, AuctionId, EvidenceUrl 사용
+
+5. 변경 파일
+- SafeGG/Controllers/DisputesController.cs
+- SafeGG/ViewModels/BoardPostViewModel.cs
+- SafeGG/Views/Disputes/Index.cshtml
+- SafeGG/Views/Disputes/Create.cshtml
+- SafeGG/Views/Disputes/Details.cshtml
+- SafeGG/wwwroot/css/board.css
+
+6. 유지한 기존 작업
+- 아이템/경매 최신 디자인 파일은 변경하지 않음
+- Ranking/Index.cshtml의 Razor 오류 수정(for 방식) 유지

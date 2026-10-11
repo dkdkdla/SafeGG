@@ -1,0 +1,75 @@
+@model SafeGG.ViewModels.SupportInquiryAnswerViewModel
+@{
+    ViewData["Title"] = "문의 답변";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "support";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/board.css"
+          asp-append-version="true" />
+}
+
+<section class="board-page">
+    <div class="board-header">
+        <div>
+            <span class="board-eyebrow">ADMIN SUPPORT</span>
+            <h2>문의 답변</h2>
+            <p>문의 내용을 확인하고 운영팀 답변을 등록합니다.</p>
+        </div>
+
+        <a asp-action="AdminInquiries"
+           class="board-btn secondary">
+            문의 관리
+        </a>
+    </div>
+
+    <div class="support-original-inquiry">
+        <div class="support-original-meta">
+            <span class="board-category">@Model.Category</span>
+            <span>문의자 @Model.UserNickname</span>
+            <span>@Model.CreatedAt.ToString("yyyy.MM.dd HH:mm")</span>
+        </div>
+        <h3>@Model.Title</h3>
+        <p class="preline">@Model.Content</p>
+    </div>
+
+    <form asp-action="Answer"
+          method="post"
+          class="board-form-card">
+
+        @Html.AntiForgeryToken()
+        <input asp-for="InquiryId" type="hidden" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="board-form-row">
+            <label asp-for="Answer"></label>
+            <textarea asp-for="Answer"
+                      rows="12"
+                      maxlength="4000"
+                      placeholder="이용자에게 전달할 답변을 입력해 주세요."></textarea>
+            <span asp-validation-for="Answer"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="board-form-actions">
+            <a asp-action="InquiryDetails"
+               asp-route-id="@Model.InquiryId"
+               class="board-btn secondary">
+                취소
+            </a>
+
+            <button type="submit"
+                    class="board-btn">
+                답변 저장
+            </button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

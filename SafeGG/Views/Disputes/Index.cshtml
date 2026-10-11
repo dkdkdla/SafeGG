@@ -1,0 +1,104 @@
+@model IEnumerable<SafeGG.Models.Report>
+@{
+    ViewData["Title"] = "신고 접수";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "disputes";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/board.css"
+          asp-append-version="true" />
+}
+
+<section class="board-page">
+    <div class="board-header">
+        <div>
+            <span class="board-eyebrow">DISPUTE CENTER</span>
+            <h2>신고 접수</h2>
+            <p>내가 참여한 미완료 거래를 신고하고 처리 상태를 확인할 수 있습니다.</p>
+        </div>
+
+        <a asp-action="Create"
+           class="board-btn">
+            + 거래 신고
+        </a>
+    </div>
+
+    @if (TempData["BoardMessage"] is string message)
+    {
+        <div class="board-alert success">
+            @message
+        </div>
+    }
+
+    <div class="board-table-wrap">
+        <table class="board-table">
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>거래</th>
+                    <th>신고 대상</th>
+                    <th>신고 사유</th>
+                    <th>상태</th>
+                    <th>접수일</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.ReportId</td>
+                            <td>
+                                @if (item.TradeId.HasValue)
+                                {
+                                    <span class="board-category">#@item.TradeId</span>
+                                }
+                                else
+                                {
+                                    <span>-</span>
+                                }
+                            </td>
+                            <td>@(item.TargetUser?.Nickname ?? "-")</td>
+                            <td class="board-title-cell">
+                                <a asp-action="Details"
+                                   asp-route-id="@item.ReportId">
+                                    @item.Reason
+                                </a>
+                            </td>
+                            <td>
+                                <span class="board-status @item.ReportStatus.ToLowerInvariant()">
+                                    @StatusText(item.ReportStatus)
+                                </span>
+                            </td>
+                            <td>@item.CreatedAt.ToString("yyyy.MM.dd HH:mm")</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6"
+                            class="board-empty">
+                            아직 접수한 신고가 없습니다.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@functions {
+    string StatusText(string value) => value switch
+    {
+        "Received" => "접수",
+        "Reviewing" => "검토 중",
+        "Completed" => "처리 완료",
+        "Rejected" => "기각",
+        _ => value
+    };
+}

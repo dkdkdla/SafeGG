@@ -1,0 +1,104 @@
+@model string
+@{
+    var active = Model ?? "";
+}
+
+<!-- 좁은 화면에서만 보이는 상단바: 왼쪽(메뉴) / 오른쪽(정보 패널) 토글 버튼 -->
+<div class="mobile-topbar">
+
+    <button type="button"
+            class="sidebar-toggle"
+            aria-label="메뉴 열기"
+            aria-controls="safeggSidebar"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <span class="mobile-topbar-title">SafeGG</span>
+
+    <button type="button"
+            class="panel-toggle"
+            aria-label="정보 패널 열기"
+            aria-controls="safeggRightPanel"
+            aria-expanded="false">
+        ⓘ
+    </button>
+
+</div>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar" id="safeggSidebar">
+
+    <a href="/"
+       class="logo-area"
+       aria-label="SafeGG 메인 화면으로 이동">
+
+        <div class="logo-mark">S</div>
+
+        <div class="logo-hanja">信義安全</div>
+
+        <div class="logo-copy">
+            <h1>Safe<span>GG</span></h1>
+            <p>
+                신뢰 기반 게임 자산<br />
+                안전거래 플랫폼
+            </p>
+        </div>
+
+    </a>
+
+
+    <nav class="side-menu" aria-label="주요 메뉴">
+
+        <a class="@(active == "home" ? "active" : "")" href="/">
+            <span class="menu-icon"></span>
+            메인 홈
+        </a>
+
+        <a class="@(active == "items" ? "active" : "")" href="/Items">
+            <span class="menu-icon"></span>
+            아이템 마켓
+        </a>
+
+        <a class="@(active == "auctions" ? "active" : "")" href="/Auctions">
+            <span class="menu-icon"></span>
+            경매 거래
+        </a>
+
+        <a class="@(active == "disputes" ? "active" : "")" href="/Disputes">
+            <span class="menu-icon"></span>
+            신고 접수
+        </a>
+
+        <a class="@(active == "reports" ? "active" : "")" href="/Reports">
+            <span class="menu-icon"></span>
+            제재 현황
+        </a>
+
+        <a class="@(active == "support" ? "active" : "")" href="/Support">
+            <span class="menu-icon"></span>
+            고객센터
+        </a>
+
+        <a class="@(active == "notice" ? "active" : "")" href="/Notice">
+            <span class="menu-icon"></span>
+            이벤트 / 공지
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-info">
+        <div class="sidebar-info-title">
+            <span>✓</span>
+            <strong>SAFE 거래 원칙</strong>
+        </div>
+        <p>
+            모든 거래는 상인 신뢰도와
+            거래 단계 기록을 기반으로
+            안전하게 진행됩니다.
+        </p>
+    </div>
+
+</aside>

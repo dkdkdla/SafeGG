@@ -1,0 +1,25 @@
+SafeGG 목록 스타일 재동기화 (2026-09-13)
+
+기준: SafeGG_5column_cards.zip
+비교: SafeGG (2)(1).zip 디자인 작업본
+
+적용 내용
+1. Items/Index.cshtml
+   - 디자인 작업본의 그리드/리스트 보기 전환 버튼 UI 반영
+   - 기존 서버 검색/정렬 기능 유지
+   - 카드형/목록형 전환은 기존 view 파라미터 사용
+   - 페이지네이션 UI를 디자인 방식으로 변경(한 페이지 10개)
+
+2. Auctions/Index.cshtml
+   - 디자인 작업본의 그리드/리스트 보기 전환 버튼 UI 반영
+   - 기존 경매 상태/정렬/검색/현재가/타이머 기능 유지
+   - 페이지네이션 UI 추가(한 페이지 10개)
+
+3. items.css / auctions.css
+   - 디자인본은 이미지가 카드 바로 아래에 있는 구조였으나 현재 기능본은 이미지 래퍼를 사용함
+   - 현재 DOM 구조(item-card-image, auction-card-image, auction-card-body)에 디자인본의 컴팩트 목록 스타일을 맞춰 재작성
+   - 카드형 데스크톱 5열 레이아웃은 이전 요청대로 유지
+
+4. CSS 버전
+   - items.css?v=1012
+   - auctions.css?v=1012

@@ -1,0 +1,895 @@
+@model IEnumerable<SafeGG.Models.Trade>
+
+@{
+    ViewData["Title"] = "내 거래내역";
+
+    long currentUserId = ViewBag.CurrentUserId;
+
+    var trades = Model.ToList();
+
+    var difficultyByTrade =
+        ViewBag.DifficultyByTrade as Dictionary<long, string>
+        ?? new Dictionary<long, string>();
+
+    var gameOptions = trades
+        .Where(t => t.Item?.Game != null)
+        .Select(t => new
+        {
+            GameId = t.Item!.GameId,
+            GameName = t.Item.Game!.GameName
+        })
+        .Distinct()
+        .OrderBy(g => g.GameName)
+        .ToList();
+}
+
+<style>
+
+    .history-container {
+        max-width: 1180px;
+        margin: 35px auto 0;
+        padding: 0 20px;
+        box-sizing: border-box;
+        min-height: calc(100vh - 250px);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .history-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .history-subtitle {
+        color: #6b7280;
+        margin-bottom: 24px;
+    }
+
+
+    /* ================================
+           필터
+           ================================ */
+
+    .filter-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .game-filter {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .game-filter label {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+    .game-select {
+        min-width: 190px;
+        padding: 9px 12px;
+        border: 1px solid #cfd8e5;
+        border-radius: 7px;
+        background: #fff;
+    }
+
+    .type-filter {
+        display: flex;
+        gap: 7px;
+    }
+
+    .filter-btn {
+        border: 1px solid #d5deea;
+        background: #fff;
+        padding: 8px 17px;
+        border-radius: 7px;
+        cursor: pointer;
+    }
+
+        .filter-btn.active {
+            background: #0b2745;
+            color: #fff;
+            border-color: #0b2745;
+        }
+
+
+    /* ================================
+           압축형 거래 정보
+           ================================ */
+
+    .compact-summary {
+        border: 1px solid #dbe3ef;
+        border-radius: 9px;
+        background: #fff;
+        margin-bottom: 18px;
+        overflow: hidden;
+    }
+
+    .summary-line {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 18px;
+        gap: 25px;
+    }
+
+        .summary-line + .summary-line {
+            border-top: 1px solid #e4eaf2;
+        }
+
+    .summary-label {
+        width: 105px;
+        flex-shrink: 0;
+        font-weight: 700;
+    }
+
+    .summary-value {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+        .summary-value strong {
+            margin-left: 4px;
+            color: #0b63f6;
+            font-size: 16px;
+        }
+
+    .difficulty-note {
+        color: #7b8492;
+        font-size: 12px;
+        margin-left: auto;
+    }
+
+
+    /* ================================
+           거래 목록
+           ================================ */
+
+    .history-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        background: #fff;
+        border: 1px solid #dbe3ef;
+    }
+
+        .history-table th {
+            background: #edf4fd;
+            padding: 13px 6px;
+            font-size: 13px;
+            border-bottom: 1px solid #dbe3ef;
+            text-align: center;
+        }
+
+        .history-table td {
+            padding: 14px 6px;
+            text-align: center;
+            border-bottom: 1px solid #e8edf4;
+            font-size: 13px;
+        }
+
+    .history-row {
+        cursor: pointer;
+    }
+
+        .history-row:hover {
+            background: #f7faff;
+        }
+
+    .type-badge {
+        font-weight: 700;
+        color: #0b63f6;
+    }
+
+    .difficulty-badge {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 14px;
+        background: #eef4ff;
+        color: #0b63f6;
+        font-weight: 700;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 14px;
+        background: #eef3f8;
+        font-weight: 600;
+    }
+
+    .empty-row td {
+        padding: 35px;
+        color: #777;
+        text-align: center;
+    }
+
+    .pagination-area {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        margin-top: auto;
+        padding-top: 40px;
+    }
+
+    .page-btn {
+        min-width: 34px;
+        height: 34px;
+        padding: 0 10px;
+        border: 1px solid #d5deea;
+        background: #fff;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .page-btn.active {
+            background: #0b2745;
+            color: #fff;
+            border-color: #0b2745;
+        }
+
+    .page-btn:disabled {
+            color: #aaa;
+            cursor: default;
+            background: #f5f5f5;
+        }
+
+    .back-area {
+        margin-top: 20px;
+        padding-bottom: 20px;
+        text-align: center;
+    }
+
+    .back-btn {
+        display: inline-block;
+        padding: 9px 18px;
+        border: 1px solid #cfd8e5;
+        border-radius: 7px;
+        text-decoration: none;
+        color: #222;
+    }
+
+</style>
+
+
+<div class="history-container">
+
+    <div class="history-title">
+        내 거래내역
+    </div>
+
+    <div class="history-subtitle">
+        게임별 거래 경험과 구매·판매 거래의 진행 상태를 확인할 수 있습니다.
+    </div>
+
+
+    <!-- ================================
+         게임 + 구매/판매 필터
+         ================================ -->
+
+    <div class="filter-toolbar">
+
+        <div class="game-filter">
+
+            <label for="gameFilter">
+                게임
+            </label>
+
+            <select id="gameFilter"
+                    class="game-select">
+
+                <option value="all">
+                    전체 게임
+                </option>
+
+                @foreach (var game in gameOptions)
+                {
+                    <option value="@game.GameId">
+                        @game.GameName
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+
+        <div class="type-filter">
+
+            <button type="button"
+                    class="filter-btn active"
+                    data-filter="all">
+                전체
+            </button>
+
+            <button type="button"
+                    class="filter-btn"
+                    data-filter="purchase">
+                구매
+            </button>
+
+            <button type="button"
+                    class="filter-btn"
+                    data-filter="sale">
+                판매
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================
+         압축형 현황
+         ================================ -->
+
+    <div class="compact-summary">
+
+        <div class="summary-line">
+
+            <div class="summary-label">
+                거래 현황
+            </div>
+
+            <div class="summary-value">
+                전체
+                <strong id="totalCount">0건</strong>
+            </div>
+
+            <div class="summary-value">
+                진행중
+                <strong id="progressCount">0건</strong>
+            </div>
+
+            <div class="summary-value">
+                완료
+                <strong id="completedCount">0건</strong>
+            </div>
+
+            <div class="summary-value">
+                취소
+                <strong id="cancelledCount">0건</strong>
+            </div>
+
+        </div>
+
+
+        <div class="summary-line">
+
+            <div class="summary-label">
+                단계 경험
+            </div>
+
+            <div class="summary-value">
+                입문
+                <strong id="beginnerCount">-</strong>
+            </div>
+
+            <div class="summary-value">
+                중수
+                <strong id="intermediateCount">-</strong>
+            </div>
+
+            <div class="summary-value">
+                고수
+                <strong id="expertCount">-</strong>
+            </div>
+
+            <div class="summary-value">
+                절정
+                <strong id="masterCount">-</strong>
+            </div>
+
+            <div class="summary-value">
+                천하
+                <strong id="heavenCount">-</strong>
+            </div>
+
+            <div id="difficultyNote"
+                 class="difficulty-note">
+                게임을 선택하면 단계별 경험이 표시됩니다.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================
+         거래 목록
+         ================================ -->
+
+    <table class="history-table">
+
+        <thead>
+            <tr>
+                <th>구분</th>
+                <th>게임</th>
+                <th>상품명</th>
+                <th>거래방식</th>
+                <th>상대방</th>
+                <th>거래금액</th>
+                <th>거래 단계</th>
+                <th>진행 상태</th>
+                <th>거래일</th>
+            </tr>
+        </thead>
+
+
+        <tbody>
+
+            @foreach (var trade in trades)
+            {
+                bool isPurchase =
+                trade.BuyerId == currentUserId;
+
+                string tradeType =
+                isPurchase ? "purchase" : "sale";
+
+
+                string statusName =
+                trade.TradeStatus switch
+                {
+                    "Requested" => "거래 요청",
+                    "Accepted" => "거래중",
+                    "WaitingConfirmation" => "구매 확정 대기",
+                    "Completed" => "거래 완료",
+                    "Cancelled" => "거래 취소",
+                    _ => trade.TradeStatus
+                };
+
+
+                string tradeMethod =
+                trade.TradeType switch
+                {
+                    "Direct" => "일반 거래",
+                    "Auction" => "경매 거래",
+                    _ => trade.TradeType
+                };
+
+
+                string opponentName =
+                isPurchase
+                ? trade.Seller?.Nickname ?? "-"
+                : trade.Buyer?.Nickname ?? "-";
+
+
+                string difficultyName =
+                difficultyByTrade.ContainsKey(trade.TradeId)
+                ? difficultyByTrade[trade.TradeId]
+                : "기준 없음";
+
+
+                <tr class="history-row"
+                    data-type="@tradeType"
+                    data-game="@trade.Item?.GameId"
+                    data-status="@trade.TradeStatus"
+                    data-difficulty="@difficultyName"
+                    data-completed="@(trade.TradeStatus == "Completed" ? "true" : "false")"
+                    data-url="@Url.Action(
+                                            "Details",
+                                            "Trades",
+                                            new { id = trade.TradeId })">
+
+                <td>
+                    <span class="type-badge">
+                        @(isPurchase ? "구매" : "판매")
+                    </span>
+                </td>
+
+                    <td>
+                        @(trade.Item?.Game?.GameName ?? "-")
+                    </td>
+
+                    <td>
+                        @(trade.Item?.ItemName ?? "-")
+                    </td>
+
+                    <td>
+                        @tradeMethod
+                    </td>
+
+                    <td>
+                        @opponentName
+                    </td>
+
+                    <td>
+                        @trade.TradeAmount.ToString("N0")원
+                    </td>
+
+                    <td>
+                        <span class="difficulty-badge">
+                            @difficultyName
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status-badge">
+                            @statusName
+                        </span>
+                    </td>
+
+                    <td>
+                        @trade.CreatedAt.ToString("yyyy.MM.dd")
+                    </td>
+
+                </tr>
+                        }
+
+
+            <tr id="emptyFilterRow"
+                class="empty-row"
+                style="display:none;">
+
+                <td colspan="9">
+                    해당 거래내역이 없습니다.
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <div id="paginationArea"
+         class="pagination-area">
+    </div>
+
+    <div class="back-area">
+
+        <a asp-controller="MyPage"
+           asp-action="Index"
+           class="back-btn">
+            마이페이지로 돌아가기
+        </a>
+
+    </div>
+
+</div>
+
+
+<script>
+    const gameFilter = document.getElementById("gameFilter");
+    const typeButtons = document.querySelectorAll(".filter-btn");
+    const historyRows = Array.from(document.querySelectorAll(".history-row"));
+    const emptyFilterRow = document.getElementById("emptyFilterRow");
+    const paginationArea = document.getElementById("paginationArea");
+
+    let selectedType = "all";
+    let currentPage = 1;
+
+    const pageSize = 10;
+
+
+    function applyFilters(resetPage = true) {
+
+        const selectedGame = gameFilter.value;
+
+        const filteredRows = [];
+
+        let progressCount = 0;
+        let completedCount = 0;
+        let cancelledCount = 0;
+
+        let beginnerCount = 0;
+        let intermediateCount = 0;
+        let expertCount = 0;
+        let masterCount = 0;
+        let heavenCount = 0;
+
+
+        historyRows.forEach(function (row) {
+
+            const gameMatch =
+                selectedGame === "all" ||
+                row.dataset.game === selectedGame;
+
+            const typeMatch =
+                selectedType === "all" ||
+                row.dataset.type === selectedType;
+
+
+            if (gameMatch && typeMatch) {
+
+                filteredRows.push(row);
+
+                const status = row.dataset.status;
+
+
+                if (status === "Requested" ||
+                    status === "Accepted" ||
+                    status === "WaitingConfirmation") {
+
+                    progressCount++;
+                }
+
+                if (status === "Completed") {
+                    completedCount++;
+                }
+
+                if (status === "Cancelled") {
+                    cancelledCount++;
+                }
+
+
+                if (selectedGame !== "all" &&
+                    row.dataset.completed === "true") {
+
+                    const difficulty =
+                        row.dataset.difficulty;
+
+
+                    if (difficulty === "입문 거래") {
+                        beginnerCount++;
+                    }
+                    else if (difficulty === "중수 거래") {
+                        intermediateCount++;
+                    }
+                    else if (difficulty === "고수 거래") {
+                        expertCount++;
+                    }
+                    else if (difficulty === "절정 거래") {
+                        masterCount++;
+                    }
+                    else if (difficulty === "천하 거래") {
+                        heavenCount++;
+                    }
+                }
+            }
+
+
+            row.style.display = "none";
+        });
+
+
+        if (resetPage) {
+            currentPage = 1;
+        }
+
+
+        document.getElementById("totalCount").textContent =
+            filteredRows.length + "건";
+
+        document.getElementById("progressCount").textContent =
+            progressCount + "건";
+
+        document.getElementById("completedCount").textContent =
+            completedCount + "건";
+
+        document.getElementById("cancelledCount").textContent =
+            cancelledCount + "건";
+
+
+        if (selectedGame === "all") {
+
+            document.getElementById("beginnerCount").textContent = "-";
+            document.getElementById("intermediateCount").textContent = "-";
+            document.getElementById("expertCount").textContent = "-";
+            document.getElementById("masterCount").textContent = "-";
+            document.getElementById("heavenCount").textContent = "-";
+
+            document.getElementById("difficultyNote").textContent =
+                "게임을 선택하면 단계별 경험이 표시됩니다.";
+        }
+        else {
+
+            document.getElementById("beginnerCount").textContent =
+                beginnerCount + "회";
+
+            document.getElementById("intermediateCount").textContent =
+                intermediateCount + "회";
+
+            document.getElementById("expertCount").textContent =
+                expertCount + "회";
+
+            document.getElementById("masterCount").textContent =
+                masterCount + "회";
+
+            document.getElementById("heavenCount").textContent =
+                heavenCount + "회";
+
+            document.getElementById("difficultyNote").textContent =
+                "완료된 안전거래만 단계 경험에 반영됩니다.";
+        }
+
+
+        showPage(filteredRows);
+    }
+
+
+    function showPage(filteredRows) {
+
+        let totalPages =
+            Math.ceil(filteredRows.length / pageSize);
+
+        if (totalPages < 1) {
+            totalPages = 1;
+        }
+
+
+        if (currentPage > totalPages) {
+            currentPage = totalPages;
+        }
+
+
+        historyRows.forEach(function (row) {
+            row.style.display = "none";
+        });
+
+
+        if (filteredRows.length > 0) {
+
+            const startIndex =
+                (currentPage - 1) * pageSize;
+
+            const endIndex =
+                startIndex + pageSize;
+
+
+            filteredRows
+                .slice(startIndex, endIndex)
+                .forEach(function (row) {
+
+                    row.style.display = "";
+
+                });
+        }
+
+
+        if (emptyFilterRow) {
+
+            emptyFilterRow.style.display =
+                filteredRows.length === 0 ? "" : "none";
+        }
+
+
+        renderPagination(totalPages);
+    }
+
+
+    function createPageButton(text, disabled, clickAction, active = false) {
+
+        const button =
+            document.createElement("button");
+
+        button.type = "button";
+        button.className = "page-btn";
+        button.textContent = text;
+        button.disabled = disabled;
+
+
+        if (active) {
+            button.classList.add("active");
+        }
+
+
+        button.addEventListener("click", clickAction);
+
+        return button;
+    }
+
+
+    function renderPagination(totalPages) {
+
+        paginationArea.innerHTML = "";
+        paginationArea.style.display = "flex";
+
+
+        // <<
+        paginationArea.appendChild(
+            createPageButton(
+                "<<",
+                currentPage === 1,
+                function () {
+                    currentPage = 1;
+                    applyFilters(false);
+                }
+            )
+        );
+
+
+        // <
+        paginationArea.appendChild(
+            createPageButton(
+                "<",
+                currentPage === 1,
+                function () {
+
+                    if (currentPage > 1) {
+                        currentPage--;
+                        applyFilters(false);
+                    }
+                }
+            )
+        );
+
+
+        // 페이지 번호
+        for (let page = 1; page <= totalPages; page++) {
+
+            paginationArea.appendChild(
+                createPageButton(
+                    page.toString(),
+                    false,
+                    function () {
+                        currentPage = page;
+                        applyFilters(false);
+                    },
+                    page === currentPage
+                )
+            );
+        }
+
+
+        // >
+        paginationArea.appendChild(
+            createPageButton(
+                ">",
+                currentPage === totalPages,
+                function () {
+
+                    if (currentPage < totalPages) {
+                        currentPage++;
+                        applyFilters(false);
+                    }
+                }
+            )
+        );
+
+
+        // >>
+        paginationArea.appendChild(
+            createPageButton(
+                ">>",
+                currentPage === totalPages,
+                function () {
+                    currentPage = totalPages;
+                    applyFilters(false);
+                }
+            )
+        );
+    }
+
+
+    gameFilter.addEventListener("change", function () {
+        applyFilters(true);
+    });
+
+
+    typeButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            typeButtons.forEach(function (btn) {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            selectedType =
+                button.dataset.filter;
+
+            applyFilters(true);
+        });
+    });
+
+
+    historyRows.forEach(function (row) {
+
+        row.addEventListener("click", function () {
+
+            window.location.href =
+                row.dataset.url;
+        });
+    });
+
+
+    applyFilters(true);
+
+</script>

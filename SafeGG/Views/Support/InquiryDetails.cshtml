@@ -1,0 +1,107 @@
+@model SafeGG.Models.SupportInquiry
+@{
+    ViewData["Title"] = "문의 상세";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "support";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/board.css"
+          asp-append-version="true" />
+}
+
+<section class="board-page">
+    <div class="board-header">
+        <div>
+            <span class="board-eyebrow">SUPPORT DETAIL</span>
+            <h2>@Model.Title</h2>
+        </div>
+
+        <div class="board-header-actions">
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="AdminInquiries"
+                   class="board-btn secondary">
+                    문의 관리
+                </a>
+
+                <a asp-action="Answer"
+                   asp-route-id="@Model.InquiryId"
+                   class="board-btn">
+                    답변 등록
+                </a>
+            }
+            else
+            {
+                <a asp-action="MyInquiries"
+                   class="board-btn secondary">
+                    내 문의
+                </a>
+            }
+        </div>
+    </div>
+
+    @if (TempData["BoardMessage"] is string message)
+    {
+        <div class="board-alert success">@message</div>
+    }
+
+    <article class="board-detail-card">
+        <div class="board-detail-meta">
+            <span class="board-category">@Model.Category</span>
+            <span class="board-status @StatusClass(Model.Status)">
+                @StatusText(Model.Status)
+            </span>
+            <span>문의번호 #@Model.InquiryId</span>
+            @if (User.IsInRole("Admin"))
+            {
+                <span>문의자 @(Model.User?.Nickname ?? $"회원 #{Model.UserId}")</span>
+            }
+            <span>@Model.CreatedAt.ToString("yyyy.MM.dd HH:mm")</span>
+        </div>
+
+        <div class="board-detail-content">
+            <h3>문의 내용</h3>
+            <p class="preline">@Model.Content</p>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Answer))
+            {
+                <div class="admin-response support-answer-box">
+                    <div class="support-answer-head">
+                        <h3>운영팀 답변</h3>
+                        @if (Model.AnsweredAt.HasValue)
+                        {
+                            <span>@Model.AnsweredAt.Value.ToString("yyyy.MM.dd HH:mm")</span>
+                        }
+                    </div>
+                    <p class="preline">@Model.Answer</p>
+                </div>
+            }
+            else
+            {
+                <div class="support-waiting-box">
+                    <strong>답변 대기 중입니다.</strong>
+                    <p>운영팀에서 문의 내용을 확인한 뒤 답변을 등록하면 이 화면에서 확인할 수 있습니다.</p>
+                </div>
+            }
+        </div>
+    </article>
+</section>
+
+@functions {
+    string StatusText(string value) => value switch
+    {
+        "Received" => "접수",
+        "Reviewing" => "처리 중",
+        "Completed" => "답변 완료",
+        _ => value
+    };
+
+    string StatusClass(string value) => value switch
+    {
+        "Completed" => "completed",
+        "Reviewing" => "reviewing",
+        _ => "received"
+    };
+}

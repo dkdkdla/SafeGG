@@ -1,0 +1,8 @@
+@model SafeGG.ViewModels.BoardListViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "notice";
+}
+@section Styles { <link rel="stylesheet" href="~/css/board.css" asp-append-version="true" /> }
+<partial name="~/Views/Shared/_BoardList.cshtml" model="Model" />

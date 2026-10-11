@@ -1,0 +1,103 @@
+.item-market-search .market-filters {
+    flex: 0 0 100%;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 12px 10px 12px;
+    border-top: 1px dashed #f0cdd4;
+}
+
+.item-market-search .market-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+    .item-market-search .market-filter > span {
+        color: #8a5a63;
+        font-size: 13px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .item-market-search .market-filter select {
+        min-width: 130px;
+        min-height: 38px;
+        padding: 6px 10px;
+    }
+
+.item-market-search .market-filter-game input[type="text"] {
+    flex: 0 0 auto;
+    width: 190px;
+    min-width: 0;
+    min-height: 38px;
+    padding: 6px 10px;
+}
+
+.item-market-search .market-filter-price input {
+    flex: 0 0 auto;
+    width: 104px;
+    min-width: 0;
+    min-height: 38px;
+    padding: 6px 10px;
+    text-align: right;
+}
+
+.item-market-search .market-filter-price i,
+.item-market-search .market-filter-price em {
+    color: #8a5a63;
+    font-size: 13px;
+    font-style: normal;
+}
+
+.item-market-search .market-filter-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: #2b1116;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+    .item-market-search .market-filter-check input {
+        flex: 0 0 auto;
+        width: 16px;
+        min-width: 0;
+        height: 16px;
+        min-height: 0;
+        padding: 0;
+        accent-color: #b3223a;
+    }
+
+.item-market-search .market-filter-reset {
+    margin-left: auto;
+    color: #8a5a63;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+    .item-market-search .market-filter-reset:hover {
+        color: #b3223a;
+    }
+
+@media (max-width: 768px) {
+    .item-market-search .market-filters {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .item-market-search .market-filter-price input {
+        width: 104px;
+    }
+
+    .item-market-search .market-filter-reset {
+        margin-left: 0;
+    }
+}

@@ -1,0 +1,53 @@
+<aside class="right-panel" id="safeggRightPanel">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-mark">상</div>
+                <div>
+                    <h3>@User.Identity?.Name</h3>
+                    <span>상인등급 · 삼류상인</span>
+                </div>
+            </div>
+
+            <div class="score-box">
+                <p>SAFE 신뢰도</p>
+                <strong>0점</strong>
+            </div>
+
+            <div class="level-progress">
+                <div class="level-text">
+                    <span>다음 등급까지</span>
+                    <strong>1,000점</strong>
+                </div>
+                <div class="progress-line">
+                    <div style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <a asp-controller="MyPage" asp-action="Index" class="profile-btn">
+                내 정보 보기
+            </a>
+
+            <form asp-controller="Account" asp-action="Logout" method="post" class="profile-logout-form">
+                <button type="submit" class="profile-logout-btn">로그아웃</button>
+            </form>
+        </div>
+    }
+    else
+    {
+        <div class="guest-card">
+            <div class="guest-header">
+                <div class="guest-mark">S</div>
+                <h3>로그인을 해주세요</h3>
+            </div>
+            <a asp-controller="Account" asp-action="Login" class="guest-login-btn">
+                로그인
+            </a>
+        </div>
+    }
+
+    @await Component.InvokeAsync("MerchantRanking")
+
+    @await Component.InvokeAsync("PopularItems")
+</aside>

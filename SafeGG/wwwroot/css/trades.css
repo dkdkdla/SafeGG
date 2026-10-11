@@ -1,0 +1,427 @@
+﻿/* =====================================================
+   SafeGG - Trade
+   구매 / 판매 / 거래 상세 공통
+   ===================================================== */
+
+
+/* =====================================================
+   거래 페이지
+   ===================================================== */
+
+.trade-page {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   페이지 헤더
+   ===================================================== */
+
+.trade-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+    .trade-header h2 {
+        margin: 0 0 8px 0;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--navy-950);
+    }
+
+    .trade-header p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+
+/* =====================================================
+   거래 카드
+   ===================================================== */
+
+.trade-card {
+    width: 100%;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #d5dbe5;
+    border-radius: 14px;
+    box-sizing: border-box;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =====================================================
+   거래 테이블 감싸는 영역
+   ===================================================== */
+
+.trade-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* =====================================================
+   거래 테이블
+   ===================================================== */
+
+table.trade-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    background: #ffffff;
+    border: 2px solid #94a3b8 !important;
+}
+
+
+    /* 테이블 제목 / 데이터 공통 */
+
+    table.trade-table th,
+    table.trade-table td {
+        padding: 14px 16px;
+        border: 2px solid #94a3b8 !important;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+
+    /* 테이블 제목 */
+
+    table.trade-table th {
+        background: #e9eef5 !important;
+        font-size: 13px;
+        font-weight: 700;
+        color: #334155;
+    }
+
+
+    /* 테이블 데이터 */
+
+    table.trade-table td {
+        background: #ffffff !important;
+        font-size: 14px;
+        color: #1f2937;
+    }
+
+
+    /* 행 Hover */
+
+    table.trade-table tbody tr:hover td {
+        background: #f8fafc !important;
+    }
+
+
+/* =====================================================
+   상품명
+   ===================================================== */
+
+.trade-item-name {
+    font-weight: 700;
+    color: var(--navy-900);
+    text-decoration: none;
+}
+
+    .trade-item-name:hover {
+        text-decoration: underline;
+    }
+
+
+/* =====================================================
+   거래 금액
+   ===================================================== */
+
+.trade-price {
+    font-weight: 700;
+    color: var(--navy-900);
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   거래 상태
+   ===================================================== */
+
+.trade-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 80px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    box-sizing: border-box;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+    /* 거래 요청 */
+
+    .trade-status.requested {
+        background: #fff7df;
+        color: #a16207;
+    }
+
+
+    /* 거래 수락 */
+
+    .trade-status.accepted {
+        background: #e8f1ff;
+        color: #2563eb;
+    }
+
+
+    /* 전달 중 */
+
+    .trade-status.delivering {
+        background: #e8f1ff;
+        color: #2563eb;
+    }
+
+
+    /* 구매 확정 대기 */
+
+    .trade-status.confirming {
+        background: #f3e8ff;
+        color: #7e22ce;
+    }
+
+
+    /* 거래 완료 */
+
+    .trade-status.completed {
+        background: #e8f8ef;
+        color: #15803d;
+    }
+
+
+    /* 거래 취소 */
+
+    .trade-status.cancelled {
+        background: #feecec;
+        color: #dc2626;
+    }
+
+
+/* =====================================================
+   거래 기록 없음
+   ===================================================== */
+
+.trade-empty {
+    padding: 70px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+    .trade-empty h3 {
+        margin: 0 0 10px 0;
+        font-size: 18px;
+        color: var(--navy-900);
+    }
+
+    .trade-empty p {
+        margin: 0;
+        font-size: 14px;
+    }
+
+
+/* =====================================================
+   거래 상세 카드
+   ===================================================== */
+
+.trade-detail-card {
+    width: 100%;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-sizing: border-box;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =====================================================
+   거래 상세 상단
+   ===================================================== */
+
+.trade-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.trade-detail-title h3 {
+    margin: 0 0 6px 0;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--navy-950);
+}
+
+.trade-detail-title p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   거래 상세 정보
+   ===================================================== */
+
+.trade-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 40px;
+}
+
+.trade-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 55px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.trade-info-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.trade-info-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    text-align: right;
+}
+
+    .trade-info-value.price {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--navy-900);
+    }
+
+
+/* =====================================================
+   거래 버튼 영역
+   ===================================================== */
+
+.trade-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+
+/* =====================================================
+   버튼 공통
+   ===================================================== */
+
+.trade-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+
+    /* 메인 */
+
+    .trade-btn.primary {
+        background: #2ed573;
+        color: #ffffff;
+    }
+
+        .trade-btn.primary:hover {
+            background: #26c667;
+        }
+
+
+    /* 일반 */
+
+    .trade-btn.secondary {
+        background: #eef2f6;
+        color: #475569;
+    }
+
+        .trade-btn.secondary:hover {
+            background: #e2e8f0;
+        }
+
+
+    /* 취소 */
+
+    .trade-btn.danger {
+        background: #fff1f1;
+        color: #dc2626;
+    }
+
+        .trade-btn.danger:hover {
+            background: #fee2e2;
+        }
+
+
+/* =====================================================
+   오류 메시지
+   ===================================================== */
+
+.trade-error {
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    background: #fff1f1;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   반응형
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    .trade-info {
+        grid-template-columns: 1fr;
+    }
+
+    .trade-card {
+        overflow-x: auto;
+    }
+
+    .trade-table-wrap {
+        overflow-x: auto;
+    }
+
+    table.trade-table {
+        min-width: 850px;
+    }
+
+    .trade-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .trade-actions {
+        flex-wrap: wrap;
+    }
+}

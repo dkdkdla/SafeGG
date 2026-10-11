@@ -1,0 +1,27 @@
+﻿@model IEnumerable<SafeGG.Models.User>
+
+<div class="ranking-card">
+    <div class="right-title">
+        <h3>신뢰 상인 랭킹</h3>
+        <a asp-controller="Ranking" asp-action="Index">전체 보기</a>
+    </div>
+
+    <div class="rank-list">
+        @{
+            var rank = 1;
+        }
+
+        @foreach (var user in Model)
+        {
+            <div class="rank-row @(rank == 1 ? "top" : "")">
+                <b>@rank</b>
+
+                <span>@user.Nickname</span>
+
+                <strong>@user.TrustScore.ToString("N0")</strong>
+            </div>
+
+            rank++;
+        }
+    </div>
+</div>

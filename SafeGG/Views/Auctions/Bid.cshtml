@@ -1,0 +1,437 @@
+﻿@model SafeGG.Models.Auction
+
+@{
+    ViewData["Title"] = "경매 입찰";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "auctions";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/auctions.css" asp-append-version="true" />
+}
+
+<section class="auction-page">
+
+
+                <!-- =====================================================
+                     페이지 헤더
+                     ===================================================== -->
+                <div class="auction-header">
+
+                    <div>
+
+                        <h2>
+                            경매 입찰
+                        </h2>
+
+                        <p>
+                            입찰 금액과 보증금을 확인한 후 입찰을 진행하세요.
+                        </p>
+
+                    </div>
+
+
+                    <a asp-controller="Auctions"
+                       asp-action="Details"
+                       asp-route-id="@Model.AuctionId"
+                       class="auction-back-btn">
+
+                        돌아가기
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- =====================================================
+                     오류 메시지
+                     ===================================================== -->
+                @if (TempData["BidError"] != null)
+                {
+                    <div class="auction-message error">
+                        @TempData["BidError"]
+                    </div>
+                }
+
+
+
+                <!-- =====================================================
+                     입찰 카드
+                     ===================================================== -->
+                <div class="bid-page-card">
+
+
+                    <!-- 상품 정보 -->
+                    <div class="bid-item-info">
+
+                        <span class="auction-game">
+
+                            @(Model.Item?.Game?.GameName ?? "-")
+
+                        </span>
+
+
+                        <h2>
+
+                            @(Model.Item?.ItemName ?? "-")
+
+                        </h2>
+
+
+                        <p>
+
+                            판매자 :
+
+                            <strong>
+                                @(Model.Item?.Seller?.Nickname ?? "-")
+                            </strong>
+
+                        </p>
+
+                    </div>
+
+                    <!-- 입찰 기록 -->
+                    <div class="auction-bid-log">
+
+                        <div class="auction-bid-log-header">
+                            <div>
+                                <strong>입찰 기록</strong>
+                                <span>최근 입찰순</span>
+                            </div>
+
+                            <span>
+                                총 @ViewBag.BidLogs.Count 건
+                            </span>
+                        </div>
+
+                        <div class="auction-bid-log-list">
+                            @if (ViewBag.BidLogs == null
+                                || ViewBag.BidLogs.Count == 0)
+                            {
+                                <div class="auction-bid-log-empty">
+                                    아직 등록된 입찰이 없습니다.
+                                </div>
+                            }
+                            else
+                            {
+                                @foreach (var bidLog in ViewBag.BidLogs)
+                                {
+                                    <div class="auction-bid-log-item">
+                                        <div>
+                                            <strong>
+                                                @bidLog.BidderNickname
+                                            </strong>
+                                            <time>
+                                                @bidLog.CreatedAt.ToString("MM-dd HH:mm:ss")
+                                            </time>
+                                        </div>
+
+                                        <strong class="auction-bid-log-amount">
+                                            @bidLog.BidAmount.ToString("N0")원
+                                        </strong>
+                                    </div>
+                                }
+                            }
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =====================================================
+                         현재 가격 정보
+                         ===================================================== -->
+                    <div class="bid-price-summary">
+
+
+                        <div>
+
+                            <span>
+                                현재 최고 입찰가
+                            </span>
+
+                            <strong>
+
+                                @Convert.ToInt64(
+                                ViewBag.CurrentBid
+                                                                ).ToString("N0")원
+
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                최소 다음 입찰가
+                            </span>
+
+                            <strong class="minimum-bid">
+
+                                @Convert.ToInt64(
+                                                                ViewBag.MinimumBid
+                                                                ).ToString("N0")원
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =====================================================
+                         실제 입찰 FORM
+                         ===================================================== -->
+                    <form asp-controller="Auctions"
+                          asp-action="Bid"
+                          asp-route-id="@Model.AuctionId"
+                          method="post"
+                          id="bidForm">
+
+                        @Html.AntiForgeryToken()
+
+
+                        <!-- 입찰 금액 -->
+                        <div class="bid-form-group">
+
+                            <label for="BidAmount">
+                                입찰 금액
+                            </label>
+
+
+                            <div class="bid-input">
+
+                                <input id="BidAmount"
+                                       type="number"
+                                       name="bidAmount"
+                                       min="@ViewBag.MinimumBid"
+                                       step="@Model.MinimumBidUnit"
+                                       value="@ViewBag.MinimumBid"
+                                       required />
+
+                                <span>
+                                    원
+                                </span>
+
+                            </div>
+
+
+                            <small>
+
+                                현재 최고 입찰가보다 최소
+
+                                <strong>
+                                    @Model.MinimumBidUnit.ToString("N0")원
+                                </strong>
+
+                                이상 높게 입찰해야 합니다.
+
+                            </small>
+
+                        </div>
+
+
+
+                        <!-- =====================================================
+                             입찰 보증금
+                             ===================================================== -->
+                        <div class="deposit-box">
+
+
+                            <div class="deposit-row">
+
+                                <span>
+                                    입찰 보증금
+                                </span>
+
+                                <strong>
+                                    @Model.DepositAmount.ToString("N0") P
+                                </strong>
+
+                            </div>
+
+
+                            <div class="deposit-row deposit-balance">
+
+                                <span>
+                                    현재 사용 가능 포인트
+                                </span>
+
+                                <strong>
+
+                                    @Convert.ToInt64(
+                                                                        ViewBag.AvailablePoint
+                                                                        ).ToString("N0") P
+
+                                </strong>
+
+                            </div>
+
+
+                            @if (ViewBag.IsParticipant == true)
+                            {
+                                <p class="already-participant">
+
+                                    이미 이 경매에 참가 중입니다.<br />
+
+                                    기존 보증금이 동결되어 있으므로
+                                    추가 보증금은 차감되지 않습니다.
+
+                                </p>
+                            }
+                            else
+                            {
+                                <p>
+
+                                    최초 입찰 참가 시
+
+                                    <strong>
+                                        @Model.DepositAmount.ToString("N0")P
+                                    </strong>
+
+                                    가 사용 가능한 포인트에서
+                                    보증금으로 동결됩니다.
+
+                                </p>
+                            }
+
+                        </div>
+
+
+
+                        <!-- =====================================================
+                             주의사항
+                             ===================================================== -->
+                        <div class="bid-warning">
+
+                            <strong>
+                                입찰 전 주의사항
+                            </strong>
+
+
+                            <p>
+
+                                입찰 후에는 임의로 입찰을 취소할 수 없으며,
+                                최고 입찰자로 낙찰될 경우 거래 절차를
+                                진행해야 합니다.
+
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- =====================================================
+                             버튼
+                             ===================================================== -->
+                        <div class="bid-actions">
+
+                            <a asp-controller="Auctions"
+                               asp-action="Details"
+                               asp-route-id="@Model.AuctionId"
+                               class="auction-back-btn">
+
+                                취소
+
+                            </a>
+
+
+                            <button type="submit"
+                                    id="bidSubmitButton"
+                                    class="auction-bid-btn">
+
+                                입찰하기
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+@section Scripts {
+    <script>
+    
+            const bidForm =
+                document.getElementById("bidForm");
+    
+            const bidButton =
+                document.getElementById("bidSubmitButton");
+    
+    
+            if (bidForm) {
+    
+                bidForm.addEventListener(
+                    "submit",
+                    function (event) {
+    
+                        const input =
+                            document.getElementById("BidAmount");
+    
+    
+                        if (!input) {
+    
+                            event.preventDefault();
+    
+                            return;
+                        }
+    
+    
+                        const amount =
+                            Number(input.value);
+    
+    
+                        if (!amount || amount <= 0) {
+    
+                            event.preventDefault();
+    
+                            alert(
+                                "올바른 입찰 금액을 입력해주세요."
+                            );
+    
+                            return;
+                        }
+    
+    
+                        const confirmed =
+                            confirm(
+                                amount.toLocaleString()
+                                + "원으로 입찰하시겠습니까?\n\n"
+                                + "입찰 후에는 임의로 취소할 수 없습니다."
+                            );
+    
+    
+                        if (!confirmed) {
+    
+                            event.preventDefault();
+    
+                            return;
+                        }
+    
+    
+                        /*
+                         * 더블 클릭으로 동일 입찰이
+                         * 두 번 저장되는 것을 방지
+                         */
+                        if (bidButton) {
+    
+                            bidButton.disabled = true;
+    
+                            bidButton.textContent =
+                                "입찰 처리 중...";
+    
+                        }
+    
+                    }
+                );
+    
+            }
+    
+        </script>
+}

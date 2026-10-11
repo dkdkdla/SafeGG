@@ -1,0 +1,551 @@
+﻿@model IEnumerable<SafeGG.Models.Trade>
+
+@{
+    ViewData["Title"] = "판매 내역";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+              href="/css/trades.css?v=1002" />
+    <style>
+    
+            .trade-filter-bar {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 10px;
+                margin-bottom: 18px;
+            }
+    
+                .trade-filter-bar label {
+                    font-size: 14px;
+                    font-weight: 700;
+                    color: #475569;
+                }
+    
+            .trade-type-filter {
+                min-width: 150px;
+                height: 42px;
+                padding: 0 12px;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                background: #fff;
+                color: #334155;
+                font-size: 14px;
+                outline: none;
+                cursor: pointer;
+            }
+    
+                .trade-type-filter:focus {
+                    border-color: #3cb371;
+                }
+    
+            .trade-type-badge {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 72px;
+                padding: 5px 9px;
+                border-radius: 999px;
+                font-size: 12px;
+                font-weight: 700;
+            }
+    
+                .trade-type-badge.fixed {
+                    background: #eef2ff;
+                    color: #4f46e5;
+                }
+    
+                .trade-type-badge.auction {
+                    background: #ecfdf5;
+                    color: #15803d;
+                }
+    
+            .trade-filter-empty {
+                padding: 42px 20px;
+                text-align: center;
+                color: #64748b;
+            }
+    
+    
+            .trade-inline-actions {
+                display: flex;
+                justify-content: center;
+                gap: 6px;
+            }
+    
+            .trade-mini-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 58px;
+                height: 32px;
+                padding: 0 10px;
+                border: none;
+                border-radius: 7px;
+                font-size: 12px;
+                font-weight: 700;
+                cursor: pointer;
+            }
+    
+                .trade-mini-btn.accept {
+                    background: #2ed573;
+                    color: #fff;
+                }
+    
+                .trade-mini-btn.reject {
+                    background: #fff1f1;
+                    color: #dc2626;
+                    border: 1px solid #fecaca;
+                }
+    
+            @@media screen and (max-width: 768px) {
+                .trade-filter-bar {
+                    align-items: stretch;
+                    flex-direction: column;
+                }
+    
+                .trade-type-filter {
+                    width: 100%;
+                }
+            }
+        </style>
+}
+
+<section class="trade-page">
+
+                    <!-- 페이지 헤더 -->
+                    <div class="trade-header">
+
+                        <div>
+                            <h2>판매 내역</h2>
+                            <p>
+                                내 상품에 들어온 구매 요청과 거래 진행 상태를 확인하세요.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    @if (Model != null && Model.Any())
+                    {
+                        <div class="trade-filter-bar">
+
+                            <label for="tradeTypeFilter">
+                                거래 유형
+                            </label>
+
+                            <select id="tradeTypeFilter"
+                                    class="trade-type-filter">
+
+                                <option value="All">
+                                    전체
+                                </option>
+
+                                <option value="Direct">
+                                    일반거래
+                                </option>
+
+                                <option value="Auction">
+                                    경매거래
+                                </option>
+
+                            </select>
+
+                        </div>
+                    }
+
+
+                    <!-- 판매 내역 -->
+                    <div class="trade-card">
+
+                        @if (Model == null || !Model.Any())
+                        {
+                            <!-- 판매 기록 없음 -->
+                            <div class="trade-empty">
+
+                                <h3>판매 기록이 없습니다.</h3>
+
+                                <p>
+                                    등록한 상품에 구매 요청이 들어오면 이곳에서 확인할 수 있습니다.
+                                </p>
+
+                                <div style="margin-top: 20px;">
+
+                                    <a asp-controller="Items"
+                                       asp-action="Index"
+                                       class="trade-btn secondary">
+                                        아이템 마켓 보기
+                                    </a>
+
+                                </div>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <!-- 판매 내역 테이블 -->
+                            <table class="trade-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>상품</th>
+                                        <th>게임</th>
+                                        <th>거래 유형</th>
+                                        <th>구매자</th>
+                                        <th>거래 금액</th>
+                                        <th>거래 상태</th>
+                                        <th>요청일</th>
+                                        <th>처리</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    @foreach (var trade in Model)
+                                    {
+                                        <tr class="trade-data-row"
+                                            data-trade-type="@trade.TradeType">
+
+                                            <!-- 상품 -->
+                                            <td>
+
+                                                <a asp-controller="Trades"
+                                                   asp-action="Details"
+                                                   asp-route-id="@trade.TradeId"
+                                                   class="trade-item-name">
+
+                                                    @trade.Item.ItemName
+
+                                                </a>
+
+                                            </td>
+
+
+                                            <!-- 게임 -->
+                                            <td>
+
+                                                @if (trade.Item.Game != null)
+                                                {
+                                                    @trade.Item.Game.GameName
+                                                }
+                                                else
+                                                {
+                                                    <span>-</span>
+                                                }
+
+                                            </td>
+
+
+                                            <!-- 거래 유형 -->
+                                            <td>
+
+                                                @if (trade.TradeType == "Auction")
+                                                {
+                                                    <span class="trade-type-badge auction">
+                                                        경매거래
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="trade-type-badge fixed">
+                                                        일반거래
+                                                    </span>
+                                                }
+
+                                            </td>
+
+
+                                            <!-- 구매자 -->
+                                            <td>
+
+                                                @if (trade.Buyer != null)
+                                                {
+                                                    @trade.Buyer.Nickname
+                                                }
+                                                else
+                                                {
+                                                    <span>-</span>
+                                                }
+
+                                            </td>
+
+
+                                            <!-- 거래 금액 -->
+                                            <td class="trade-price">
+
+                                                @trade.TradeAmount.ToString("N0")원
+
+                                            </td>
+
+
+                                            <!-- 거래 상태 -->
+                                            <td>
+
+                                                @switch (trade.TradeStatus)
+                                                {
+                                                    case "Requested":
+
+                                                        <span class="trade-status requested">
+                                                            거래 요청
+                                                        </span>
+
+                                                        break;
+
+                                                    case "Accepted":
+
+                                                        <span class="trade-status accepted">
+                                                            거래 수락
+                                                        </span>
+
+                                                        break;
+
+                                                    case "Delivering":
+
+                                                        <span class="trade-status delivering">
+                                                            전달 중
+                                                        </span>
+
+                                                        break;
+
+                                                    case "Confirming":
+
+                                                        <span class="trade-status confirming">
+                                                            구매 확정 대기
+                                                        </span>
+
+                                                        break;
+
+                                                    case "Completed":
+
+                                                        <span class="trade-status completed">
+                                                            거래 완료
+                                                        </span>
+
+                                                        break;
+
+                                                    case "Cancelled":
+
+                                                        <span class="trade-status cancelled">
+                                                            거래 취소
+                                                        </span>
+
+                                                        break;
+
+                                                    default:
+
+                                                        <span class="trade-status">
+                                                            @trade.TradeStatus
+                                                        </span>
+
+                                                        break;
+                                                }
+
+                                            </td>
+
+
+                                            <!-- 요청일 -->
+                                            <td>
+
+                                                @trade.CreatedAt.ToString(
+                                                "yyyy-MM-dd HH:mm"
+                                                                                )
+
+                                    </td>
+
+                                    <!-- 처리 -->
+                                    <td>
+
+                                        @if (trade.TradeStatus == "Requested")
+                                                {
+                                                    <div class="trade-inline-actions">
+
+                                                        <form asp-controller="Trades"
+                                                              asp-action="Reject"
+                                                              asp-route-id="@trade.TradeId"
+                                                              method="post"
+                                                              onsubmit="return confirm('이 구매 요청을 거절하시겠습니까?');">
+
+                                                            @Html.AntiForgeryToken()
+
+                                                            <button type="submit"
+                                                                    class="trade-mini-btn reject">
+
+                                                                거절
+
+                                                            </button>
+
+                                                        </form>
+
+
+                                                        <form asp-controller="Trades"
+                                                              asp-action="Accept"
+                                                              asp-route-id="@trade.TradeId"
+                                                              method="post"
+                                                              onsubmit="return confirm('이 구매 요청을 수락하시겠습니까?');">
+
+                                                            @Html.AntiForgeryToken()
+
+                                                            <button type="submit"
+                                                                    class="trade-mini-btn accept">
+
+                                                                수락
+
+                                                            </button>
+
+                                                        </form>
+
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <span>-</span>
+                                                }
+
+                                            </td>
+
+
+                                        </tr>
+                                    }
+
+                                </tbody>
+
+                            </table>
+
+                            <div id="tradeFilterEmpty"
+                                 class="trade-filter-empty"
+                                 hidden>
+
+                                선택한 유형의 판매 내역이 없습니다.
+
+                            </div>
+                        }
+
+                    </div>
+
+</section>
+
+@section Scripts {
+    <script>
+    
+            function loginRequired() {
+    
+                alert("로그인 후 이용 가능합니다.");
+    
+            }
+    
+    
+            document.addEventListener("DOMContentLoaded", function () {
+    
+                const filter =
+                    document.getElementById("tradeTypeFilter");
+    
+                const rows =
+                    document.querySelectorAll(".trade-data-row");
+    
+                const emptyMessage =
+                    document.getElementById("tradeFilterEmpty");
+    
+    
+                if (!filter) {
+                    return;
+                }
+    
+    
+                const queryParams =
+                    new URLSearchParams(window.location.search);
+    
+                const requestedType =
+                    queryParams.get("type");
+    
+                if (
+                    requestedType === "Direct"
+                    || requestedType === "Auction"
+                    || requestedType === "All"
+                ) {
+                    filter.value = requestedType;
+                }
+    
+    
+                function updateDetailLinks() {
+    
+                    const selectedType =
+                        filter.value;
+    
+                    document
+                        .querySelectorAll(".trade-item-name")
+                        .forEach(function (link) {
+    
+                            const url =
+                                new URL(
+                                    link.href,
+                                    window.location.origin
+                                );
+    
+                            url.searchParams.set(
+                                "type",
+                                selectedType
+                            );
+    
+                            link.href =
+                                url.pathname
+                                + url.search;
+                        });
+    
+                }
+    
+    
+                function applyTradeTypeFilter() {
+    
+                    const selectedType =
+                        filter.value;
+    
+                    updateDetailLinks();
+    
+                    let visibleCount = 0;
+    
+    
+                    rows.forEach(function (row) {
+    
+                        const tradeType =
+                            row.dataset.tradeType;
+    
+                        const show =
+                            selectedType === "All"
+                            || tradeType === selectedType;
+    
+    
+                        row.style.display =
+                            show ? "" : "none";
+    
+    
+                        if (show) {
+                            visibleCount++;
+                        }
+    
+                    });
+    
+    
+                    if (emptyMessage) {
+    
+                        emptyMessage.hidden =
+                            visibleCount !== 0;
+    
+                    }
+    
+                }
+    
+    
+                filter.addEventListener(
+                    "change",
+                    applyTradeTypeFilter
+                );
+    
+    
+                applyTradeTypeFilter();
+    
+            });
+    
+        </script>
+}

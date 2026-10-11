@@ -1,0 +1,246 @@
+@model SafeGG.ViewModels.PointHistoryViewModel
+
+@{
+    ViewData["Title"] = "포인트 내역";
+    ViewData["SidebarActive"] = "home";
+    Layout = "_PortalLayout";
+}
+
+@functions {
+    string GetTransactionTypeName(string type)
+    {
+        return type switch
+        {
+            "Charge" => "충전",
+            "Use" => "사용",
+            "Freeze" => "동결",
+            "Return" => "반환",
+            "Refund" => "환불",
+            "Forfeit" => "차감",
+            "Admin" => "관리자 처리",
+            _ => type
+        };
+    }
+
+    string GetPointChange(long point)
+    {
+        if (point > 0)
+            return $"+{point:N0}P";
+
+        return $"{point:N0}P";
+    }
+}
+
+<style>
+    .point-history-wrap {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .point-history-title {
+        margin-bottom: 22px;
+        font-size: 24px;
+        font-weight: 700;
+        color: #1f2937;
+    }
+
+    .point-summary {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 25px;
+    }
+
+    .point-summary-box {
+        padding: 20px;
+        border: 1px solid #dfe6ef;
+        border-radius: 10px;
+        background: #ffffff;
+    }
+
+    .point-summary-label {
+        margin-bottom: 8px;
+        color: #667085;
+        font-size: 14px;
+    }
+
+    .point-summary-value {
+        color: #1267e8;
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .point-summary-value.frozen {
+        color: #59616a;
+    }
+
+    .history-card {
+        overflow: hidden;
+        border: 1px solid #dfe3e8;
+        border-radius: 10px;
+        background: #ffffff;
+    }
+
+    .history-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .history-table th {
+        padding: 14px 12px;
+        border-bottom: 1px solid #dfe6ef;
+        background: #eef5ff;
+        color: #344054;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .history-table td {
+        padding: 15px 12px;
+        border-bottom: 1px solid #edf0f3;
+        color: #475467;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .history-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .point-plus {
+        color: #1267e8 !important;
+        font-weight: 700;
+    }
+
+    .point-minus {
+        color: #dc2626 !important;
+        font-weight: 700;
+    }
+
+    .empty-history {
+        padding: 50px 20px;
+        color: #8a929b;
+        text-align: center;
+    }
+
+    .history-bottom {
+        margin-top: 25px;
+        text-align: center;
+    }
+
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 170px;
+        height: 44px;
+        border: 1px solid #d8e0ea;
+        border-radius: 6px;
+        background: #ffffff;
+        color: #3f4752;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    @@media (max-width: 700px) {
+        .point-summary {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="point-history-wrap">
+
+    <div class="point-history-title">
+        포인트 내역
+    </div>
+
+    <div class="point-summary">
+
+        <div class="point-summary-box">
+            <div class="point-summary-label">
+                사용 가능 포인트
+            </div>
+
+            <div class="point-summary-value">
+                @Model.AvailablePointBalance.ToString("N0") P
+            </div>
+        </div>
+
+        <div class="point-summary-box">
+            <div class="point-summary-label">
+                동결 포인트
+            </div>
+
+            <div class="point-summary-value frozen">
+                @Model.FrozenPointBalance.ToString("N0") P
+            </div>
+        </div>
+
+    </div>
+
+    <div class="history-card">
+
+        @if (Model.Transactions.Count == 0)
+        {
+            <div class="empty-history">
+                포인트 내역이 없습니다.
+            </div>
+        }
+        else
+        {
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>구분</th>
+                        <th>포인트 변동</th>
+                        <th>처리 후 잔액</th>
+                        <th>일시</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.Transactions)
+                    {
+                        <tr>
+                            <td>
+                                @GetTransactionTypeName(item.TransactionType)
+                            </td>
+
+                            <td class="@(item.AvailablePointChange > 0 ? "point-plus" :
+                                                                        item.AvailablePointChange < 0 ? "point-minus" : "")">
+
+                        @GetPointChange(item.AvailablePointChange)
+
+                            </td>
+
+                            <td>
+                                @item.AvailableBalanceAfter.ToString("N0") P
+                            </td>
+
+                            <td>
+                                @item.CreatedAt.ToString("yyyy.MM.dd HH:mm")
+                            </td>
+                        </tr>
+                                }
+
+                </tbody>
+
+            </table>
+        }
+
+    </div>
+
+    <div class="history-bottom">
+        <a asp-controller="MyPage"
+           asp-action="Index"
+           class="back-btn">
+            마이페이지로 돌아가기
+        </a>
+    </div>
+
+</div>

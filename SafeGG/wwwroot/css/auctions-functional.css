@@ -1,0 +1,297 @@
+/* =========================================================
+   SafeGG functional compatibility layer
+   Latest design base: collaborator branch 2026-09-12
+   Keeps live timers/images and current card markup while
+   retaining the compact 5-column/list layouts.
+   ========================================================= */
+
+.auction-toolbar {
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.auction-toolbar button {
+    height: 44px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 8px;
+    background: #3cb371;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Current project wraps the image/body; collaborator CSS used direct elements. */
+.auction-card-image {
+    width: calc(100% + 28px);
+    height: 120px;
+    margin: -14px -14px 10px;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+    background: #f1f5f9;
+}
+
+.auction-card-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.auction-card-body {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.auction-countdown {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border: 1px solid #cfe6d7;
+    border-radius: 9px;
+    background: #f0faf4;
+    color: #237a48;
+}
+
+.auction-countdown span {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.auction-countdown strong {
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+}
+
+.auction-countdown.is-urgent {
+    border-color: #f2b8b5;
+    background: #fff2f1;
+    color: #c0392b;
+}
+
+.auction-countdown.is-ended {
+    border-color: #dde2e8;
+    background: #f4f5f6;
+    color: #667085;
+}
+
+.auction-detail-image {
+    width: 100%;
+    max-height: 420px;
+    margin: 15px 0 22px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f1f5f9;
+}
+
+.auction-detail-image img {
+    width: 100%;
+    max-height: 420px;
+    display: block;
+    object-fit: cover;
+}
+
+.auction-countdown-detail {
+    margin: 0 0 15px;
+    padding: 16px;
+}
+
+/* ---------- Compact 5-column card layout ---------- */
+.auction-grid.view-card {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+}
+
+.auction-grid.view-card .auction-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    justify-self: stretch;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.auction-grid.view-card .auction-card-image {
+    width: calc(100% + 20px);
+    height: 120px;
+    margin: -10px -10px 9px;
+    border-radius: 10px 10px 0 0;
+}
+
+.auction-grid.view-card .auction-card-top { margin-bottom: 6px; }
+
+.auction-grid.view-card .auction-status {
+    min-height: 22px;
+    padding: 3px 7px;
+    font-size: 10px;
+}
+
+.auction-grid.view-card .auction-game {
+    margin-bottom: 3px;
+    font-size: 11px;
+}
+
+.auction-grid.view-card .auction-card h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.auction-grid.view-card .auction-price-block {
+    gap: 2px;
+    margin-bottom: 7px;
+}
+
+.auction-grid.view-card .auction-price-block span { font-size: 10px; }
+.auction-grid.view-card .auction-price-block strong { font-size: 16px; }
+
+.auction-grid.view-card .auction-countdown {
+    gap: 6px;
+    margin: 0 0 8px;
+    padding: 7px 8px;
+    border-radius: 7px;
+}
+
+.auction-grid.view-card .auction-countdown span { font-size: 10px; }
+.auction-grid.view-card .auction-countdown strong { font-size: 12px; }
+
+.auction-grid.view-card .auction-card-info {
+    gap: 5px;
+    padding-top: 8px;
+}
+
+.auction-grid.view-card .auction-card-info > div { gap: 5px; }
+.auction-grid.view-card .auction-card-info span,
+.auction-grid.view-card .auction-card-info strong { font-size: 10px; }
+
+.auction-grid.view-card .auction-card-info strong {
+    max-width: 58%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: right;
+}
+
+.auction-grid.view-card .auction-detail-btn {
+    min-height: 34px;
+    margin-top: 9px;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+/* ---------- Current markup -> latest design list view ---------- */
+.auction-grid.view-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.auction-grid.view-list .auction-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    justify-self: stretch;
+    padding: 10px 14px;
+    overflow: hidden;
+}
+
+.auction-grid.view-list .auction-card:hover { transform: none; }
+
+.auction-grid.view-list .auction-card-image {
+    width: 140px;
+    height: 140px;
+    min-height: 0;
+    flex: 0 0 140px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.auction-grid.view-list .auction-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.auction-grid.view-list .auction-card-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0;
+}
+
+.auction-grid.view-list .auction-card-top { margin-bottom: 4px; }
+.auction-grid.view-list .auction-game { margin-bottom: 2px; font-size: 11px; }
+
+.auction-grid.view-list .auction-card h3 {
+    margin: 2px 0;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.auction-grid.view-list .auction-price-block {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.auction-grid.view-list .auction-price-block strong { font-size: 16px; }
+
+.auction-grid.view-list .auction-countdown {
+    width: fit-content;
+    min-width: 180px;
+    margin: 4px 0 0;
+    padding: 6px 9px;
+}
+
+.auction-grid.view-list .auction-card-info { display: none; }
+
+.auction-grid.view-list .auction-detail-btn {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    min-height: 0;
+    margin-top: 6px;
+    padding: 6px 16px;
+    font-size: 13px;
+}
+
+@media (max-width: 1350px) {
+    .auction-grid.view-card { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1050px) {
+    .auction-grid.view-card { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+    .auction-grid.view-card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+    .auction-grid.view-list .auction-card { flex-direction: column; align-items: stretch; }
+    .auction-grid.view-list .auction-card-image { width: 100%; height: 120px; flex-basis: 120px; }
+}
+
+@media (max-width: 480px) {
+    .auction-grid.view-card { grid-template-columns: 1fr; }
+}

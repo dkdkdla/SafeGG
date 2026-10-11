@@ -1,0 +1,480 @@
+﻿@model SafeGG.Models.Item
+
+@{
+    ViewData["Title"] = "SafeGG";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "items";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/items.css" asp-append-version="true" />
+}
+
+<section class="item-edit-section">
+
+
+
+                <!-- 페이지 제목 -->
+                <div class="page-header">
+
+
+                    <div>
+
+                        <h2>
+                            상품 수정
+                        </h2>
+
+                        <p>
+                            등록된 상품 정보를 수정하세요.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- 수정 폼 -->
+                <div class="form-card">
+
+
+                    <form asp-controller="Items"
+                          asp-action="Edit"
+                          asp-route-id="@Model.ItemId"
+                          method="post"
+                          enctype="multipart/form-data">
+
+
+                        @Html.AntiForgeryToken()
+
+
+                        <!-- 상품 PK -->
+                        <input type="hidden"
+                               asp-for="ItemId" />
+
+
+
+                        <!-- 오류 -->
+                        <div asp-validation-summary="ModelOnly"
+                             class="validation-message">
+                        </div>
+
+
+
+                        <!-- =========================================
+                             게임
+                             ========================================= -->
+                        <div class="form-group">
+
+
+                            <label asp-for="GameId">
+
+                                게임
+
+                            </label>
+
+
+                            <select asp-for="GameId"
+                                    asp-items="ViewBag.Games">
+
+                                <option value="">
+                                    게임을 선택하세요
+                                </option>
+
+                            </select>
+
+
+                        </div>
+
+
+
+                        <!-- =========================================
+                             서버
+                             ========================================= -->
+                        <div class="form-group"
+                             id="serverGroup"
+                             hidden>
+
+
+                            <label asp-for="ServerId">
+
+                                서버
+
+                            </label>
+
+
+                            <select asp-for="ServerId"
+                                    asp-items="ViewBag.Servers">
+
+                                <option value="">
+                                    서버를 선택하세요
+                                </option>
+
+                            </select>
+
+
+                        </div>
+
+
+
+                        <!-- =========================================
+                             상품명
+                             ========================================= -->
+                        <div class="form-group">
+
+
+                            <label asp-for="ItemName">
+
+                                상품명
+
+                            </label>
+
+
+                            <input asp-for="ItemName"
+                                   type="text"
+                                   placeholder="상품명을 입력하세요" />
+
+
+                            <span asp-validation-for="ItemName"
+                                  class="validation-message">
+                            </span>
+
+
+                        </div>
+
+
+
+                        <!-- =========================================
+                             카테고리
+                             ========================================= -->
+                        <div class="form-group">
+
+
+                            <label asp-for="CategoryId">
+
+                                카테고리
+
+                            </label>
+
+
+                            <select asp-for="CategoryId"
+                                    asp-items="ViewBag.Categories">
+
+                                <option value="">
+                                    카테고리를 선택하세요
+                                </option>
+
+                            </select>
+
+
+                        </div>
+
+
+
+                        <div class="form-group item-image-field">
+                            <label for="itemImage">상품 이미지 변경</label>
+
+                            <div class="item-image-upload">
+                                <div class="item-image-preview-wrap">
+                                    <img class="item-image-preview"
+                                         data-image-preview
+                                         src="@Model.ImagePath"
+                                         alt="현재 상품 이미지"
+                                         style="@(string.IsNullOrWhiteSpace(Model.ImagePath) ? "display:none;" : "")" />
+                                    <span data-image-placeholder
+                                          style="@(!string.IsNullOrWhiteSpace(Model.ImagePath) ? "display:none;" : "")">
+                                        이미지 미리보기
+                                    </span>
+                                </div>
+
+                                <div class="item-image-upload-copy">
+                                    <input id="itemImage"
+                                           name="itemImage"
+                                           type="file"
+                                           accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif"
+                                           data-image-input />
+                                    <p class="form-help">
+                                        새 이미지를 선택하지 않으면 현재 이미지가 유지됩니다.
+                                    </p>
+                                    @Html.ValidationMessage("itemImage", null, new { @class = "validation-message" })
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <!-- =========================================
+                             가격 / 수량
+                             ========================================= -->
+                        <div class="form-row">
+
+
+                            <div class="form-group">
+
+
+                                <label asp-for="Price">
+
+                                    가격
+
+                                </label>
+
+
+                                <div class="price-input">
+
+
+                                    <input asp-for="Price"
+                                           type="number"
+                                           min="0" />
+
+
+                                    <span>
+                                        원
+                                    </span>
+
+
+                                </div>
+
+
+                            </div>
+
+
+
+                            <div class="form-group">
+
+
+                                <label asp-for="Quantity">
+
+                                    수량
+
+                                </label>
+
+
+                                <input asp-for="Quantity"
+                                       type="number"
+                                       min="1" />
+
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <!-- =========================================
+                             판매 방식
+                             ========================================= -->
+                        <div class="form-group">
+
+
+                            <label asp-for="SaleType">
+
+                                판매 방식
+
+                            </label>
+
+
+                            <select asp-for="SaleType">
+
+
+                                <option value="">
+                                    판매 방식을 선택하세요
+                                </option>
+
+
+                                <option value="FixedPrice">
+                                    일반 판매
+                                </option>
+
+
+                                <option value="Auction">
+                                    경매 판매
+                                </option>
+
+
+                            </select>
+
+
+                        </div>
+
+
+
+                        <!-- =========================================
+                             설명
+                             ========================================= -->
+                        <div class="form-group">
+
+
+                            <label asp-for="Description">
+
+                                상품 설명
+
+                            </label>
+
+
+                            <textarea asp-for="Description"
+                                      rows="7"
+                                      placeholder="상품의 상태와 거래 조건을 입력하세요">
+                        </textarea>
+
+
+                            <span asp-validation-for="Description"
+                                  class="validation-message">
+                            </span>
+
+
+                        </div>
+
+
+
+                        <!-- =========================================
+                             버튼
+                             ========================================= -->
+                        <div class="form-actions">
+
+
+                            <a asp-controller="Items"
+                               asp-action="Details"
+                               asp-route-id="@Model.ItemId"
+                               class="cancel-button">
+
+                                취소
+
+                            </a>
+
+
+
+                            <div class="action-right">
+
+
+                                <!-- 삭제 -->
+                                <button type="submit"
+                                        form="deleteForm"
+                                        class="delete-button">
+
+                                    삭제
+
+                                </button>
+
+
+                                <!-- 수정 -->
+                                <button type="submit"
+                                        class="submit-button">
+
+                                    수정 완료
+
+                                </button>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </form>
+
+
+
+                    <!-- =============================================
+                         삭제 전용 Form
+                         ============================================= -->
+                    <form id="deleteForm"
+                          asp-controller="Items"
+                          asp-action="Delete"
+                          asp-route-id="@Model.ItemId"
+                          method="post">
+
+
+                        @Html.AntiForgeryToken()
+
+
+                    </form>
+
+
+                </div>
+
+
+            </section>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const gameSelect = document.getElementById("GameId");
+            const serverGroup = document.getElementById("serverGroup");
+            const serverSelect = document.getElementById("ServerId");
+
+            if (!gameSelect || !serverGroup || !serverSelect) {
+                return;
+            }
+
+            async function updateServerOptions(preserveCurrentSelection) {
+                const gameId = gameSelect.value;
+                const previousServerId = preserveCurrentSelection
+                    ? serverSelect.value
+                    : "";
+
+                serverSelect.innerHTML =
+                    '<option value="">서버 없음 / 선택 안 함</option>';
+
+                if (!gameId) {
+                    serverGroup.hidden = true;
+                    serverSelect.value = "";
+                    return;
+                }
+
+                try {
+                    const response = await fetch(
+                        '@Url.Action("GetServers", "Items")?gameId='
+                        + encodeURIComponent(gameId)
+                    );
+
+                    if (!response.ok) {
+                        throw new Error("서버 목록 조회 실패");
+                    }
+
+                    const servers = await response.json();
+
+                    if (!Array.isArray(servers) || servers.length === 0) {
+                        serverGroup.hidden = true;
+                        serverSelect.value = "";
+                        return;
+                    }
+
+                    servers.forEach(function (server) {
+                        const option = document.createElement("option");
+                        option.value = server.serverId;
+                        option.textContent = server.serverName;
+                        serverSelect.appendChild(option);
+                    });
+
+                    serverGroup.hidden = false;
+
+                    if (previousServerId) {
+                        const hasPreviousServer =
+                            Array.from(serverSelect.options)
+                                .some(function (option) {
+                                    return option.value === previousServerId;
+                                });
+
+                        if (hasPreviousServer) {
+                            serverSelect.value = previousServerId;
+                        }
+                    }
+                }
+                catch (error) {
+                    console.error(error);
+                    serverGroup.hidden = true;
+                    serverSelect.value = "";
+                }
+            }
+
+            gameSelect.addEventListener("change", function () {
+                updateServerOptions(false);
+            });
+
+            updateServerOptions(true);
+        });
+    </script>
+}

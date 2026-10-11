@@ -1,0 +1,1197 @@
+﻿@model SafeGG.Models.Item
+
+@{
+    ViewData["Title"] = "SafeGG";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "items";
+
+    var purchaseRequests =
+        ViewBag.PurchaseRequests
+            as List<SafeGG.Models.Trade>
+        ?? new List<SafeGG.Models.Trade>();
+
+    var activeTrade =
+        ViewBag.ActiveTrade
+            as SafeGG.Models.Trade;
+
+    var myTrade =
+        ViewBag.MyTrade
+            as SafeGG.Models.Trade;
+
+    string GetTradeStatusText(string status)
+    {
+        return status switch
+        {
+            "Requested" => "판매자 응답 대기",
+            "Accepted" => "판매자 수락 / 아이템 전달 대기",
+            "WaitingConfirmation" => "구매자 거래 완료 확인 대기",
+            "Completed" => "거래 완료",
+            "Cancelled" => "거래 취소",
+            _ => status
+        };
+    }
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/items.css" asp-append-version="true" />
+}
+
+<section class="item-detail">
+
+                @if (TempData["TradeSuccess"] != null)
+                {
+                    <div class="item-trade-notice success">
+                        @TempData["TradeSuccess"]
+                    </div>
+                }
+
+                @if (TempData["TradeError"] != null)
+                {
+                    <div class="item-trade-notice error">
+                        @TempData["TradeError"]
+                    </div>
+                }
+
+
+                <div class="detail-card">
+
+
+                    <!-- =================================================
+                         상품 이미지
+                         ================================================= -->
+                    <div class="detail-image">
+
+                        <img src="@(Model.ImagePath
+                                        ?? Model.Category?.DefaultImagePath
+                                        ?? "/images/categories/default.png")"
+                             alt="@Model.ItemName" />
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         상품 정보
+                         ================================================= -->
+                    <div class="detail-info">
+
+
+                        <span class="game-tag">
+
+                            @Model.Game?.GameName
+
+                        </span>
+
+
+                        <h2>
+
+                            @Model.ItemName
+
+                        </h2>
+
+
+
+                        <!-- =============================================
+                             판매자 프로필
+                             ============================================= -->
+                        <a asp-controller="Users"
+                           asp-action="Profile"
+                           asp-route-id="@Model.SellerId"
+                           class="seller-profile-link"
+                           aria-label="판매자 공개 프로필 보기">
+
+                            <div class="seller-profile-row">
+
+                                <!-- 프로필 사진 -->
+                                <div class="seller-profile-image">
+
+                                    @if (!string.IsNullOrEmpty(
+                                        Model.Seller?.ProfileImageUrl))
+                                    {
+                                        <img src="@Model.Seller.ProfileImageUrl"
+                                             alt="판매자 프로필" />
+                                    }
+                                    else
+                                    {
+                                        <div class="default-profile">
+                                            @(
+                                                !string.IsNullOrEmpty(
+                                                    Model.Seller?.Nickname
+                                                )
+                                                ? Model.Seller.Nickname.Substring(0, 1)
+                                                : "S"
+                                            )
+                                        </div>
+                                    }
+
+                                </div>
+
+
+                                <!-- 판매자 정보 -->
+                                <div class="seller-profile-info">
+
+                                    <div class="seller-name-row">
+
+                                        <strong class="seller-nickname">
+                                            @(Model.Seller?.Nickname ?? "판매자")
+                                        </strong>
+
+                                        <span class="merchant-grade">
+                                            @(
+                                                Model.Seller?
+                                                    .MerchantGrade?
+                                                    .GradeName
+                                                ?? "일반 상인"
+                                            )
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="seller-trust">
+                                        <span>SAFE 신뢰도</span>
+                                        <strong>
+                                            @(
+                                                Model.Seller?
+                                                    .TrustScore
+                                                    .ToString("N0")
+                                                ?? "0"
+                                            )
+                                        </strong>
+                                    </div>
+
+                                    <span class="seller-profile-hint">
+                                        프로필 · 거래 이력 · 인증 현황 보기 →
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </a>
+
+
+                        <!-- =============================================
+                             가격
+                             ============================================= -->
+                        <p class="price">
+
+                            @if (Model.Price.HasValue)
+                            {
+                                @($"{Model.Price.Value:N0}원")
+                            }
+                            else
+                            {
+                                @("가격 협의")
+                            }
+
+                        </p>
+
+
+
+                        <!-- =============================================
+                             상품 세부 정보
+                             ============================================= -->
+                        <table class="info-table">
+
+
+                            <tr>
+
+                                <th>
+                                    카테고리
+                                </th>
+
+                                <td>
+                                    @Model.Category?.CategoryName
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th>
+                                    서버
+                                </th>
+
+                                <td>
+
+                                    @(Model.Server?.ServerName
+                                                                        ?? "전체 / 서버 없음")
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th>
+                                    수량
+                                </th>
+
+                                <td>
+
+                                    @Model.Quantity 개
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th>
+                                    판매 방식
+                                </th>
+
+                                <td>
+
+                                    @(
+                                                                        Model.SaleType == "Auction"
+                                                                        ? "경매 판매"
+                                                                        : "일반 판매"
+                                                                        )
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th>
+                                    상품 상태
+                                </th>
+
+                                <td>
+                                    @Model.ItemStatus
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th>
+                                    조회수
+                                </th>
+
+                                <td>
+                                    @Model.ViewCount
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th>
+                                    등록일
+                                </th>
+
+                                <td>
+
+                                    @Model.CreatedAt.ToString("yyyy-MM-dd")
+
+                                </td>
+
+                            </tr>
+
+
+                        </table>
+
+
+
+                        <!-- =============================================
+                             버튼
+                             ============================================= -->
+                        <div class="button-group">
+
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                @if (ViewBag.IsOwner == true)
+                                {
+                                    @if (Model.ItemStatus == "OnSale")
+                                    {
+                                        <a asp-controller="Items"
+                                           asp-action="Edit"
+                                           asp-route-id="@Model.ItemId"
+                                           class="edit-btn">
+                                            수정
+                                        </a>
+                                    }
+
+                                    @if (activeTrade != null)
+                                    {
+                                        <a asp-controller="Trades"
+                                           asp-action="Details"
+                                           asp-route-id="@activeTrade.TradeId"
+                                           class="submit-button">
+                                            거래 진행 보기
+                                        </a>
+                                    }
+                                }
+                                else if (myTrade != null)
+                                {
+                                    <a asp-controller="Trades"
+                                       asp-action="Details"
+                                       asp-route-id="@myTrade.TradeId"
+                                       class="submit-button">
+
+                                        @(myTrade.TradeStatus == "Requested"
+                                            ? "구매 요청 상태 보기"
+                                            : myTrade.TradeStatus == "WaitingConfirmation"
+                                                ? "거래 완료 확인"
+                                                : "거래 진행 보기")
+
+                                    </a>
+                                }
+                                else if (Model.ItemStatus == "OnSale"
+                                    &&
+                                    Model.SaleType == "FixedPrice")
+                                {
+                                    <form asp-controller="Trades"
+                                          asp-action="Purchase"
+                                          asp-route-itemId="@Model.ItemId"
+                                          method="post"
+                                          onsubmit="return confirmPurchaseRequest();">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="submit-button">
+                                            구매 요청
+                                        </button>
+                                    </form>
+                                }
+                            }
+                            else
+                            {
+                                <button type="button"
+                                        class="submit-button"
+                                        onclick="alert('로그인 후 이용 가능합니다.');">
+                                    구매 요청
+                                </button>
+                            }
+
+
+                            <a asp-controller="Items"
+                               asp-action="Index"
+                               class="back-btn">
+                                목록
+                            </a>
+
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     판매자 구매 요청 관리
+                     ================================================= -->
+                @if (ViewBag.IsOwner == true
+                    &&
+                    Model.SaleType == "FixedPrice")
+                {
+                    <section class="purchase-request-section">
+
+                        <div class="purchase-request-header">
+                            <div>
+                                <h3>구매 요청자</h3>
+                                <p>
+                                    구매자의 프로필과 거래 이력을 확인한 뒤
+                                    거래할 사용자를 선택하세요.
+                                </p>
+                            </div>
+
+                            @if (activeTrade == null)
+                            {
+                                <span class="request-count-badge">
+                                    대기 @purchaseRequests.Count 건
+                                </span>
+                            }
+                        </div>
+
+
+                        @if (activeTrade != null)
+                        {
+                            <div class="active-trade-card">
+
+                                <div class="active-trade-info">
+
+                                    <a asp-controller="Users"
+                                       asp-action="Profile"
+                                       asp-route-id="@activeTrade.BuyerId"
+                                       class="requester-profile-link">
+
+                                        <div class="requester-avatar">
+                                            @if (!string.IsNullOrWhiteSpace(
+                                                activeTrade.Buyer?.ProfileImageUrl))
+                                            {
+                                                <img src="@activeTrade.Buyer.ProfileImageUrl"
+                                                     alt="구매자 프로필" />
+                                            }
+                                            else
+                                            {
+                                                <span>
+                                                    @(
+                                                        !string.IsNullOrWhiteSpace(
+                                                            activeTrade.Buyer?.Nickname
+                                                        )
+                                                        ? activeTrade.Buyer.Nickname.Substring(0, 1)
+                                                        : "B"
+                                                    )
+                                                </span>
+                                            }
+                                        </div>
+
+                                        <div class="requester-info">
+                                            <div class="requester-name-row">
+                                                <strong>
+                                                    @(activeTrade.Buyer?.Nickname ?? "구매자")
+                                                </strong>
+
+                                                <span>
+                                                    @(
+                                                        activeTrade.Buyer?
+                                                            .MerchantGrade?
+                                                            .GradeName
+                                                        ?? "일반 상인"
+                                                    )
+                                                </span>
+                                            </div>
+
+                                            <div class="requester-trust-row">
+                                                SAFE 신뢰도
+                                                <b>
+                                                    @(activeTrade.Buyer?.TrustScore.ToString("N0") ?? "0")
+                                                </b>
+                                            </div>
+                                        </div>
+
+                                    </a>
+
+
+                                    <div class="active-trade-status-area">
+                                        <span class="trade-progress-label">
+                                            현재 거래 상태
+                                        </span>
+
+                                        <strong>
+                                            @GetTradeStatusText(activeTrade.TradeStatus)
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="active-trade-actions">
+
+                                    <a asp-controller="Trades"
+                                       asp-action="Details"
+                                       asp-route-id="@activeTrade.TradeId"
+                                       class="request-secondary-btn">
+                                        거래 상세 보기
+                                    </a>
+
+                                    @if (activeTrade.TradeStatus == "Accepted")
+                                    {
+                                        <form asp-controller="Trades"
+                                              asp-action="SellerComplete"
+                                              asp-route-id="@activeTrade.TradeId"
+                                              method="post"
+                                              onsubmit="return confirmSellerDelivery();">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit"
+                                                    class="request-primary-btn">
+                                                아이템 전달 완료
+                                            </button>
+                                        </form>
+                                    }
+
+                                </div>
+
+                            </div>
+                        }
+                        else if (purchaseRequests.Count == 0)
+                        {
+                            <div class="purchase-request-empty">
+                                아직 들어온 구매 요청이 없습니다.
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="purchase-request-list">
+
+                                @foreach (var request in purchaseRequests)
+                                {
+                                    <article class="purchase-request-card">
+
+                                        <a asp-controller="Users"
+                                           asp-action="Profile"
+                                           asp-route-id="@request.BuyerId"
+                                           class="requester-profile-link">
+
+                                            <div class="requester-avatar">
+                                                @if (!string.IsNullOrWhiteSpace(
+                                                    request.Buyer?.ProfileImageUrl))
+                                                {
+                                                    <img src="@request.Buyer.ProfileImageUrl"
+                                                         alt="구매 요청자 프로필" />
+                                                }
+                                                else
+                                                {
+                                                    <span>
+                                                        @(
+                                                            !string.IsNullOrWhiteSpace(
+                                                                request.Buyer?.Nickname
+                                                            )
+                                                            ? request.Buyer.Nickname.Substring(0, 1)
+                                                            : "B"
+                                                        )
+                                                    </span>
+                                                }
+                                            </div>
+
+
+                                            <div class="requester-info">
+
+                                                <div class="requester-name-row">
+                                                    <strong>
+                                                        @(request.Buyer?.Nickname ?? "구매자")
+                                                    </strong>
+
+                                                    <span>
+                                                        @(
+                                                            request.Buyer?
+                                                                .MerchantGrade?
+                                                                .GradeName
+                                                            ?? "일반 상인"
+                                                        )
+                                                    </span>
+                                                </div>
+
+                                                <div class="requester-trust-row">
+                                                    SAFE 신뢰도
+                                                    <b>
+                                                        @(request.Buyer?.TrustScore.ToString("N0") ?? "0")
+                                                    </b>
+                                                </div>
+
+                                                <small>
+                                                    요청일 @request.RequestedAt.ToString("yyyy-MM-dd HH:mm")
+                                                    · 프로필 보기 →
+                                                </small>
+
+                                            </div>
+
+                                        </a>
+
+
+                                        <div class="purchase-request-actions">
+
+                                            <form asp-controller="Trades"
+                                                  asp-action="Reject"
+                                                  asp-route-id="@request.TradeId"
+                                                  method="post"
+                                                  onsubmit="return confirmRejectRequest();">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit"
+                                                        class="request-reject-btn">
+                                                    거절
+                                                </button>
+
+                                            </form>
+
+
+                                            <form asp-controller="Trades"
+                                                  asp-action="Accept"
+                                                  asp-route-id="@request.TradeId"
+                                                  method="post"
+                                                  onsubmit="return confirmAcceptRequest();">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit"
+                                                        class="request-accept-btn">
+                                                    수락
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </article>
+                                }
+
+                            </div>
+                        }
+
+                    </section>
+                }
+
+
+                <!-- =================================================
+                     구매자의 내 요청 / 거래 상태
+                     ================================================= -->
+                @if (ViewBag.IsOwner != true
+                    &&
+                    myTrade != null)
+                {
+                    <section class="my-purchase-status-section">
+
+                        <div class="my-purchase-status-copy">
+                            <span>내 구매 요청</span>
+                            <strong>
+                                @GetTradeStatusText(myTrade.TradeStatus)
+                            </strong>
+
+                            @if (myTrade.TradeStatus == "Requested")
+                            {
+                                <p>
+                                    판매자가 요청을 확인하고 있습니다.
+                                    수락되면 거래 진행 단계로 이동합니다.
+                                </p>
+                            }
+                            else if (myTrade.TradeStatus == "Accepted")
+                            {
+                                <p>
+                                    판매자가 요청을 수락했습니다.
+                                    아이템 전달 완료 처리를 기다려주세요.
+                                </p>
+                            }
+                            else if (myTrade.TradeStatus == "WaitingConfirmation")
+                            {
+                                <p>
+                                    판매자가 아이템 전달 완료 처리를 했습니다.
+                                    아이템을 확인한 뒤 거래 완료를 눌러주세요.
+                                </p>
+                            }
+                        </div>
+
+
+                        <div class="my-purchase-status-actions">
+
+                            <a asp-controller="Users"
+                               asp-action="Profile"
+                               asp-route-id="@Model.SellerId"
+                               class="request-secondary-btn">
+                                판매자 프로필
+                            </a>
+
+                            <a asp-controller="Trades"
+                               asp-action="Details"
+                               asp-route-id="@myTrade.TradeId"
+                               class="request-primary-btn">
+                                거래 상세 보기
+                            </a>
+
+                            @if (myTrade.TradeStatus == "WaitingConfirmation")
+                            {
+                                <form asp-controller="Trades"
+                                      asp-action="BuyerComplete"
+                                      asp-route-id="@myTrade.TradeId"
+                                      method="post"
+                                      onsubmit="return confirmBuyerCompletion();">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="request-primary-btn">
+                                        거래 완료
+                                    </button>
+                                </form>
+                            }
+
+                        </div>
+
+                    </section>
+                }
+
+
+                <!-- =================================================
+                     상품 설명
+                     ================================================= -->
+                <div class="description-box">
+
+                    <h3>
+                        상품 설명
+                    </h3>
+
+                    <p style="white-space: pre-line;">
+                        @Model.Description
+                    </p>
+
+                </div>
+
+                <!-- =================================================
+                     상품 댓글
+                     ================================================= -->
+                <section id="item-comments"
+                         class="item-comments-section">
+
+                    <div class="item-comments-header">
+                        <div>
+                            <h3>댓글</h3>
+                            <p>
+                                상품에 대해 궁금한 내용을 판매자에게 물어보세요.
+                            </p>
+                        </div>
+
+                        <strong>
+                            @Model.ItemComments.Count 개
+                        </strong>
+                    </div>
+
+
+                    @if (TempData["CommentError"] != null)
+                    {
+                        <div class="item-comment-message error">
+                            @TempData["CommentError"]
+                        </div>
+                    }
+
+
+                    @if (TempData["CommentSuccess"] != null)
+                    {
+                        <div class="item-comment-message success">
+                            @TempData["CommentSuccess"]
+                        </div>
+                    }
+
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <form asp-controller="Items"
+                              asp-action="AddComment"
+                              asp-route-id="@Model.ItemId"
+                              method="post"
+                              class="item-comment-form">
+
+                            @Html.AntiForgeryToken()
+
+                            <textarea name="content"
+                                      maxlength="500"
+                                      rows="3"
+                                      placeholder="댓글을 입력해주세요."
+                                      required></textarea>
+
+                            <small class="comment-ai-notice">
+                                댓글과 답글은 등록/수정 전에 AI 유해 콘텐츠 검사를 거칩니다.
+                            </small>
+
+                            <div>
+                                <span>
+                                    최대 500자
+                                </span>
+
+                                <button type="submit">
+                                    댓글 등록
+                                </button>
+                            </div>
+
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="item-comment-login">
+                            댓글을 작성하려면
+                            <a asp-controller="Account"
+                               asp-action="Login">
+                                로그인
+                            </a>
+                            해주세요.
+                        </div>
+                    }
+
+
+                    <div class="item-comment-list">
+                        @if (!Model.ItemComments.Any())
+                        {
+                            <div class="item-comment-empty">
+                                아직 등록된 댓글이 없습니다.
+                            </div>
+                        }
+                        else
+                        {
+                            @foreach (var comment in Model.ItemComments
+                                .Where(c => !c.ParentCommentId.HasValue))
+                            {
+                                <div class="item-comment-thread">
+                                    <article class="item-comment">
+                                        <div class="item-comment-avatar">
+                                            @(string.IsNullOrWhiteSpace(comment.User?.Nickname)
+                                                ? "?"
+                                                : comment.User.Nickname.Substring(0, 1))
+                                        </div>
+
+                                        <div class="item-comment-body">
+                                            <div class="item-comment-meta">
+                                                <strong>
+                                                    @(comment.User?.Nickname ?? "알 수 없는 사용자")
+                                                </strong>
+
+                                                @if (comment.UserId == Model.SellerId)
+                                                {
+                                                    <span class="seller-badge">
+                                                        판매자
+                                                    </span>
+                                                }
+
+                                                <time>
+                                                    @comment.CreatedAt.ToString("yyyy-MM-dd HH:mm")
+                                                </time>
+                                            </div>
+
+                                            <p class="comment-content">
+                                                @comment.Content
+                                            </p>
+
+                                            <div class="item-comment-actions">
+                                                @if (User.Identity?.IsAuthenticated == true)
+                                                {
+                                                    <button type="button"
+                                                            class="item-comment-action-btn"
+                                                            onclick="toggleReplyForm(@comment.CommentId)">
+                                                        답글
+                                                    </button>
+                                                }
+
+                                                @if (ViewBag.CurrentUserId != null
+                                                    && (long)ViewBag.CurrentUserId == comment.UserId)
+                                                {
+                                                    <button type="button"
+                                                            class="item-comment-action-btn"
+                                                            onclick="toggleEditForm(@comment.CommentId)">
+                                                        수정
+                                                    </button>
+
+                                                    <form asp-controller="Items"
+                                                          asp-action="DeleteComment"
+                                                          asp-route-id="@Model.ItemId"
+                                                          method="post"
+                                                          class="item-comment-delete-form"
+                                                          onsubmit="return confirmCommentDelete();">
+                                                        @Html.AntiForgeryToken()
+
+                                                        <input type="hidden"
+                                                               name="commentId"
+                                                               value="@comment.CommentId" />
+
+                                                        <button type="submit"
+                                                                class="item-comment-action-btn delete">
+                                                            삭제
+                                                        </button>
+                                                    </form>
+                                                }
+                                            </div>
+
+                                            @if (ViewBag.CurrentUserId != null
+                                                && (long)ViewBag.CurrentUserId == comment.UserId)
+                                            {
+                                                <form asp-controller="Items"
+                                                      asp-action="EditComment"
+                                                      asp-route-id="@Model.ItemId"
+                                                      method="post"
+                                                      id="edit-form-@comment.CommentId"
+                                                      class="item-edit-form">
+                                                    @Html.AntiForgeryToken()
+
+                                                    <input type="hidden"
+                                                           name="commentId"
+                                                           value="@comment.CommentId" />
+
+                                                    <textarea name="content"
+                                                              maxlength="500"
+                                                              rows="3"
+                                                              required>@comment.Content</textarea>
+
+                                                    <div>
+                                                        <button type="button"
+                                                                class="reply-cancel-btn"
+                                                                onclick="toggleEditForm(@comment.CommentId)">
+                                                            취소
+                                                        </button>
+
+                                                        <button type="submit"
+                                                                class="reply-submit-btn">
+                                                            수정 완료
+                                                        </button>
+                                                    </div>
+                                                </form>
+                                            }
+                                        </div>
+                                    </article>
+
+                                    @if (User.Identity?.IsAuthenticated == true)
+                                    {
+                                        <form asp-controller="Items"
+                                              asp-action="AddComment"
+                                              asp-route-id="@Model.ItemId"
+                                              method="post"
+                                              id="reply-form-@comment.CommentId"
+                                              class="item-reply-form">
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="parentCommentId"
+                                                   value="@comment.CommentId" />
+
+                                            <textarea name="content"
+                                                      maxlength="500"
+                                                      rows="2"
+                                                      placeholder="@(comment.User?.Nickname ?? "작성자")님에게 답글 작성"
+                                                      required></textarea>
+
+                                            <div>
+                                                <button type="button"
+                                                        class="reply-cancel-btn"
+                                                        onclick="toggleReplyForm(@comment.CommentId)">
+                                                    취소
+                                                </button>
+
+                                                <button type="submit"
+                                                        class="reply-submit-btn">
+                                                    답글 등록
+                                                </button>
+                                            </div>
+                                        </form>
+                                    }
+
+                                    @{
+                                        var replies =
+                                            Model.ItemComments
+                                                .Where(c =>
+                                                    c.ParentCommentId
+                                                        == comment.CommentId)
+                                                .OrderBy(c => c.CreatedAt)
+                                                .ThenBy(c => c.CommentId)
+                                                .ToList();
+                                    }
+
+                                    @if (replies.Any())
+                                    {
+                                        <div class="item-reply-list">
+                                            @foreach (var reply in replies)
+                                            {
+                                                <article class="item-comment item-reply">
+                                                    <div class="item-reply-arrow">↳</div>
+
+                                                    <div class="item-comment-avatar">
+                                                        @(string.IsNullOrWhiteSpace(reply.User?.Nickname)
+                                                            ? "?"
+                                                            : reply.User.Nickname.Substring(0, 1))
+                                                    </div>
+
+                                                    <div class="item-comment-body">
+                                                        <div class="item-comment-meta">
+                                                            <strong>
+                                                                @(reply.User?.Nickname ?? "알 수 없는 사용자")
+                                                            </strong>
+
+                                                            @if (reply.UserId == Model.SellerId)
+                                                            {
+                                                                <span class="seller-badge">
+                                                                    판매자
+                                                                </span>
+                                                            }
+
+                                                            <time>
+                                                                @reply.CreatedAt.ToString("yyyy-MM-dd HH:mm")
+                                                            </time>
+                                                        </div>
+
+                                                        <p class="comment-content">
+                                                            @reply.Content
+                                                        </p>
+
+                                                        @if (ViewBag.CurrentUserId != null
+                                                            && (long)ViewBag.CurrentUserId == reply.UserId)
+                                                        {
+                                                            <div class="item-comment-actions">
+                                                                <button type="button"
+                                                                        class="item-comment-action-btn"
+                                                                        onclick="toggleEditForm(@reply.CommentId)">
+                                                                    수정
+                                                                </button>
+
+                                                                <form asp-controller="Items"
+                                                                      asp-action="DeleteComment"
+                                                                      asp-route-id="@Model.ItemId"
+                                                                      method="post"
+                                                                      class="item-comment-delete-form"
+                                                                      onsubmit="return confirmCommentDelete();">
+                                                                    @Html.AntiForgeryToken()
+
+                                                                    <input type="hidden"
+                                                                           name="commentId"
+                                                                           value="@reply.CommentId" />
+
+                                                                    <button type="submit"
+                                                                            class="item-comment-action-btn delete">
+                                                                        삭제
+                                                                    </button>
+                                                                </form>
+                                                            </div>
+
+                                                            <form asp-controller="Items"
+                                                                  asp-action="EditComment"
+                                                                  asp-route-id="@Model.ItemId"
+                                                                  method="post"
+                                                                  id="edit-form-@reply.CommentId"
+                                                                  class="item-edit-form">
+                                                                @Html.AntiForgeryToken()
+
+                                                                <input type="hidden"
+                                                                       name="commentId"
+                                                                       value="@reply.CommentId" />
+
+                                                                <textarea name="content"
+                                                                          maxlength="500"
+                                                                          rows="3"
+                                                                          required>@reply.Content</textarea>
+
+                                                                <div>
+                                                                    <button type="button"
+                                                                            class="reply-cancel-btn"
+                                                                            onclick="toggleEditForm(@reply.CommentId)">
+                                                                        취소
+                                                                    </button>
+
+                                                                    <button type="submit"
+                                                                            class="reply-submit-btn">
+                                                                        수정 완료
+                                                                    </button>
+                                                                </div>
+                                                            </form>
+                                                        }
+                                                    </div>
+                                                </article>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        }
+                    </div>
+
+                </section>
+
+
+            </section>
+
+@section Scripts {
+    <script>
+    
+            function loginRequired() {
+    
+                alert("로그인 후 이용 가능합니다.");
+    
+                // 별도의 페이지 이동을 하지 않기 때문에
+                // 확인 버튼을 누른 후 메인 화면에 그대로 남음
+            }
+    
+        
+    
+            function confirmPurchaseRequest() {
+                return confirm(
+                    "이 상품에 구매 요청을 보내시겠습니까?"
+                );
+            }
+    
+    
+            function confirmAcceptRequest() {
+                return confirm(
+                    "이 구매 요청을 수락하시겠습니까?\n\n"
+                    + "수락하면 다른 대기 중 구매 요청은 자동으로 취소되고 "
+                    + "선택한 구매자와 거래가 시작됩니다."
+                );
+            }
+    
+    
+            function confirmRejectRequest() {
+                return confirm(
+                    "이 구매 요청을 거절하시겠습니까?"
+                );
+            }
+    
+    
+            function confirmSellerDelivery() {
+                return confirm(
+                    "구매자에게 아이템 전달을 완료했습니까?\n\n"
+                    + "처리 후 구매자의 최종 거래 완료 확인을 기다리게 됩니다."
+                );
+            }
+    
+    
+            function confirmBuyerCompletion() {
+                return confirm(
+                    "아이템을 정상적으로 전달받았습니까?\n\n"
+                    + "거래 완료 후 상품은 판매 완료 상태로 변경됩니다."
+                );
+            }
+    
+    
+            function toggleReplyForm(commentId) {
+                const form =
+                    document.getElementById(
+                        "reply-form-" + commentId
+                    );
+    
+                if (!form) {
+                    return;
+                }
+    
+                form.classList.toggle("show");
+    
+                if (form.classList.contains("show")) {
+                    form.querySelector("textarea")?.focus();
+                }
+            }
+    
+    
+            function toggleEditForm(commentId) {
+                const form =
+                    document.getElementById(
+                        "edit-form-" + commentId
+                    );
+    
+                if (!form) {
+                    return;
+                }
+    
+                form.classList.toggle("show");
+    
+                if (form.classList.contains("show")) {
+                    const textarea =
+                        form.querySelector("textarea");
+    
+                    textarea?.focus();
+                    textarea?.setSelectionRange(
+                        textarea.value.length,
+                        textarea.value.length
+                    );
+                }
+            }
+    
+    
+            function confirmCommentDelete() {
+                return confirm(
+                    "댓글을 삭제하시겠습니까?\n\n"
+                    + "원댓글을 삭제하면 연결된 답글도 함께 삭제됩니다."
+                );
+            }
+    </script>
+
+    <script src="~/js/comment-link-warning.js" asp-append-version="true"></script>
+}

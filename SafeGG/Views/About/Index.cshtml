@@ -1,0 +1,84 @@
+@{
+    ViewData["Title"] = "서비스 소개";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "home";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/info.css" asp-append-version="true" />
+}
+<div class="info-wrap">
+    <section class="info-page">
+        <div class="info-hero">
+            <div class="info-hero-text">
+                <span class="info-eyebrow">ABOUT SAFEGG</span>
+                <h2>신뢰 기반 게임 자산 안전거래 플랫폼<span class="info-hero-big"><em>SafeGG</em> 소개</span></h2>
+                <p>SafeGG는 거래 신뢰도를 눈에 보이게 만들고 거래 과정을 기록하여<br />분쟁 가능성을 줄이는 것을 목표로 합니다.</p>
+                <div class="info-badges">
+                    <div class="info-badge"><svg class="ic"><use href="/images/safe-icons.svg#shield" /></svg><div><b>눈에 보이는 신뢰도</b><span>SAFE 신뢰도 · 상인 등급</span></div></div>
+                    <div class="info-badge"><svg class="ic"><use href="/images/safe-icons.svg#clipboard" /></svg><div><b>기록되는 거래 과정</b><span>요청부터 완료까지 단계별 기록</span></div></div>
+                    <div class="info-badge"><svg class="ic"><use href="/images/safe-icons.svg#alert" /></svg><div><b>신고·제재 대응</b><span>신고 접수와 제재 현황 공개</span></div></div>
+                </div>
+            </div>
+            <div class="info-hero-art" aria-hidden="true">
+                <span class="info-hero-note">안전한 게임 거래,<br />SafeGG와 함께!</span>
+                <img src="~/images/safe-hero.svg" alt="" />
+            </div>
+        </div>
+
+        <div class="info-title">
+            <h3>SafeGG가 제공하는 <em>4가지 핵심 기능</em></h3>
+            <span>안전하고 신뢰할 수 있는 게임 아이템 거래를 위한 핵심 기능을 소개합니다.</span>
+        </div>
+
+        <div class="info-cards">
+            <a class="info-card" href="/Ranking">
+                <div class="info-card-art"><i><svg class="ic"><use href="/images/safe-icons.svg#shield" /></svg></i></div>
+                <div>
+                    <span class="info-card-num">01</span>
+                    <h3>SAFE 신뢰도</h3>
+                    <p>이용자의 거래 활동과 후기 등을 바탕으로 신뢰도를 확인합니다.</p>
+                    <ul class="info-chips"><li>거래 활동</li><li>거래 후기</li><li>신뢰도 점수</li><li>상인 랭킹</li></ul>
+                </div>
+                <span class="info-go"><svg class="ic"><use href="/images/safe-icons.svg#chevron" /></svg></span>
+            </a>
+            <a class="info-card" href="/Guide">
+                <div class="info-card-art"><i><svg class="ic"><use href="/images/safe-icons.svg#crown" /></svg></i></div>
+                <div>
+                    <span class="info-card-num">02</span>
+                    <h3>상인 등급</h3>
+                    <p>거래 실적에 따라 구분되는 상인 등급으로 상대방의 활동 이력을 파악할 수 있습니다.</p>
+                    <ul class="info-chips"><li>거래 실적</li><li>등급 구분</li><li>활동 이력</li></ul>
+                </div>
+                <span class="info-go"><svg class="ic"><use href="/images/safe-icons.svg#chevron" /></svg></span>
+            </a>
+            <a class="info-card" href="/Items">
+                <div class="info-card-art"><i><svg class="ic"><use href="/images/safe-icons.svg#clipboard" /></svg></i></div>
+                <div>
+                    <span class="info-card-num">03</span>
+                    <h3>거래 단계 기록</h3>
+                    <p>구매 요청부터 거래 완료까지 상태 변화를 기록해 거래 흐름을 명확하게 관리합니다.</p>
+                    <ul class="info-chips"><li>구매 요청</li><li>진행 상태</li><li>단계 기록</li><li>거래 완료</li></ul>
+                </div>
+                <span class="info-go"><svg class="ic"><use href="/images/safe-icons.svg#chevron" /></svg></span>
+            </a>
+            <a class="info-card" href="/Reports">
+                <div class="info-card-art"><i><svg class="ic"><use href="/images/safe-icons.svg#alert" /></svg></i></div>
+                <div>
+                    <span class="info-card-num">04</span>
+                    <h3>신고·제재 시스템</h3>
+                    <p>문제가 발생했을 때 신고를 접수하고 공개 가능한 제재 현황을 확인할 수 있습니다.</p>
+                    <ul class="info-chips"><li>신고 접수</li><li>내용 검토</li><li>제재 현황</li></ul>
+                </div>
+                <span class="info-go"><svg class="ic"><use href="/images/safe-icons.svg#chevron" /></svg></span>
+            </a>
+        </div>
+
+        <div class="info-cta">
+            <div><b>처음이라면 거래 가이드부터 확인해 보세요</b><span>거래 진행 순서와 안전거래 수칙을 한눈에 볼 수 있습니다.</span></div>
+            <div class="info-cta-actions">
+                <a class="info-btn primary" href="/Guide">거래 가이드 보기</a>
+                <a class="info-btn" href="/Items">아이템 마켓 둘러보기</a>
+            </div>
+        </div>
+    </section>
+</div>

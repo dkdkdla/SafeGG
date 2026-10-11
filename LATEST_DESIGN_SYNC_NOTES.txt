@@ -1,0 +1,7 @@
+SafeGG latest design sync
+
+- items.css and auctions.css now use the collaborator 2026-09-12 design files directly.
+- Project-specific behavior/styles moved to items-functional.css / auctions-functional.css.
+- Items Details/Create/Edit/Index and Auctions Details/Bid/Index now use asp-append-version so stale browser CSS cache does not keep older styles.
+- Existing functional additions were retained: item image upload/preview, auction item images, live countdown/update UI, 5-column card grids, list view, pagination hooks.
+- _PortalLayout is retained so the unified left/right portal layout and existing application behavior are not replaced by the collaborator's Layout=null shell.

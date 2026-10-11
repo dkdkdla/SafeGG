@@ -1,0 +1,330 @@
+﻿@model SafeGG.ViewModels.HomeIndexViewModel
+
+@{
+    ViewData["Title"] = "SafeGG";
+    ViewData["SidebarActive"] = "home";
+    Layout = "_PortalLayout";
+}
+
+
+            <!-- =================================================
+                 검색 + 상품 등록
+                 ================================================= -->
+            <section class="search-action-group">
+
+
+                <form class="search-box"
+                      action="/Items"
+                      method="get">
+
+                    <span class="search-icon"
+                          aria-hidden="true">
+                    </span>
+
+                    <input type="search"
+                           name="keyword"
+                           placeholder="게임명, 아이템명으로 검색하세요."
+                           aria-label="게임명 또는 아이템명 검색" />
+
+                    <button type="submit">
+
+                        검색
+
+                    </button>
+
+                </form>
+
+
+                <!-- =============================================
+                     상품 등록 버튼
+                     ============================================= -->
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <!-- 로그인 사용자 -->
+
+                    <a asp-controller="Items"
+                       asp-action="Create"
+                       class="register-button">
+
+                        ＋ 상품 등록
+
+                    </a>
+                }
+                else
+                {
+                    <!-- 비로그인 사용자 -->
+
+                    <button type="button"
+                            class="register-button"
+                            onclick="loginRequired();">
+
+                        ＋ 상품 등록
+
+                    </button>
+                }
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 서비스 소개
+                 ================================================= -->
+            <section class="intro-box">
+
+
+                <div class="intro-visual"
+                     aria-hidden="true">
+
+                    <div class="shield-mark">
+
+                        <span>
+                            ✓
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="intro-copy">
+
+
+                    <span class="intro-label">
+
+                        SAFE TRUST SYSTEM
+
+                    </span>
+
+
+                    <h2>
+
+                        안전한 거래, 신뢰로 완성됩니다.
+
+                    </h2>
+
+
+                    <p>
+
+                        SafeGG는 상인등급, SAFE 신뢰도,
+                        거래 단계 기록과 경매 입찰 보증 제도를 기반으로
+
+                        게임 아이템 거래 과정에서 발생할 수 있는
+                        사기와 분쟁을 줄이는 안전거래 플랫폼입니다.
+
+                    </p>
+
+
+                    <a href="/About"
+                       class="intro-link">
+
+                        서비스 소개
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+
+                </div>
+
+
+
+                <div class="intro-status">
+
+
+                    <div class="status-card">
+
+
+                        <span class="status-icon">
+
+                            ▱
+
+                        </span>
+
+
+                        <div>
+
+                            <strong>
+                                4단계
+                            </strong>
+
+                            <span>
+                                거래 진행 관리
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="status-card">
+
+
+                        <span class="status-icon">
+
+                            ✓
+
+                        </span>
+
+
+                        <div>
+
+                            <strong>
+                                입찰 보증
+                            </strong>
+
+                            <span>
+                                경매 입찰 시 포인트 동결
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="status-card">
+
+
+                        <span class="status-icon">
+
+                            ✦
+
+                        </span>
+
+
+                        <div>
+
+                            <strong>
+                                등급제
+                            </strong>
+
+                            <span>
+                                상인 신뢰도 표시
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+            <div class="ink-divider" aria-hidden="true"></div>
+
+
+            <!-- =================================================
+                 게임별 거래 필터
+                 ================================================= -->
+            <section class="game-category-bar"
+                     aria-label="게임별 거래 상품 필터">
+
+                <div class="category-area">
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="category-btn @(Model.SelectedGameId.HasValue ? "" : "active")">
+                        전체
+                    </a>
+
+                    @foreach (var game in Model.Games)
+                    {
+                        <a asp-controller="Home"
+                           asp-action="Index"
+                           asp-route-gameId="@game.GameId"
+                           class="category-btn @(Model.SelectedGameId == game.GameId ? "active" : "")">
+                            @game.GameName
+                        </a>
+                    }
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 인기 상품
+                 ================================================= -->
+<section class="trade-section home-popular-section">
+    <div class="section-title-row">
+        <div>
+            @if (Model.SelectedGameId.HasValue)
+            {
+                <h3>@Model.SelectedGameName 거래 상품</h3>
+                <p>선택한 게임의 일반거래와 경매거래를 카드로 표시합니다.</p>
+            }
+            else
+            {
+                <h3>인기 상품</h3>
+                <p>일반거래와 경매거래를 포함한 조회수 상위 상품입니다.</p>
+            }
+        </div>
+        <a asp-controller="Items" asp-action="Index" class="all-items-link">
+            전체 상품 보기 <span>→</span>
+        </a>
+    </div>
+
+    @if (Model.PopularItems.Count == 0)
+    {
+        <div class="home-popular-empty">
+            @(Model.SelectedGameId.HasValue
+                ? "선택한 게임에 현재 판매 중인 상품이 없습니다."
+                : "현재 판매 중인 상품이 없습니다.")
+        </div>
+    }
+    else
+    {
+        <div class="home-popular-grid">
+            @foreach (var item in Model.PopularItems)
+            {
+                var detailUrl =
+                    item.SaleType == "Auction" && item.AuctionId.HasValue
+                        ? Url.Action("Details", "Auctions", new { id = item.AuctionId.Value })
+                        : Url.Action("Details", "Items", new { id = item.ItemId });
+
+                <a href="@detailUrl" class="home-popular-card">
+                    <div class="home-popular-image-wrap">
+                        <img src="@item.ImagePath" alt="@item.ItemName" class="home-popular-image" />
+                        <span class="home-popular-type @(item.SaleType == "Auction" ? "is-auction" : "is-fixed")">
+                            @(item.SaleType == "Auction" ? "경매" : "일반")
+                        </span>
+                    </div>
+
+                    <div class="home-popular-body">
+                        <span class="home-popular-game">@item.GameName</span>
+                        <h4>@item.ItemName</h4>
+                        <strong class="home-popular-price">@item.DisplayPrice.ToString("N0")P</strong>
+
+                        <div class="home-popular-meta">
+                            <span>@item.CategoryName</span>
+                            <span>@item.Quantity 개</span>
+                        </div>
+
+                        <div class="home-popular-seller">
+                            <span>@item.SellerNickname</span>
+                            <span>@item.MerchantGradeName · 신뢰도 @item.TrustScore</span>
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <script>
+        function loginRequired() {
+            alert("로그인 후 이용 가능합니다.");
+        }
+    </script>
+}

@@ -1,0 +1,20 @@
+SafeGG OpenAI 댓글 검열 오류 상세 표시 보강
+
+변경 파일
+- SafeGG/Services/CommentModerationService.cs
+
+변경 내용
+1. OpenAI Moderation API 실패 시 HTTP 상태뿐 아니라 error.type, error.code, error.message를 함께 파싱합니다.
+2. Development 환경에서는 사용자 화면 오류 메시지에 다음 형식으로 상세 원인을 표시합니다.
+   [HTTP 429 (TooManyRequests) | type=... | code=...] API message: ...
+3. OpenAI 응답이 예상한 error JSON 구조가 아니면 Raw response 일부를 표시합니다.
+4. Authorization 헤더의 API Key는 화면/로그에 출력하지 않습니다.
+5. 기존 댓글/대댓글/댓글 수정 검열, 반응형 이미지, 경매 자동 연장, 신고/고객센터 기능은 유지합니다.
+
+확인 방법
+- 프로젝트를 Development 환경으로 실행합니다.
+- 정상 댓글을 한 번 등록해 OpenAI 호출을 발생시킵니다.
+- 차단 메시지에 표시되는 type, code, API message를 확인합니다.
+
+참고
+- 이 작업 환경에는 dotnet SDK가 없어 실제 dotnet build는 수행하지 못했습니다.

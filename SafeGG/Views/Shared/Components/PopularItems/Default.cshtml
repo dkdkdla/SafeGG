@@ -1,0 +1,25 @@
+@model List<SafeGG.ViewComponents.PopularItemRow>
+<div class="ranking-card popular-card">
+    <div class="right-title">
+        <h3>인기 아이템 TOP 5</h3>
+        <a href="/Items?sort=popular">전체 보기</a>
+    </div>
+    @if (Model.Count == 0)
+    {
+        <p class="popular-empty">판매 중인 아이템이 없습니다.</p>
+    }
+    else
+    {
+        <div class="rank-list">
+            @for (var i = 0; i < Model.Count; i++)
+            {
+                var item = Model[i];
+                <a class="rank-row popular-row @(i == 0 ? "top" : "")" asp-controller="Items" asp-action="Details" asp-route-id="@item.ItemId" title="@item.ItemName">
+                    <b>@(i + 1)</b>
+                    <span>@item.ItemName<small>@item.GameName</small></span>
+                    <strong>조회 @item.ViewCount.ToString("N0")</strong>
+                </a>
+            }
+        </div>
+    }
+</div>

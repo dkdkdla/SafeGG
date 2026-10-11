@@ -1,0 +1,405 @@
+﻿@model IEnumerable<SafeGG.Models.Item>
+
+@{
+    ViewData["Title"] = "SafeGG";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "items";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/items.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/items-filter.css" asp-append-version="true" />
+}
+
+<section class="item-market">
+
+    <!-- =================================================
+         마켓 상단
+         ================================================= -->
+    <div class="market-header">
+
+        <div>
+            <h2>
+                아이템 마켓
+            </h2>
+
+            <p>
+                안전하게 게임 아이템을 거래하세요.
+            </p>
+        </div>
+
+
+        <!-- =============================================
+             상품 등록 버튼
+             ============================================= -->
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Items"
+               asp-action="Create"
+               class="item-market-register-button">
+
+                + 상품 등록
+
+            </a>
+        }
+        else
+        {
+            <button type="button"
+                    class="item-market-register-button"
+                    onclick="loginRequired();">
+
+                + 상품 등록
+
+            </button>
+        }
+
+    </div>
+
+
+    <!-- =================================================
+         검색
+         ================================================= -->
+    <form asp-controller="Items"
+          asp-action="Index"
+          method="get"
+          class="item-market-search market-toolbar">
+
+        <input type="search"
+               name="keyword"
+               value="@ViewBag.Keyword"
+               placeholder="게임명 또는 아이템명을 검색하세요." />
+
+        <select name="sort"
+                asp-items="ViewBag.SortOptions"
+                aria-label="정렬 순서"
+                data-auto-submit>
+        </select>
+
+        <input type="hidden"
+               name="view"
+               id="itemsViewMode"
+               value="@ViewBag.ViewMode" />
+
+        <button type="submit">
+            검색
+        </button>
+
+        <div class="market-filters">
+
+            @{
+                var gameOptions = ((IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewBag.Games).ToList();
+                var selectedGame = gameOptions.FirstOrDefault(g => g.Selected);
+            }
+
+            <label class="market-filter market-filter-game">
+                <span>게임</span>
+                <input type="text"
+                       id="itemsGameSearch"
+                       list="itemsGameList"
+                       value="@selectedGame?.Text"
+                       placeholder="전체 게임 (이름 검색)"
+                       autocomplete="off"
+                       aria-label="게임 검색" />
+                <datalist id="itemsGameList">
+                    @foreach (var game in gameOptions)
+                    {
+                        <option value="@game.Text" data-id="@game.Value"></option>
+                    }
+                </datalist>
+                <input type="hidden"
+                       name="gameId"
+                       id="itemsGameId"
+                       value="@selectedGame?.Value" />
+            </label>
+
+            <label class="market-filter">
+                <span>아이템 종류</span>
+                <select name="categoryId"
+                        asp-items="ViewBag.Categories"
+                        data-auto-submit>
+                    <option value="">전체 종류</option>
+                </select>
+            </label>
+
+            <div class="market-filter market-filter-price">
+                <span>가격대</span>
+                <input type="number"
+                       name="minPrice"
+                       id="itemsMinPrice"
+                       value="@ViewBag.MinPrice"
+                       min="0"
+                       step="100"
+                       inputmode="numeric"
+                       placeholder="0"
+                       aria-label="최소 가격" />
+                <i>~</i>
+                <input type="number"
+                       name="maxPrice"
+                       id="itemsMaxPrice"
+                       value="@ViewBag.MaxPrice"
+                       min="0"
+                       step="100"
+                       inputmode="numeric"
+                       placeholder="제한 없음"
+                       aria-label="최대 가격" />
+                <em>원</em>
+            </div>
+
+            <label class="market-filter-check">
+                <input type="checkbox"
+                       name="onSaleOnly"
+                       value="true"
+                       checked="@(ViewBag.OnSaleOnly == true)"
+                       data-auto-submit />
+                판매 중만 보기
+            </label>
+
+            @if (ViewBag.HasFilter == true)
+            {
+                <a class="market-filter-reset"
+                   asp-controller="Items"
+                   asp-action="Index"
+                   asp-route-view="@ViewBag.ViewMode">
+                    필터 초기화
+                </a>
+            }
+
+        </div>
+
+    </form>
+
+    <!-- =================================================
+         보기 방식 전환 - 디자인 작업본 동기화
+         ================================================= -->
+    <div class="view-toggle" role="group" aria-label="상품 보기 방식">
+        <button type="button"
+                class="view-grid-btn @(ViewBag.ViewMode == "list" ? "" : "active")"
+                aria-label="그리드로 보기"
+                title="그리드로 보기">⊞</button>
+        <button type="button"
+                class="view-list-btn @(ViewBag.ViewMode == "list" ? "active" : "")"
+                aria-label="리스트로 보기"
+                title="리스트로 보기">☰</button>
+    </div>
+
+
+    <!-- =================================================
+         상품 목록
+         ================================================= -->
+    <div class="item-list view-@ViewBag.ViewMode">
+
+        @if (!Model.Any())
+        {
+            <div class="empty-items">
+
+                @(ViewBag.HasFilter == true ? "조건에 맞는 상품이 없습니다." : "등록된 상품이 없습니다.")
+
+            </div>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <div class="item-card">
+
+                    <!-- =============================================
+                         이미지
+                         ============================================= -->
+                    <div class="item-card-image">
+
+                        <img src="@(item.ImagePath
+                                                                 ?? item.Category?.DefaultImagePath
+                                                                 ?? "/images/categories/default.png")"
+                     alt="@item.ItemName" />
+
+                    </div>
+
+
+                    <div class="item-info">
+
+                        <!-- =============================================
+                             게임
+                             ============================================= -->
+                        <span class="game-name">
+
+                            @item.Game?.GameName
+
+                        </span>
+
+
+                        <!-- =============================================
+                             상품명
+                             ============================================= -->
+                        <h3>
+
+                            @item.ItemName
+
+                        </h3>
+
+
+                        <!-- =============================================
+                             가격
+                             ============================================= -->
+                        <p class="price">
+
+                    @if (item.Price.HasValue)
+                            {
+                                @($"{item.Price.Value:N0}원")
+                            }
+                            else
+                            {
+                                @("가격 협의")
+                            }
+
+                    </p>
+
+
+                    <!-- =============================================
+                         판매자
+                         ============================================= -->
+                    <p class="seller">
+
+                        판매자 :
+
+                        @(item.Seller?.Nickname
+                                            ?? "판매자")
+
+                </p>
+
+
+                        <!-- =============================================
+                             상품 추가 정보
+                             ============================================= -->
+                        <div class="item-list-meta">
+
+                            <span>
+                                @(item.Category?.CategoryName ?? "기타")
+                            </span>
+
+                            <span>
+                                신뢰도 @(item.Seller?.TrustScore ?? 0)점
+                            </span>
+
+                            <span>
+                                @item.CreatedAt.ToString("yyyy.MM.dd")
+                            </span>
+
+                        </div>
+
+
+                        <!-- =============================================
+                             상세보기
+                             ============================================= -->
+                        <a asp-controller="Items"
+                           asp-action="Details"
+                           asp-route-id="@item.ItemId"
+                           class="detail-button">
+
+                            상세보기
+
+                        </a>
+
+                    </div>
+
+                </div>
+                }
+        }
+
+    </div>
+
+
+    <!-- =================================================
+         페이지
+         ================================================= -->
+    <div class="paging" id="itemsPager"></div>
+
+</section>
+
+
+@section Scripts {
+
+    <script>
+
+        function loginRequired() {
+
+            alert("로그인 후 이용 가능합니다.");
+
+        }
+
+
+        document.querySelectorAll("[data-auto-submit]")
+            .forEach(function (select) {
+
+                select.addEventListener("change", function () {
+
+                    if (select.form) {
+
+                        select.form.requestSubmit();
+
+                    }
+
+                });
+
+            });
+
+
+        const itemsForm = document.querySelector(".item-market-search");
+        const itemsViewInput = document.getElementById("itemsViewMode");
+        const itemsGridButton = document.querySelector(".view-grid-btn");
+        const itemsListButton = document.querySelector(".view-list-btn");
+
+        function changeItemsView(mode) {
+            if (!itemsForm || !itemsViewInput) return;
+            itemsViewInput.value = mode;
+            itemsForm.requestSubmit();
+        }
+
+        itemsGridButton?.addEventListener("click", function () {
+            changeItemsView("card");
+        });
+
+        itemsListButton?.addEventListener("click", function () {
+            changeItemsView("list");
+        });
+
+        const itemsGameSearch = document.getElementById("itemsGameSearch");
+        const itemsGameId = document.getElementById("itemsGameId");
+
+        function syncItemsGame() {
+            if (!itemsGameSearch || !itemsGameId) return true;
+            const typed = itemsGameSearch.value.trim().toLowerCase();
+            if (typed === "") {
+                itemsGameId.value = "";
+                return true;
+            }
+            const options = Array.from(document.querySelectorAll("#itemsGameList option"));
+            const match = options.find(o => o.value.toLowerCase() === typed)
+                || options.filter(o => o.value.toLowerCase().includes(typed))
+                    .find((o, i, list) => list.length === 1);
+            if (!match) return false;
+            itemsGameSearch.value = match.value;
+            itemsGameId.value = match.dataset.id;
+            return true;
+        }
+
+        itemsGameSearch?.addEventListener("change", function () {
+            const before = itemsGameId.value;
+            if (syncItemsGame() && itemsGameId.value !== before) {
+                itemsForm.requestSubmit();
+            }
+        });
+
+        itemsForm?.addEventListener("submit", function () {
+            if (!syncItemsGame()) {
+                itemsGameSearch.value = "";
+                itemsGameId.value = "";
+            }
+        });
+
+        if (typeof safeggInitPaging === "function") {
+            safeggInitPaging(".item-list", ".item-card", "#itemsPager", 10);
+        }
+
+    </script>
+
+}

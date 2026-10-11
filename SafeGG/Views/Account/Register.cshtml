@@ -1,0 +1,238 @@
+@model SafeGG.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "회원가입";
+    ViewData["BodyClass"] = "register-page";
+    ViewData["SidebarActive"] = "home";
+    Layout = "_PortalLayout";
+}
+
+<div class="register-main">
+        <div class="register-decoration register-decoration-sword" aria-hidden="true">
+            <svg viewBox="0 0 120 120" role="img">
+                <path d="M88 18 49 57l14 14 39-39 4-18-18 4Z" />
+                <path d="m42 64 14 14-13 13-14-14 13-13Z" />
+                <path d="m30 79 11 11-13 13-11-11 13-13Z" />
+            </svg>
+        </div>
+
+        <div class="register-decoration register-decoration-shield" aria-hidden="true">
+            <svg viewBox="0 0 120 140" role="img">
+                <path d="M60 8 107 26v35c0 35-18 58-47 72C31 119 13 96 13 61V26L60 8Z" />
+                <path d="m37 67 15 15 31-35" />
+            </svg>
+        </div>
+
+        <div class="register-decoration register-decoration-chest" aria-hidden="true">
+            <svg viewBox="0 0 140 110" role="img">
+                <path d="M17 48h106v47H17z" />
+                <path d="M24 47c0-22 17-35 46-35s46 13 46 35" />
+                <path d="M60 60h20v21H60z" />
+            </svg>
+        </div>
+
+        <div class="register-decoration register-decoration-coin" aria-hidden="true">
+            <svg viewBox="0 0 120 120" role="img">
+                <circle cx="60" cy="60" r="45" />
+                <circle cx="60" cy="60" r="33" />
+                <path d="M73 43c-4-4-9-6-15-6-13 0-22 10-22 23s9 23 22 23c6 0 12-2 16-6V59H57" />
+            </svg>
+        </div>
+
+        <section class="register-card" aria-labelledby="register-title">
+            <div class="register-card-accent" aria-hidden="true"></div>
+
+            <div class="register-card-head">
+                <div class="register-user-symbol" aria-hidden="true">
+                    <span class="register-user-head"></span>
+                    <span class="register-user-body"></span>
+                </div>
+
+                <h1 id="register-title">회원가입</h1>
+                <p>SafeGG에서 안전한 거래를 시작해보세요.</p>
+            </div>
+
+            @if (TempData["RegisterSuccess"] is string successMessage)
+            {
+                <div class="register-alert success" role="alert">
+                    @successMessage
+                </div>
+            }
+
+            <form asp-controller="Account"
+                  asp-action="Register"
+                  method="post"
+                  class="register-form">
+
+                <div class="register-form-topline">
+                    <span><strong>*</strong> 필수 입력 항목</span>
+                </div>
+
+                <div asp-validation-summary="ModelOnly"
+                     class="register-validation-summary">
+                </div>
+
+                <div class="register-field">
+                    <label asp-for="Email">
+                        이메일 <span class="required-mark" aria-label="필수 입력">*</span>
+                    </label>
+
+                    <div class="register-input-wrap">
+                        <svg class="register-input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3.5 5.5h17v13h-17z" />
+                            <path d="m4.5 7 7.5 6 7.5-6" />
+                        </svg>
+                        <input asp-for="Email"
+                               type="email"
+                               autocomplete="email"
+                               placeholder="example@email.com" />
+                    </div>
+
+                    <p class="register-helper">로그인에 사용할 이메일 주소를 입력해주세요.</p>
+                    <span asp-validation-for="Email" class="register-error"></span>
+                </div>
+
+                <div class="register-field">
+                    <label asp-for="Nickname">
+                        닉네임 <span class="required-mark" aria-label="필수 입력">*</span>
+                    </label>
+
+                    <div class="register-input-wrap">
+                        <svg class="register-input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="8" r="3.5" />
+                            <path d="M5 20c.5-4 3-6 7-6s6.5 2 7 6" />
+                        </svg>
+                        <input asp-for="Nickname"
+                               autocomplete="nickname"
+                               placeholder="사용할 닉네임을 입력해주세요." />
+                    </div>
+
+                    <p class="register-helper">2자 이상 10자 이하로 입력해주세요.</p>
+                    <span asp-validation-for="Nickname" class="register-error"></span>
+                </div>
+
+                <div class="register-field">
+                    <label asp-for="Password">
+                        비밀번호 <span class="required-mark" aria-label="필수 입력">*</span>
+                    </label>
+
+                    <div class="register-input-wrap">
+                        <svg class="register-input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="5" y="10" width="14" height="10" rx="2" />
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                        </svg>
+                        <input asp-for="Password"
+                               id="registerPassword"
+                               autocomplete="new-password"
+                               placeholder="비밀번호를 입력해주세요." />
+                        <button type="button"
+                                class="password-toggle"
+                                data-password-target="registerPassword"
+                                aria-label="비밀번호 표시 전환">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+                                <circle cx="12" cy="12" r="2.5" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p class="register-helper">8자 이상이며 영문, 숫자, 특수문자를 각각 포함해주세요.</p>
+                    <span asp-validation-for="Password" class="register-error"></span>
+                </div>
+
+                <div class="register-field">
+                    <label asp-for="ConfirmPassword">
+                        비밀번호 확인 <span class="required-mark" aria-label="필수 입력">*</span>
+                    </label>
+
+                    <div class="register-input-wrap">
+                        <svg class="register-input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="5" y="10" width="14" height="10" rx="2" />
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                        </svg>
+                        <input asp-for="ConfirmPassword"
+                               id="registerConfirmPassword"
+                               autocomplete="new-password"
+                               placeholder="비밀번호를 다시 입력해주세요." />
+                        <button type="button"
+                                class="password-toggle"
+                                data-password-target="registerConfirmPassword"
+                                aria-label="비밀번호 확인 표시 전환">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+                                <circle cx="12" cy="12" r="2.5" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p class="register-helper">위에서 입력한 비밀번호와 동일하게 입력해주세요.</p>
+                    <span asp-validation-for="ConfirmPassword" class="register-error"></span>
+                </div>
+
+                <div class="register-field">
+                    <label asp-for="PhoneNumber">
+                        휴대전화 번호 <span class="optional-mark">선택</span>
+                    </label>
+
+                    <div class="register-input-wrap">
+                        <svg class="register-input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="7" y="2.5" width="10" height="19" rx="2" />
+                            <path d="M10 5h4M11 18.5h2" />
+                        </svg>
+                        <input asp-for="PhoneNumber"
+                               type="tel"
+                               autocomplete="tel"
+                               placeholder="010-1234-5678" />
+                    </div>
+
+                    <p class="register-helper">거래 알림이나 본인 확인이 필요할 때 사용할 수 있습니다.</p>
+                    <span asp-validation-for="PhoneNumber" class="register-error"></span>
+                </div>
+
+                <div class="register-terms-row">
+                    <label class="register-terms-check">
+                        <input asp-for="AcceptTerms" />
+                        <span class="register-check-ui" aria-hidden="true"></span>
+                        <span>
+                            <strong>[필수]</strong> 서비스 이용약관 및 개인정보처리방침에 동의합니다.
+                        </span>
+                    </label>
+
+                    <a href="/Terms" class="register-terms-link">약관 보기</a>
+                </div>
+                <span asp-validation-for="AcceptTerms" class="register-error register-terms-error"></span>
+
+                <button type="submit" class="register-submit-button">
+                    <span class="register-submit-shield">S</span>
+                    회원가입
+                </button>
+            </form>
+
+            <div class="register-divider"><span>또는</span></div>
+
+            <div class="register-login-link">
+                <span>이미 계정이 있으신가요?</span>
+                <a asp-controller="Account" asp-action="Login">로그인</a>
+            </div>
+        </section>
+    </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.querySelectorAll("[data-password-target]").forEach(function (button) {
+            button.addEventListener("click", function () {
+                const input = document.getElementById(button.dataset.passwordTarget);
+                if (!input) return;
+
+                const showPassword = input.type === "password";
+                input.type = showPassword ? "text" : "password";
+                button.classList.toggle("is-visible", showPassword);
+                button.setAttribute(
+                    "aria-label",
+                    showPassword ? "비밀번호 숨기기" : "비밀번호 표시"
+                );
+            });
+        });
+    </script>
+}

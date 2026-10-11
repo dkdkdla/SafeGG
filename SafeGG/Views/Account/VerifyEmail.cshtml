@@ -1,0 +1,72 @@
+﻿@model SafeGG.ViewModels.VerifyEmailViewModel
+
+@{
+    ViewData["Title"] = "이메일 인증";
+    ViewData["SidebarActive"] = "home";
+    Layout = "_PortalLayout";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-3">이메일 인증</h2>
+
+                    <p class="text-center text-muted mb-4">
+                        아래 이메일로 전송된 6자리 인증번호를 입력해주세요.
+                    </p>
+
+                    <div class="text-center mb-4">
+                        <strong>@Model.Email</strong>
+                    </div>
+
+                    <form asp-action="VerifyEmail" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <input asp-for="Email" type="hidden" />
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="VerificationCode"
+                                   class="form-label">
+                                인증번호
+                            </label>
+
+                            <input asp-for="VerificationCode"
+                                   class="form-control"
+                                   placeholder="6자리 인증번호"
+                                   maxlength="6"
+                                   autocomplete="off" />
+
+                            <span asp-validation-for="VerificationCode"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            인증하기
+                        </button>
+                    </form>
+
+                    <form asp-action="ResendVerificationCode" method="post" class="mt-3">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" name="email" value="@Model.Email" />
+
+                        <button type="submit" class="btn btn-outline-secondary w-100">
+                            인증번호 재발송
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

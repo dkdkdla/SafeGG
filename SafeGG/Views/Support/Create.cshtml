@@ -1,0 +1,92 @@
+@model SafeGG.ViewModels.SupportInquiryCreateViewModel
+@{
+    ViewData["Title"] = "1:1 문의 등록";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "support";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/board.css"
+          asp-append-version="true" />
+}
+
+<section class="board-page">
+    <div class="board-header">
+        <div>
+            <span class="board-eyebrow">1:1 SUPPORT</span>
+            <h2>1:1 문의 등록</h2>
+            <p>SafeGG 이용 중 궁금한 내용이나 도움이 필요한 내용을 운영팀에 문의해 주세요.</p>
+        </div>
+
+        <a asp-action="MyInquiries"
+           class="board-btn secondary">
+            내 문의
+        </a>
+    </div>
+
+    <div class="board-guide-box">
+        <strong>문의 전 확인해 주세요</strong>
+        <p>거래 사기나 거래 불이행처럼 상대 이용자에 대한 조사가 필요한 문제는 신고 접수 메뉴를 이용해 주세요.</p>
+        <p>일반적인 이용 방법, 결제/포인트, 계정, 경매 관련 문의는 이곳에서 접수할 수 있습니다.</p>
+    </div>
+
+    <form asp-action="Create"
+          method="post"
+          class="board-form-card">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="board-form-row">
+            <label asp-for="Category"></label>
+            <select asp-for="Category">
+                <option value="거래">거래</option>
+                <option value="경매">경매</option>
+                <option value="포인트">포인트</option>
+                <option value="계정">계정</option>
+                <option value="신고/제재">신고/제재</option>
+                <option value="기타">기타</option>
+            </select>
+            <span asp-validation-for="Category"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="board-form-row">
+            <label asp-for="Title"></label>
+            <input asp-for="Title"
+                   maxlength="200"
+                   placeholder="문의 제목을 입력해 주세요." />
+            <span asp-validation-for="Title"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="board-form-row">
+            <label asp-for="Content"></label>
+            <textarea asp-for="Content"
+                      rows="12"
+                      maxlength="4000"
+                      placeholder="문의 내용을 구체적으로 작성해 주세요."></textarea>
+            <span asp-validation-for="Content"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="board-form-actions">
+            <a asp-action="Index"
+               class="board-btn secondary">
+                취소
+            </a>
+
+            <button type="submit"
+                    class="board-btn">
+                문의 접수
+            </button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,927 @@
+﻿@model SafeGG.Models.Auction
+
+@{
+    ViewData["Title"] = "경매 상세";
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "auctions";
+    var liveStateUrl = Url.Action(
+        "LiveState",
+        "Auctions",
+        new { id = Model.AuctionId });
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/auctions.css" asp-append-version="true" />
+    <style>
+    
+            .auction-owner-box {
+                margin-top: 16px;
+                padding: 16px;
+                border: 1px solid #e5e7eb;
+                border-radius: 10px;
+                background: #f8fafc;
+            }
+    
+                .auction-owner-box strong {
+                    display: block;
+                    margin-bottom: 7px;
+                    color: #334155;
+                    font-size: 14px;
+                }
+    
+                .auction-owner-box p {
+                    margin: 0 0 12px;
+                    color: #64748b;
+                    font-size: 12px;
+                    line-height: 1.6;
+                }
+    
+            .auction-delete-btn {
+                width: 100%;
+                min-height: 44px;
+                border: 1px solid #dc2626;
+                border-radius: 8px;
+                background: #ffffff;
+                color: #dc2626;
+                font-size: 14px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: 0.2s;
+            }
+    
+                .auction-delete-btn:hover {
+                    background: #dc2626;
+                    color: #ffffff;
+                }
+    
+                .auction-delete-btn:disabled {
+                    border-color: #cbd5e1;
+                    background: #f1f5f9;
+                    color: #94a3b8;
+                    cursor: not-allowed;
+                }
+    
+            .auction-result-box {
+                margin-top: 16px;
+                padding: 16px;
+                border: 1px solid #bbf7d0;
+                border-radius: 10px;
+                background: #f0fdf4;
+            }
+    
+                .auction-result-box strong {
+                    display: block;
+                    margin-bottom: 6px;
+                    color: #166534;
+                    font-size: 14px;
+                }
+
+            .auction-live-indicator {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                margin-top: 8px;
+                color: #16a34a;
+                font-size: 12px;
+                font-weight: 700;
+            }
+
+                .auction-live-indicator::before {
+                    width: 7px;
+                    height: 7px;
+                    border-radius: 50%;
+                    background: currentColor;
+                    content: "";
+                }
+
+                .auction-live-indicator.is-paused {
+                    color: #94a3b8;
+                }
+
+                .auction-live-indicator.is-error {
+                    color: #dc2626;
+                }
+    
+                .auction-result-box p {
+                    margin: 0;
+                    color: #15803d;
+                    font-size: 13px;
+                    line-height: 1.6;
+                }
+    
+        </style>
+}
+
+<section class="auction-page"
+         data-auction-live
+         data-auction-id="@Model.AuctionId"
+         data-live-url="@liveStateUrl"
+         data-last-bid-id="@ViewBag.LastBidId"
+         data-auction-status="@Model.AuctionStatus"
+         data-is-owner="@(ViewBag.IsOwner == true ? "true" : "false")">
+
+
+                <!-- =====================================================
+                     헤더
+                     ===================================================== -->
+                <div class="auction-header">
+
+                    <div>
+
+                        <h2>
+                            경매 상세
+                        </h2>
+
+                        <p>
+                            상품 정보와 현재 경매 진행 상태를 확인하세요.
+                        </p>
+
+                    </div>
+
+
+                    <a asp-controller="Auctions"
+                       asp-action="Index"
+                       class="auction-back-btn">
+
+                        목록으로
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- =====================================================
+                     처리 결과 메시지
+                     ===================================================== -->
+                @if (TempData["BidSuccess"] != null)
+                {
+                    <div class="auction-message success">
+
+                        @TempData["BidSuccess"]
+
+                    </div>
+                }
+
+
+                @if (TempData["AuctionError"] != null)
+                {
+                    <div class="auction-message error">
+
+                        @TempData["AuctionError"]
+
+                    </div>
+                }
+
+
+                @if (TempData["BidError"] != null)
+                {
+                    <div class="auction-message error">
+
+                        @TempData["BidError"]
+
+                    </div>
+                }
+
+
+
+                <!-- =====================================================
+                     상세 영역
+                     ===================================================== -->
+                <div class="auction-detail-layout">
+
+
+                    <!-- =================================================
+                         상품 정보
+                         ================================================= -->
+                    <div class="auction-detail-left">
+
+                        <div class="auction-detail-card">
+
+
+                        <div class="auction-detail-status">
+
+                            @switch (Model.AuctionStatus)
+                            {
+                                case "Scheduled":
+
+                                    <span class="auction-status scheduled">
+                                        진행 예정
+                                    </span>
+
+                                    break;
+
+
+                                case "Active":
+
+                                    <span class="auction-status active">
+                                        진행 중
+                                    </span>
+
+                                    break;
+
+
+                                case "Completed":
+
+                                    <span class="auction-status completed">
+                                        종료
+                                    </span>
+
+                                    break;
+
+
+                                case "Cancelled":
+
+                                    <span class="auction-status cancelled">
+                                        취소
+                                    </span>
+
+                                    break;
+
+
+                                case "Successful":
+
+                                    <span class="auction-status completed">
+                                        낙찰
+                                    </span>
+
+                                    break;
+
+
+                                case "Failed":
+
+                                    <span class="auction-status cancelled">
+                                        유찰
+                                    </span>
+
+                                    break;
+
+
+                                default:
+
+                                    <span class="auction-status">
+                                        @Model.AuctionStatus
+                                    </span>
+
+                                    break;
+                            }
+
+                        </div>
+
+
+                        <div class="auction-detail-image">
+                            <img src="@(Model.Item?.ImagePath
+                                            ?? Model.Item?.Category?.DefaultImagePath
+                                            ?? "/images/categories/default.png")"
+                                 alt="@(Model.Item?.ItemName ?? "경매 상품")" />
+                        </div>
+
+
+
+                        <!-- 게임 -->
+                        <span class="auction-game">
+
+                            @(Model.Item?.Game?.GameName ?? "-")
+
+                        </span>
+
+
+
+                        <!-- 상품명 -->
+                        <h2 class="auction-item-title">
+
+                            @(Model.Item?.ItemName ?? "-")
+
+                        </h2>
+
+
+
+                        <!-- 서버 -->
+                        @if (Model.Item?.Server != null)
+                        {
+                            <div class="auction-seller">
+
+                                <span>
+                                    서버
+                                </span>
+
+                                <strong>
+                                    @Model.Item.Server.ServerName
+                                </strong>
+
+                            </div>
+                        }
+
+
+
+                        <!-- 카테고리 -->
+                        @if (Model.Item?.Category != null)
+                        {
+                            <div class="auction-seller">
+
+                                <span>
+                                    카테고리
+                                </span>
+
+                                <strong>
+                                    @Model.Item.Category.CategoryName
+                                </strong>
+
+                            </div>
+                        }
+
+
+
+                        <!-- 판매자 -->
+                        <div class="auction-seller">
+
+                            <span>
+                                판매자
+                            </span>
+
+                            <strong>
+                                @(Model.Item?.Seller?.Nickname ?? "-")
+                            </strong>
+
+                        </div>
+
+
+
+                        <!-- 상품 설명 -->
+                        <div class="auction-description">
+
+                            <h3>
+                                상품 설명
+                            </h3>
+
+                            <p>
+                                @(Model.Item?.Description
+                                                                ?? "등록된 상품 설명이 없습니다.")
+                            </p>
+
+                        </div>
+
+                        </div>
+
+
+                        <!-- 입찰 기록 -->
+                        <div class="auction-bid-log">
+
+                            <div class="auction-bid-log-header">
+                                <div>
+                                    <strong>입찰 기록</strong>
+                                    <span>최근 입찰순</span>
+                                </div>
+
+                                <span data-bid-log-count>
+                                    총 @ViewBag.BidCount 건
+                                </span>
+                            </div>
+
+                            <span class="auction-live-indicator"
+                                  data-live-status>
+                                5초마다 자동 갱신
+                            </span>
+
+                            <div class="auction-bid-log-list"
+                                 data-bid-log-list>
+                                @if (ViewBag.BidLogs == null
+                                    || ViewBag.BidLogs.Count == 0)
+                                {
+                                    <div class="auction-bid-log-empty">
+                                        아직 등록된 입찰이 없습니다.
+                                    </div>
+                                }
+                                else
+                                {
+                                    @foreach (var bidLog in ViewBag.BidLogs)
+                                    {
+                                        <div class="auction-bid-log-item">
+                                            <div>
+                                                <strong>
+                                                    @bidLog.BidderNickname
+                                                </strong>
+                                                <time>
+                                                    @bidLog.CreatedAt.ToString("MM-dd HH:mm:ss")
+                                                </time>
+                                            </div>
+
+                                            <strong class="auction-bid-log-amount">
+                                                @bidLog.BidAmount.ToString("N0")원
+                                            </strong>
+                                        </div>
+                                    }
+                                }
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         경매 정보
+                         ================================================= -->
+                    <div class="auction-bid-summary">
+
+
+                        <!-- 현재 최고가 -->
+                        <div class="current-bid">
+
+                            <span>
+                                현재 최고 입찰가
+                            </span>
+
+
+                            <strong data-current-bid>
+
+                                @Convert.ToInt64(
+                                                                ViewBag.CurrentBid
+                                                                ).ToString("N0")원
+
+                            </strong>
+
+
+                            <small data-current-bid-count>
+
+                                총 @ViewBag.BidCount 회 입찰
+
+                            </small>
+
+                        </div>
+
+                        <div class="auction-countdown auction-countdown-detail"
+                             data-auction-timer
+                             data-auction-start="@Model.StartAt.ToString("yyyy-MM-ddTHH:mm:ss")"
+                             data-auction-end="@Model.EndAt.ToString("yyyy-MM-ddTHH:mm:ss")"
+                             data-reload-on-expire="@(Model.AuctionStatus == "Active" ? "true" : "false")">
+                            <span data-timer-label>남은 시간</span>
+                            <strong data-timer-value>계산 중...</strong>
+                        </div>
+
+                        <!-- 시작가 -->
+                        <div class="auction-summary-row">
+
+                            <span>
+                                시작가
+                            </span>
+
+                            <strong>
+                                @Model.StartPrice.ToString("N0")원
+                            </strong>
+
+                        </div>
+
+
+
+                        <!-- 최소 입찰단위 -->
+                        <div class="auction-summary-row">
+
+                            <span>
+                                최소 입찰단위
+                            </span>
+
+                            <strong>
+                                @Model.MinimumBidUnit.ToString("N0")원
+                            </strong>
+
+                        </div>
+
+
+
+                        <!-- 시작 시간 -->
+                        <div class="auction-summary-row">
+
+                            <span>
+                                경매 시작
+                            </span>
+
+                            <strong>
+                                @Model.StartAt.ToString(
+                                                                "yyyy-MM-dd HH:mm"
+                                                                )
+                            </strong>
+
+                        </div>
+
+
+
+                        <!-- 마감 시간 -->
+                        <div class="auction-summary-row">
+
+                            <span>
+                                경매 마감
+                            </span>
+
+                            <strong data-auction-end-text>
+                                @Model.EndAt.ToString(
+                                                                "yyyy-MM-dd HH:mm"
+                                                                )
+                            </strong>
+
+                        </div>
+
+
+
+                        <!-- 보증금 비율 -->
+                        <div class="auction-summary-row">
+
+                            <span>
+                                보증금 비율
+                            </span>
+
+                            <strong>
+                                @Model.DepositRate.ToString("0.##")%
+                            </strong>
+
+                        </div>
+
+
+
+                        <!-- 보증금 -->
+                        <div class="auction-summary-row">
+
+                            <span>
+                                입찰 보증금
+                            </span>
+
+                            <strong>
+                                @Model.DepositAmount.ToString("N0") P
+                            </strong>
+
+                        </div>
+
+
+
+                        <!-- 최종 낙찰 금액 -->
+                        @if (Model.FinalPrice.HasValue)
+                        {
+                            <div class="auction-summary-row final-price">
+
+                                <span>
+                                    최종 낙찰가
+                                </span>
+
+                                <strong>
+                                    @Model.FinalPrice.Value.ToString("N0")원
+                                </strong>
+
+                            </div>
+                        }
+
+
+
+                        <!-- =================================================
+                             경매 결과
+                             ================================================= -->
+                        @if (Model.AuctionStatus == "Completed")
+                        {
+                            <div class="auction-result-box">
+
+                                @if (Model.WinnerId.HasValue)
+                                {
+                                    <strong>
+                                        경매가 낙찰되었습니다.
+                                    </strong>
+
+                                    <p>
+                                        낙찰자:
+                                        @(Model.Winner?.Nickname ?? $"회원 #{Model.WinnerId.Value}")
+                                        <br />
+
+                                        최종 낙찰가:
+                                        @(Model.FinalPrice?.ToString("N0") ?? "0")원
+                                    </p>
+                                }
+                                else
+                                {
+                                    <strong>
+                                        경매가 유찰되었습니다.
+                                    </strong>
+
+                                    <p>
+                                        종료 시점까지 유효한 입찰이 없어 낙찰자가 없습니다.
+                                    </p>
+                                }
+
+                            </div>
+                        }
+
+
+
+                        <!-- =================================================
+                             입찰 버튼
+                             ================================================= -->
+                        @if (Model.AuctionStatus == "Active")
+                        {
+                            if (ViewBag.IsOwner == true)
+                            {
+                                <button type="button"
+                                        class="auction-bid-btn disabled"
+                                        disabled>
+
+                                    내가 등록한 경매입니다
+
+                                </button>
+                            }
+                            else if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <a asp-controller="Auctions"
+                                   asp-action="Bid"
+                                   asp-route-id="@Model.AuctionId"
+                                   class="auction-bid-btn">
+
+                                    입찰하기
+
+                                </a>
+                            }
+                            else
+                            {
+                                <button type="button"
+                                        class="auction-bid-btn"
+                                        onclick="loginRequired()">
+
+                                    입찰하기
+
+                                </button>
+                            }
+                        }
+                        else
+                        {
+                            <button type="button"
+                                    class="auction-bid-btn disabled"
+                                    disabled>
+
+                                현재 입찰할 수 없습니다
+
+                            </button>
+                        }
+
+
+
+                        <!-- =================================================
+                             판매자 경매 관리
+                             ================================================= -->
+                        @if (ViewBag.IsOwner == true
+                                                &&
+                                                (Model.AuctionStatus == "Scheduled"
+                                                || Model.AuctionStatus == "Active"))
+                        {
+                            <div class="auction-owner-box">
+
+                                <strong>
+                                    판매자 경매 관리
+                                </strong>
+
+                                @if (ViewBag.HasBid == true)
+                                {
+                                    <p>
+                                        이미 입찰이 들어온 경매는 삭제할 수 없습니다.
+                                    </p>
+
+                                    <button type="button"
+                                            class="auction-delete-btn"
+                                            disabled>
+
+                                        경매 삭제 불가
+
+                                    </button>
+                                }
+                                else
+                                {
+                                    <p>
+                                        아직 입찰이 없는 경매는 삭제할 수 있습니다.
+                                        삭제 후에는 경매 목록에서 표시되지 않습니다.
+                                    </p>
+
+                                    <form asp-controller="Items"
+                                          asp-action="Delete"
+                                          asp-route-id="@Model.ItemId"
+                                          method="post"
+                                          onsubmit="return confirmAuctionDelete();">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="auction-delete-btn">
+
+                                            경매 삭제
+
+                                        </button>
+
+                                    </form>
+                                }
+
+                            </div>
+                        }
+
+
+
+                        <!-- 안내 -->
+                        <div class="auction-notice">
+
+                            <strong>
+                                입찰 전 확인
+                            </strong>
+
+                            <p>
+                                최초 경매 입찰 참가 시
+                                보증금이 보유 포인트에서 동결됩니다.
+                            </p>
+
+                            <p>
+                                동일 경매에 다시 입찰할 경우에는
+                                보증금이 추가로 차감되지 않습니다.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+@section Scripts {
+    <script>
+    
+            function loginRequired() {
+    
+                alert(
+                    "로그인 후 이용 가능합니다."
+                );
+    
+            }
+    
+    
+            function confirmAuctionDelete() {
+    
+                return confirm(
+                    "이 경매를 삭제하시겠습니까?\n\n"
+                    + "삭제한 경매는 다시 복구할 수 없습니다."
+                );
+    
+            }
+
+
+            const liveAuction =
+                document.querySelector("[data-auction-live]");
+
+            if (liveAuction) {
+                const liveStatus =
+                    liveAuction.querySelector("[data-live-status]");
+                let refreshInProgress = false;
+
+                function formatWon(value) {
+                    return Number(value).toLocaleString("ko-KR") + "원";
+                }
+
+                function createBidLogItem(bid) {
+                    const item = document.createElement("div");
+                    item.className = "auction-bid-log-item";
+
+                    const bidderArea = document.createElement("div");
+                    const nickname = document.createElement("strong");
+                    const time = document.createElement("time");
+                    const amount = document.createElement("strong");
+
+                    nickname.textContent = bid.bidderNickname || "-";
+                    time.textContent = bid.createdAtText || "";
+                    amount.className = "auction-bid-log-amount";
+                    amount.textContent = formatWon(bid.bidAmount);
+
+                    bidderArea.appendChild(nickname);
+                    bidderArea.appendChild(time);
+                    item.appendChild(bidderArea);
+                    item.appendChild(amount);
+
+                    return item;
+                }
+
+                async function refreshAuctionState() {
+                    if (document.hidden || refreshInProgress) {
+                        return;
+                    }
+
+                    refreshInProgress = true;
+
+                    try {
+                        const url = new URL(
+                            liveAuction.dataset.liveUrl,
+                            window.location.origin);
+
+                        url.searchParams.set(
+                            "knownLastBidId",
+                            liveAuction.dataset.lastBidId || "0");
+
+                        const response = await fetch(url, {
+                            method: "GET",
+                            cache: "no-store",
+                            headers: {
+                                "X-Requested-With": "XMLHttpRequest"
+                            }
+                        });
+
+                        if (!response.ok) {
+                            throw new Error("경매 상태 조회 실패");
+                        }
+
+                        const state = await response.json();
+
+                        if (state.auctionStatus !==
+                            liveAuction.dataset.auctionStatus) {
+                            window.location.reload();
+                            return;
+                        }
+
+                        if (state.hasNewBids &&
+                            liveAuction.dataset.isOwner === "true") {
+                            window.location.reload();
+                            return;
+                        }
+
+                        const currentBid =
+                            liveAuction.querySelector("[data-current-bid]");
+                        const currentBidCount =
+                            liveAuction.querySelector("[data-current-bid-count]");
+                        const bidLogCount =
+                            liveAuction.querySelector("[data-bid-log-count]");
+                        const endText =
+                            liveAuction.querySelector("[data-auction-end-text]");
+                        const timer =
+                            liveAuction.querySelector("[data-auction-timer]");
+
+                        if (currentBid) {
+                            currentBid.textContent = formatWon(state.currentBid);
+                        }
+                        if (currentBidCount) {
+                            currentBidCount.textContent =
+                                "총 " + state.bidCount + " 회 입찰";
+                        }
+                        if (bidLogCount) {
+                            bidLogCount.textContent =
+                                "총 " + state.bidCount + " 건";
+                        }
+                        if (endText) {
+                            endText.textContent = state.endAtText;
+                        }
+                        if (timer) {
+                            timer.dataset.auctionEnd = state.endAt;
+                        }
+
+                        if (state.hasNewBids &&
+                            Array.isArray(state.newBids)) {
+                            const logList =
+                                liveAuction.querySelector("[data-bid-log-list]");
+
+                            if (logList) {
+                                const empty = logList.querySelector(
+                                    ".auction-bid-log-empty");
+                                if (empty) {
+                                    empty.remove();
+                                }
+
+                                state.newBids.forEach(function (bid) {
+                                    logList.prepend(createBidLogItem(bid));
+                                });
+                            }
+                        }
+
+                        liveAuction.dataset.lastBidId =
+                            String(state.lastBidId || 0);
+
+                        if (liveStatus) {
+                            liveStatus.textContent = "5초마다 자동 갱신";
+                            liveStatus.classList.remove(
+                                "is-paused", "is-error");
+                        }
+                    }
+                    catch (error) {
+                        if (liveStatus) {
+                            liveStatus.textContent = "갱신 연결 확인 중";
+                            liveStatus.classList.add("is-error");
+                        }
+                    }
+                    finally {
+                        refreshInProgress = false;
+                    }
+                }
+
+                window.setInterval(refreshAuctionState, 5000);
+
+                document.addEventListener("visibilitychange", function () {
+                    if (document.hidden) {
+                        if (liveStatus) {
+                            liveStatus.textContent = "탭 비활성화로 일시 중지";
+                            liveStatus.classList.add("is-paused");
+                        }
+                    }
+                    else {
+                        refreshAuctionState();
+                    }
+                });
+            }
+    
+        </script>
+}

@@ -1,0 +1,134 @@
+@model SafeGG.ViewModels.BoardListViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    Layout = "_PortalLayout";
+    ViewData["SidebarActive"] = "support";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/board.css"
+          asp-append-version="true" />
+}
+
+<section class="board-page">
+    <div class="board-header">
+        <div>
+            <span class="board-eyebrow">SAFEGG SUPPORT</span>
+            <h2>고객센터</h2>
+            <p>자주 묻는 질문을 확인하거나 운영팀에 1:1 문의를 접수할 수 있습니다.</p>
+        </div>
+
+        <div class="board-header-actions">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-action="MyInquiries"
+                   class="board-btn secondary">
+                    내 문의
+                </a>
+
+                <a asp-action="Create"
+                   class="board-btn">
+                    + 1:1 문의
+                </a>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="AdminInquiries"
+                       class="board-btn admin">
+                        문의 관리
+                    </a>
+                }
+            }
+            else
+            {
+                <a asp-action="Create"
+                   class="board-btn">
+                    + 1:1 문의
+                </a>
+            }
+        </div>
+    </div>
+
+    <div class="board-guide-box support-guide-box">
+        <strong>1:1 문의 안내</strong>
+        <p>
+            거래, 경매, 포인트, 계정 등 서비스 이용 중 궁금한 내용을 문의할 수 있습니다.
+            로그인 후 등록한 문의는 다른 이용자에게 공개되지 않으며 내 문의에서 처리 상태와 답변을 확인할 수 있습니다.
+        </p>
+    </div>
+
+    <div class="board-toolbar">
+        <div class="board-count">FAQ / 이용안내 <strong>@Model.Posts.Count</strong>건</div>
+        <div class="board-search-shell">
+            <input type="text"
+                   id="boardSearch"
+                   placeholder="제목 또는 분류 검색"
+                   aria-label="고객센터 검색" />
+        </div>
+    </div>
+
+    <div class="board-table-wrap">
+        <table class="board-table">
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>분류</th>
+                    <th>제목</th>
+                    <th>작성자</th>
+                    <th>등록일</th>
+                    <th>조회</th>
+                </tr>
+            </thead>
+            <tbody id="boardRows">
+                @foreach (var post in Model.Posts
+                    .OrderByDescending(p => p.IsPinned)
+                    .ThenByDescending(p => p.CreatedAt))
+                {
+                    <tr data-search="@($"{post.Category} {post.Title} {post.Author}".ToLowerInvariant())">
+                        <td>@(post.IsPinned ? "공지" : post.Id.ToString())</td>
+                        <td><span class="board-category">@post.Category</span></td>
+                        <td class="board-title-cell">
+                            <a asp-action="Details"
+                               asp-route-id="@post.Id">
+                                @post.Title
+                            </a>
+                        </td>
+                        <td>@post.Author</td>
+                        <td>@post.CreatedAt.ToString("yyyy.MM.dd")</td>
+                        <td>@post.Views</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="board-empty-filter"
+         id="boardEmptyFilter"
+         hidden>
+        검색 결과가 없습니다.
+    </div>
+</section>
+
+<script>
+    (() => {
+        const input = document.getElementById('boardSearch');
+        const rows = [...document.querySelectorAll('#boardRows tr')];
+        const empty = document.getElementById('boardEmptyFilter');
+
+        if (!input) return;
+
+        input.addEventListener('input', () => {
+            const q = input.value.trim().toLowerCase();
+            let visible = 0;
+
+            rows.forEach(row => {
+                const show = !q || row.dataset.search.includes(q);
+                row.hidden = !show;
+                if (show) visible++;
+            });
+
+            empty.hidden = visible !== 0;
+        });
+    })();
+</script>

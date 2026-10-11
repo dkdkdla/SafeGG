@@ -1,0 +1,321 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\MS\\AppData\\Roaming\\Microsoft\\UserSecrets\\29d2b480-802a-4b5a-8c7b-01878b2daa24\\secrets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\views\\users\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\views\\users\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\views\\trades\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\views\\trades\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\controllers\\tradescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\controllers\\tradescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\viewmodels\\publicuserprofileviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\viewmodels\\publicuserprofileviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\data\\safeggdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\data\\safeggdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\models\\review.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\models\\review.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\views\\shared\\_rightpanel.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\views\\shared\\_rightpanel.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\views\\shared\\components\\merchantranking\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\views\\shared\\components\\merchantranking\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\viewcomponents\\merchantrankingviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\viewcomponents\\merchantrankingviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\controllers\\rankingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\controllers\\rankingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\views\\ranking\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\views\\ranking\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\views\\guide\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\views\\guide\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\MS\\Desktop\\SafeGG-pages\\Views\\Guide\\Index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\views\\about\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\views\\about\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\wwwroot\\css\\about.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\wwwroot\\css\\about.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|c:\\users\\user\\documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\safegg 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\safegg\uAC00\uC7A5\uCD5C\uC2E0\\safegg\\safegg\\views\\auctions\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DAA17636-0FB3-4AB5-A0CA-DA4DAB28CC7E}|SafeGG\\SafeGG.csproj|solutionrelative:safegg\\views\\auctions\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "secrets.json",
+              "DocumentMoniker": "C:\\Users\\MS\\AppData\\Roaming\\Microsoft\\UserSecrets\\29d2b480-802a-4b5a-8c7b-01878b2daa24\\secrets.json",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\..\\MS\\AppData\\Roaming\\Microsoft\\UserSecrets\\29d2b480-802a-4b5a-8c7b-01878b2daa24\\secrets.json",
+              "ToolTip": "C:\\Users\\MS\\AppData\\Roaming\\Microsoft\\UserSecrets\\29d2b480-802a-4b5a-8c7b-01878b2daa24\\secrets.json",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\..\\MS\\AppData\\Roaming\\Microsoft\\UserSecrets\\29d2b480-802a-4b5a-8c7b-01878b2daa24\\secrets.json",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-03T11:56:51.153Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Profile.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\Users\\Profile.cshtml",
+              "RelativeDocumentMoniker": "SafeGG\\Views\\Users\\Profile.cshtml",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\Users\\Profile.cshtml",
+              "RelativeToolTip": "SafeGG\\Views\\Users\\Profile.cshtml",
+              "ViewState": "AgIAAMkAAAAAAAAAAAAAAN4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-03T08:34:37.038Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "UsersController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Controllers\\UsersController.cs",
+              "RelativeDocumentMoniker": "SafeGG\\Controllers\\UsersController.cs",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Controllers\\UsersController.cs",
+              "RelativeToolTip": "SafeGG\\Controllers\\UsersController.cs",
+              "ViewState": "AgIAAAABAAAAAAAAAAAmwBIBAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-03T08:29:29.373Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PublicUserProfileViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\ViewModels\\PublicUserProfileViewModel.cs",
+              "RelativeDocumentMoniker": "SafeGG\\ViewModels\\PublicUserProfileViewModel.cs",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\ViewModels\\PublicUserProfileViewModel.cs",
+              "RelativeToolTip": "SafeGG\\ViewModels\\PublicUserProfileViewModel.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAA0wBwAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-03T08:28:03.414Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\Trades\\Details.cshtml",
+              "RelativeDocumentMoniker": "SafeGG\\Views\\Trades\\Details.cshtml",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\Trades\\Details.cshtml",
+              "RelativeToolTip": "SafeGG\\Views\\Trades\\Details.cshtml",
+              "ViewState": "AgIAADECAAAAAAAAAAAQwJoCAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-03T08:21:25.032Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TradesController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Controllers\\TradesController.cs",
+              "RelativeDocumentMoniker": "SafeGG\\Controllers\\TradesController.cs",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Controllers\\TradesController.cs",
+              "RelativeToolTip": "SafeGG\\Controllers\\TradesController.cs",
+              "ViewState": "AgIAAEEDAAAAAAAAAAAUwKADAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-03T08:10:36.692Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "SafeGGDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Data\\SafeGGDbContext.cs",
+              "RelativeDocumentMoniker": "SafeGG\\Data\\SafeGGDbContext.cs",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Data\\SafeGGDbContext.cs",
+              "RelativeToolTip": "SafeGG\\Data\\SafeGGDbContext.cs",
+              "ViewState": "AgIAAHMBAAAAAAAAAAAjwHcBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-03T07:48:51.222Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Review.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Models\\Review.cs",
+              "RelativeDocumentMoniker": "SafeGG\\Models\\Review.cs",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Models\\Review.cs",
+              "RelativeToolTip": "SafeGG\\Models\\Review.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAIwCUAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-03T07:47:15.063Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Default.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\Shared\\Components\\MerchantRanking\\Default.cshtml",
+              "RelativeDocumentMoniker": "SafeGG\\Views\\Shared\\Components\\MerchantRanking\\Default.cshtml",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\Shared\\Components\\MerchantRanking\\Default.cshtml",
+              "RelativeToolTip": "SafeGG\\Views\\Shared\\Components\\MerchantRanking\\Default.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-03T07:37:14.828Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MerchantRankingViewComponent.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\ViewComponents\\MerchantRankingViewComponent.cs",
+              "RelativeDocumentMoniker": "SafeGG\\ViewComponents\\MerchantRankingViewComponent.cs",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\ViewComponents\\MerchantRankingViewComponent.cs",
+              "RelativeToolTip": "SafeGG\\ViewComponents\\MerchantRankingViewComponent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-03T07:35:43.156Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "RankingController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Controllers\\RankingController.cs",
+              "RelativeDocumentMoniker": "SafeGG\\Controllers\\RankingController.cs",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Controllers\\RankingController.cs",
+              "RelativeToolTip": "SafeGG\\Controllers\\RankingController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-03T07:33:53.572Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "SafeGG\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "SafeGG\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAIIZAAAAAAAAAAAIwKYZAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-10-03T06:44:15.187Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "_RightPanel.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\Shared\\_RightPanel.cshtml",
+              "RelativeDocumentMoniker": "SafeGG\\Views\\Shared\\_RightPanel.cshtml",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\Shared\\_RightPanel.cshtml",
+              "RelativeToolTip": "SafeGG\\Views\\Shared\\_RightPanel.cshtml",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAADQAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-03T06:42:09.962Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\Guide\\Index.cshtml",
+              "RelativeDocumentMoniker": "SafeGG\\Views\\Guide\\Index.cshtml",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\Guide\\Index.cshtml",
+              "RelativeToolTip": "SafeGG\\Views\\Guide\\Index.cshtml",
+              "ViewState": "AgIAACMAAAAAAAAAAAAgwCQAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-03T06:21:16.389Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\MS\\Desktop\\SafeGG-pages\\Views\\Guide\\Index.cshtml",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\..\\MS\\Desktop\\SafeGG-pages\\Views\\Guide\\Index.cshtml",
+              "ToolTip": "C:\\Users\\MS\\Desktop\\SafeGG-pages\\Views\\Guide\\Index.cshtml",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\..\\MS\\Desktop\\SafeGG-pages\\Views\\Guide\\Index.cshtml",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAUwD8AAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-03T06:21:10.803Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\About\\Index.cshtml",
+              "RelativeDocumentMoniker": "SafeGG\\Views\\About\\Index.cshtml",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\About\\Index.cshtml",
+              "RelativeToolTip": "SafeGG\\Views\\About\\Index.cshtml",
+              "ViewState": "AgIAACYAAAAAAAAAAAAgwFQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-03T06:20:36.882Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "about.css",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\wwwroot\\css\\about.css",
+              "RelativeDocumentMoniker": "SafeGG\\wwwroot\\css\\about.css",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\wwwroot\\css\\about.css",
+              "RelativeToolTip": "SafeGG\\wwwroot\\css\\about.css",
+              "ViewState": "AgIAAHQBAAAAAAAAAAAAAIwBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-10-02T14:06:27.855Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\Ranking\\Index.cshtml",
+              "RelativeDocumentMoniker": "SafeGG\\Views\\Ranking\\Index.cshtml",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\Ranking\\Index.cshtml",
+              "RelativeToolTip": "SafeGG\\Views\\Ranking\\Index.cshtml",
+              "ViewState": "AgIAAGcAAAAAAAAAAAAcwHQAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-09-13T18:33:18.326Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\Auctions\\Index.cshtml",
+              "RelativeDocumentMoniker": "SafeGG\\Views\\Auctions\\Index.cshtml",
+              "ToolTip": "C:\\Users\\user\\Documents\\\uCE74\uCE74\uC624\uD1A1 \uBC1B\uC740 \uD30C\uC77C\\SafeGG 5\uC8FC\uCC28 \uCD5C\uC2E0\uC218\uC815\uBCF8\\SafeGG\uAC00\uC7A5\uCD5C\uC2E0\\SafeGG\\SafeGG\\Views\\Auctions\\Index.cshtml",
+              "RelativeToolTip": "SafeGG\\Views\\Auctions\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-09-06T19:07:34.576Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
