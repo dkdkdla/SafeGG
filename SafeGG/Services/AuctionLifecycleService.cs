@@ -392,7 +392,7 @@ namespace SafeGG.Services
                         );
 
 
-                if (!tradeExists)
+                if (!tradeExists && auction.Item != null)
                 {
                     var trade =
                         new Trade
