@@ -1,0 +1,43 @@
+# API Keys & Secrets
+appsettings.*.json
+*.env
+.env
+.env.local
+.env.*.local
+
+# User Secrets
+[Uu]ser[Ss]ecrets/
+secrets.json
+
+# Visual Studio
+.vs/
+.vscode/
+*.user
+*.sln.docstates
+
+# Build
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# Node
+node_modules/
+package-lock.json
+yarn.lock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.tmp
+*.log
+*.swp
+*~
+
+# IDE
+.idea/
+*.sublime-project
+*.sublime-workspace
