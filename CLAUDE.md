@@ -69,7 +69,7 @@ ASP.NET Core 8.0 MVC monolith. Business logic lives in controllers; the service 
 
 ## Secrets & Config
 
-- DB connection string: `appsettings.json` → `ConnectionStrings:DefaultConnection` (SQL Server at `hsr.doowon.ac.kr,14330`)
+- DB connection string: `appsettings.json` → `ConnectionStrings:DefaultConnection`
 - OpenAI API key: User Secrets `OpenAI:ApiKey` or env var `OPENAI_API_KEY` / `OpenAI__ApiKey` — never in appsettings
 - Email SMTP config: `appsettings.json` → `Email:`
 - `SiteSettings:BaseUrl` used for email links
